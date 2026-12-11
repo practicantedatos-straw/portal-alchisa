@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Recuperar contraseña · Portal de resultados Alchisa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/logo-alchisa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Ubuntu+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="js/config.js"></script>
+  <script src="js/datos-ejemplo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body data-sin-chat>
+  <div id="encabezado" data-tipo="simple"></div>
+
+  <main class="acceso">
+    <div class="acceso__foto">
+      <div class="foto" data-foto="frascos"></div>
+      <div class="acceso__mensaje">
+        <h2>Te ayudamos a recuperar tu acceso</h2>
+        <p>En unos minutos recibirás un enlace seguro para crear una nueva contraseña.</p>
+      </div>
+    </div>
+
+    <div class="acceso__panel">
+      <div class="acceso__caja">
+        <img src="img/logo-alchisa.png" alt="Alchisa">
+        <h1>Recuperar contraseña</h1>
+        <p>Escribe el correo registrado de tu empresa y te enviaremos un enlace para crear una nueva contraseña.</p>
+
+        <form class="formulario" id="form-recuperar">
+          <label class="campo">
+            <span>Correo electrónico</span>
+            <div class="entrada"><span class="icono" aria-hidden="true">mail</span>
+              <input name="correo" type="email" required autocomplete="email" placeholder="nombre@empresa.com"></div>
+          </label>
+          <button class="boton boton--primario boton--grande boton--ancho" type="submit"><span class="icono" aria-hidden="true">send</span><span>Enviar enlace</span></button>
+        </form>
+
+        <div class="mensaje-ok" id="recuperar-ok" role="status" hidden>
+          <span class="icono" aria-hidden="true">mark_email_read</span>
+          <span>¡Listo! Si el correo está registrado, recibirás las instrucciones en tu bandeja de entrada en unos minutos. Revisa también la carpeta de spam.</span>
+        </div>
+
+        <p class="acceso__pie"><a href="login.html">← Regresar a iniciar sesión</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.getElementById("form-recuperar");
+      form.onsubmit = async function (e) {
+        e.preventDefault();
+        var b = form.querySelector("button"); b.disabled = true;
+        try {
+          await AlchisaAPI.recuperarContrasena(form.correo.value.trim());
+          form.hidden = true;
+          document.getElementById("recuperar-ok").hidden = false;
+        } catch (err) {
+          AlchisaUI.aviso("No pudimos enviar el enlace. Intenta de nuevo.", "error");
+          b.disabled = false;
+        }
+      };
+    });
+  </script>
+</body>
+</html>

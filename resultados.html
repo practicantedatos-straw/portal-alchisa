@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Mis resultados · Portal de resultados Alchisa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/logo-alchisa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Ubuntu+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="js/config.js"></script>
+  <script src="js/datos-ejemplo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/graficas.js"></script>
+</head>
+<body>
+  <div id="encabezado" data-tipo="portal"></div>
+
+  <main class="contenedor portal">
+    <!-- Bienvenida con foto -->
+    <section class="bienvenida">
+      <div class="foto" data-foto="maquinaria"></div>
+      <div class="bienvenida__contenido">
+        <div>
+          <h1 id="saludo">¡Hola!</h1>
+          <p>Aquí puedes consultar tus muestras y descargar tus reportes de laboratorio.</p>
+          <span class="bienvenida__fecha"><span class="icono" aria-hidden="true">update</span><span id="actualizado">Cargando…</span></span>
+        </div>
+        <div class="bienvenida__asesor" id="asesor" hidden></div>
+      </div>
+    </section>
+
+    <!-- Tarjetas resumen (también sirven como filtro rápido) -->
+    <section class="resumen" aria-label="Resumen de muestras">
+      <button class="kpi kpi--total" data-estado="todos" aria-pressed="false"><div class="kpi__fila">Muestras totales<span class="icono" aria-hidden="true">science</span></div><strong id="k-total">–</strong><small>Ver todas</small></button>
+      <button class="kpi kpi--normal" data-estado="normal" aria-pressed="false"><div class="kpi__fila">Normal<span class="icono icono--lleno" aria-hidden="true">check_circle</span></div><strong id="k-normal">–</strong><small id="k-normal-p">en buen estado</small></button>
+      <button class="kpi kpi--precaucion" data-estado="precaucion" aria-pressed="false"><div class="kpi__fila">Precaución<span class="icono icono--lleno" aria-hidden="true">warning</span></div><strong id="k-precaucion">–</strong><small id="k-precaucion-p">en seguimiento</small></button>
+      <button class="kpi kpi--critico" data-estado="critico" aria-pressed="false"><div class="kpi__fila">Crítico<span class="icono icono--lleno" aria-hidden="true">error</span></div><strong id="k-critico">–</strong><small id="k-critico-p">requieren atención</small></button>
+    </section>
+
+    <!-- Paneles: dona, alertas, próximas tomas -->
+    <section class="paneles" aria-label="Resumen operativo">
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">donut_large</span><h2>Distribución por estado</h2></div>
+        <div class="dona-caja"><div id="dona"></div><ul class="leyenda" id="leyenda"></ul></div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">notifications_active</span><h2>Requieren tu atención</h2></div>
+        <ul class="lista-mini" id="alertas"><li><div class="esqueleto" style="width:100%;height:44px"></div></li></ul>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">event_upcoming</span><h2>Próximas tomas de muestra</h2></div>
+        <ul class="lista-mini" id="proximas"><li><div class="esqueleto" style="width:100%;height:44px"></div></li></ul>
+      </div>
+    </section>
+
+    <!-- Buscador y filtros -->
+    <section class="filtros" aria-label="Buscador y filtros">
+      <label class="campo"><span>Buscar</span>
+        <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" placeholder="Folio, equipo o lubricante…"></div></label>
+      <label class="campo"><span>Mes</span><select id="f-mes"><option value="">Todas las fechas</option></select></label>
+      <label class="campo"><span>Equipo</span><select id="f-equipo"><option value="">Todos los equipos</option></select></label>
+      <label class="campo"><span>Estado</span><select id="f-estado">
+        <option value="">Todos los estados</option><option value="normal">Normal</option><option value="precaucion">Precaución</option><option value="critico">Crítico</option></select></label>
+      <button class="boton boton--fantasma" id="f-limpiar" type="button"><span class="icono" aria-hidden="true">filter_alt_off</span>Limpiar</button>
+    </section>
+
+    <!-- Lista de muestras -->
+    <section class="tabla-caja" aria-label="Lista de muestras">
+      <div class="tabla-caja__encabezado"><h2>Mis muestras</h2><span class="contador" id="contador">Cargando…</span></div>
+      <div id="tabla-zona"></div>
+    </section>
+  </main>
+
+  <footer id="pie" data-tipo="corto"></footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async function () {
+      var U = AlchisaUI;
+      var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      var todas = [];
+      var zona = document.getElementById("tabla-zona");
+      var f = {
+        texto: document.getElementById("f-texto"), mes: document.getElementById("f-mes"),
+        equipo: document.getElementById("f-equipo"), estado: document.getElementById("f-estado")
+      };
+
+      // --- Estado: cargando ---
+      function mostrarCargando() {
+        var filas = "";
+        for (var i = 0; i < 5; i++) filas += '<tr><td><div class="esqueleto" style="width:110px"></div></td><td><div class="esqueleto" style="width:180px"></div></td><td><div class="esqueleto" style="width:150px"></div></td><td><div class="esqueleto" style="width:80px"></div></td><td><div class="esqueleto" style="width:80px"></div></td><td></td></tr>';
+        zona.innerHTML = '<table class="tabla"><tbody>' + filas + "</tbody></table>";
+      }
+
+      // --- Estado: vacío o error ---
+      function mostrarMensaje(tipo) {
+        var t = {
+          vacio: { icono: "inventory_2", titulo: "Aún no hay resultados", texto: "Cuando el laboratorio termine de analizar tus muestras, aparecerán aquí. Normalmente tarda 48 horas.", botones: '<button class="boton boton--contorno" onclick="abrirChat()"><span class="icono">chat</span>Preguntar en el chat</button>' },
+          filtro: { icono: "search_off", titulo: "No encontramos muestras con esos filtros", texto: "Prueba con otro folio o equipo, o limpia los filtros para ver todo.", botones: '<button class="boton boton--primario" id="limpiar-2"><span class="icono">filter_alt_off</span>Limpiar filtros</button>' },
+          error: { icono: "cloud_off", titulo: "No pudimos cargar tus resultados", texto: "Ocurrió un problema temporal al conectar con el laboratorio. Intenta de nuevo en unos momentos.", botones: '<button class="boton boton--primario" onclick="location.reload()"><span class="icono">refresh</span>Reintentar</button>' }
+        }[tipo];
+        zona.innerHTML = '<div class="estado-vacio ' + (tipo === "error" ? "estado-vacio--error" : "") + '"><div class="estado-vacio__icono"><span class="icono" aria-hidden="true">' + t.icono + "</span></div><h3>" + t.titulo + "</h3><p>" + t.texto + '</p><div class="estado-vacio__botones">' + t.botones + "</div></div>";
+        var l2 = document.getElementById("limpiar-2");
+        if (l2) l2.onclick = limpiar;
+      }
+
+      function filtrar() {
+        var q = f.texto.value.trim().toLowerCase();
+        var lista = todas.filter(function (m) {
+          if (q && (m.folio + " " + m.equipo + " " + m.lubricante + " " + m.componente).toLowerCase().indexOf(q) === -1) return false;
+          if (f.mes.value && m.fecha_muestreo.slice(0, 7) !== f.mes.value) return false;
+          if (f.equipo.value && m.equipo !== f.equipo.value) return false;
+          if (f.estado.value && m.estado !== f.estado.value) return false;
+          return true;
+        });
+        document.querySelectorAll(".kpi").forEach(function (k) {
+          var e = k.getAttribute("data-estado");
+          k.setAttribute("aria-pressed", String(f.estado.value ? e === f.estado.value : false));
+        });
+        document.getElementById("contador").textContent = lista.length + (lista.length === 1 ? " muestra" : " muestras");
+        if (!todas.length) return mostrarMensaje("vacio");
+        if (!lista.length) return mostrarMensaje("filtro");
+
+        var filas = lista.map(function (m) {
+          var url = "detalle.html?folio=" + encodeURIComponent(m.folio);
+          return '<tr data-url="' + url + '">' +
+            '<td data-col="folio"><span class="mono">' + U.escapar(m.folio) + "</span></td>" +
+            '<td data-col="equipo"><div class="equipo-celda"><div class="foto" data-foto="' + (m.foto || "maquinaria") + '"></div><div><strong>' + U.escapar(m.equipo) + "</strong><small>" + U.escapar(m.componente) + "</small></div></div></td>" +
+            '<td data-col="lubricante">' + U.escapar(m.lubricante) + "</td>" +
+            '<td data-col="fecha" class="num">' + U.fecha(m.fecha_muestreo) + "</td>" +
+            '<td data-col="estado">' + U.insignia(m.estado) + "</td>" +
+            '<td class="accion"><a class="enlace-flecha" href="' + url + '">Ver resultado<span class="icono" aria-hidden="true">arrow_forward</span></a></td></tr>';
+        }).join("");
+        zona.innerHTML = '<table class="tabla tabla--clic tabla--tarjetas"><thead><tr><th>Folio</th><th>Equipo</th><th>Lubricante</th><th>Fecha de muestreo</th><th>Estado</th><th><span class="sr-only"></span></th></tr></thead><tbody>' + filas + "</tbody></table>";
+        zona.querySelectorAll("tr[data-url]").forEach(function (tr) {
+          tr.onclick = function (e) { if (!e.target.closest("a")) location.href = tr.getAttribute("data-url"); };
+        });
+        U.cargarFotos();
+      }
+
+      function limpiar() {
+        f.texto.value = ""; f.mes.value = ""; f.equipo.value = ""; f.estado.value = "";
+        filtrar();
+      }
+
+      function pintarResumen() {
+        var c = { normal: 0, precaucion: 0, critico: 0 };
+        todas.forEach(function (m) { c[m.estado] = (c[m.estado] || 0) + 1; });
+        var total = todas.length || 1;
+        var pct = function (n) { return (Math.round((n / total) * 1000) / 10).toLocaleString("es-MX") + " %"; };
+        document.getElementById("k-total").textContent = U.numero(todas.length);
+        document.getElementById("k-normal").textContent = c.normal;
+        document.getElementById("k-precaucion").textContent = c.precaucion;
+        document.getElementById("k-critico").textContent = c.critico;
+        document.getElementById("k-normal-p").textContent = pct(c.normal) + " en buen estado";
+        document.getElementById("k-precaucion-p").textContent = pct(c.precaucion) + " en seguimiento";
+        document.getElementById("k-critico-p").textContent = pct(c.critico) + " requieren atención";
+
+        AlchisaGraficas.dona(document.getElementById("dona"), c);
+        document.getElementById("leyenda").innerHTML = ["normal", "precaucion", "critico"].map(function (k) {
+          return '<li><i style="background:' + AlchisaGraficas.COLORES[k] + '"></i>' + U.ESTADOS[k].texto + "<b>" + pct(c[k]) + "</b></li>";
+        }).join("");
+
+        // Alertas: solo la muestra más reciente de cada equipo, si está en precaución o crítico
+        var vistos = {}, alertas = [];
+        todas.slice().sort(function (a, b) { return b.fecha_muestreo.localeCompare(a.fecha_muestreo); }).forEach(function (m) {
+          var llave = m.equipo + "|" + m.componente;
+          if (vistos[llave]) return; vistos[llave] = true;
+          if (m.estado !== "normal") alertas.push(m);
+        });
+        alertas.sort(function (a, b) { return (b.estado === "critico") - (a.estado === "critico"); });
+        document.getElementById("alertas").innerHTML = alertas.length ? alertas.slice(0, 3).map(function (m) {
+          return '<li><a href="detalle.html?folio=' + encodeURIComponent(m.folio) + '"><div class="foto lista-mini__foto" data-foto="' + (m.foto || "maquinaria") + '"></div>' +
+            '<div class="lista-mini__texto"><strong>' + U.escapar(m.equipo) + "</strong><small>" + U.escapar(m.componente) + " · " + m.folio + "</small></div>" + U.insignia(m.estado) + "</a></li>";
+        }).join("") : '<li class="lista-vacia"><span class="icono">verified</span>Todo en orden. Ningún equipo requiere atención.</li>';
+
+        // Fecha de la última actualización
+        var ultima = todas.reduce(function (a, m) { return m.fecha_muestreo > a ? m.fecha_muestreo : a; }, "");
+        document.getElementById("actualizado").textContent = ultima ? "Último resultado: " + U.fecha(ultima) : "Sin resultados todavía";
+
+        // Opciones de filtros a partir de los datos
+        var equipos = Array.from(new Set(todas.map(function (m) { return m.equipo; }))).sort();
+        f.equipo.innerHTML = '<option value="">Todos los equipos</option>' + equipos.map(function (e) { return "<option>" + U.escapar(e) + "</option>"; }).join("");
+        var meses = Array.from(new Set(todas.map(function (m) { return m.fecha_muestreo.slice(0, 7); }))).sort().reverse();
+        f.mes.innerHTML = '<option value="">Todas las fechas</option>' + meses.map(function (k) {
+          var p = k.split("-"); var t = MESES[+p[1] - 1]; return '<option value="' + k + '">' + t.charAt(0).toUpperCase() + t.slice(1) + " " + p[0] + "</option>";
+        }).join("");
+        U.cargarFotos();
+      }
+
+      // Eventos
+      f.texto.oninput = filtrar;
+      [f.mes, f.equipo, f.estado].forEach(function (s) { s.onchange = filtrar; });
+      document.getElementById("f-limpiar").onclick = limpiar;
+      document.querySelectorAll(".kpi").forEach(function (k) {
+        k.onclick = function () {
+          var e = k.getAttribute("data-estado");
+          f.estado.value = (e === "todos" || f.estado.value === e) ? "" : e;
+          filtrar();
+          document.querySelector(".filtros").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      });
+
+      // Carga de datos
+      mostrarCargando();
+      AlchisaAPI.obtenerPerfil().then(function (c) {
+        document.getElementById("saludo").textContent = "¡Hola, " + c.empresa + "!";
+        if (c.asesor) {
+          var a = document.getElementById("asesor");
+          a.innerHTML = '<span class="avatar">' + c.asesor.nombre.replace(/^(Lic|Ing)\.\s*/, "").split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2) + "</span>" +
+            "<div><small>Tu asesor Alchisa</small><strong>" + U.escapar(c.asesor.nombre) + '</strong><a href="tel:' + c.asesor.telefono.replace(/[^+\d]/g, "") + '">' + c.asesor.telefono + "</a></div>";
+          a.hidden = false;
+        }
+      }).catch(function () {});
+
+      AlchisaAPI.obtenerProximasTomas().then(function (lista) {
+        document.getElementById("proximas").innerHTML = lista.length ? lista.map(function (t) {
+          return '<li><div><div class="lista-mini__texto"><strong>' + U.escapar(t.equipo) + "</strong><small>" + U.escapar(t.detalle) + '</small></div><span class="fecha-chip">' + U.fecha(t.fecha) + "</span></div></li>";
+        }).join("") : '<li class="lista-vacia">No hay tomas programadas.</li>';
+      }).catch(function () { document.getElementById("proximas").innerHTML = ""; });
+
+      try {
+        todas = await AlchisaAPI.obtenerMuestras();
+        pintarResumen();
+        filtrar();
+      } catch (err) {
+        document.getElementById("contador").textContent = "—";
+        document.getElementById("actualizado").textContent = "Sin conexión";
+        document.getElementById("alertas").innerHTML = "";
+        mostrarMensaje("error");
+      }
+    });
+  </script>
+</body>
+</html>

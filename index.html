@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Alchisa · Resultados de análisis de aceite</title>
+  <meta name="description" content="Consulta en línea los resultados de análisis de aceite de tu maquinaria. Laboratorio Alchisa, distribuidor autorizado de lubricantes Mobil.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/logo-alchisa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Ubuntu+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="js/config.js"></script>
+  <script src="js/datos-ejemplo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</head>
+<body>
+  <div id="encabezado" data-tipo="publico"></div>
+
+  <main>
+    <!-- ===== Portada ===== -->
+    <section class="hero">
+      <div class="contenedor hero__rejilla">
+        <div>
+          <span class="hero__sello"><span class="icono icono--lleno" aria-hidden="true">verified</span>Distribuidor autorizado de lubricantes Mobil</span>
+          <h1>Tus resultados de <em>análisis de aceite</em>, claros y a un clic</h1>
+          <p class="hero__texto">Entra con tu cuenta, revisa el estado de salud de tu maquinaria con un semáforo fácil de entender y descarga tus reportes oficiales en PDF.</p>
+          <div class="hero__botones">
+            <a class="boton boton--primario boton--grande" href="login.html"><span class="icono" aria-hidden="true">lab_profile</span>Consultar mis resultados</a>
+            <a class="boton boton--contorno boton--grande" href="#como-funciona">¿Cómo funciona?</a>
+          </div>
+          <div class="hero__confianza">
+            <span><span class="icono" aria-hidden="true">check_circle</span>Resultados en 48 h</span>
+            <span><span class="icono" aria-hidden="true">check_circle</span>Reporte oficial en PDF</span>
+            <span><span class="icono" aria-hidden="true">check_circle</span>Historial por equipo</span>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="foto hero__foto" data-foto="hero" data-alt="Técnico tomando una muestra de aceite de maquinaria industrial"></div>
+          <div class="foto hero__mini" data-foto="frascos" data-alt="Frascos con muestras de aceite"></div>
+          <div class="hero__flotante">
+            <span class="icono icono--lleno" aria-hidden="true">check_circle</span>
+            <div><strong>Muestra ALC-2026-8492</strong><small>Estado: Normal · listo para descargar</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cifras ===== -->
+    <section class="cifras" aria-label="Cifras del laboratorio">
+      <div class="contenedor cifras__rejilla">
+        <div class="cifra"><span class="icono" aria-hidden="true">science</span><div><strong>+10,000</strong><small>muestras analizadas</small></div></div>
+        <div class="cifra"><span class="icono" aria-hidden="true">schedule</span><div><strong>48 h</strong><small>tiempo de entrega</small></div></div>
+        <div class="cifra"><span class="icono" aria-hidden="true">verified_user</span><div><strong>ASTM</strong><small>métodos de prueba</small></div></div>
+        <div class="cifra"><span class="icono" aria-hidden="true">picture_as_pdf</span><div><strong>PDF</strong><small>reporte oficial descargable</small></div></div>
+      </div>
+    </section>
+
+    <!-- ===== Cómo funciona ===== -->
+    <section class="seccion" id="como-funciona">
+      <div class="contenedor">
+        <div class="seccion__encabezado seccion__encabezado--centro">
+          <span class="etiqueta-seccion">Proceso simple</span>
+          <h2>¿Cómo funciona?</h2>
+          <p>Tres pasos para cuidar la vida útil de tus motores, transmisiones y sistemas hidráulicos.</p>
+        </div>
+        <div class="pasos">
+          <article class="paso">
+            <div class="foto paso__foto" data-foto="hero" data-alt="Toma de muestra de aceite"></div>
+            <div class="paso__cuerpo"><span class="paso__numero">1</span>
+              <h3>Toma tu muestra</h3>
+              <p>Extrae el aceite de tu equipo con el kit Alchisa y envía la botella al laboratorio.</p></div>
+          </article>
+          <article class="paso">
+            <div class="foto paso__foto" data-foto="tubo" data-alt="Muestra de aceite en el laboratorio"></div>
+            <div class="paso__cuerpo"><span class="paso__numero">2</span>
+              <h3>La analizamos</h3>
+              <p>Medimos viscosidad, metales de desgaste y contaminantes con métodos certificados.</p></div>
+          </article>
+          <article class="paso">
+            <div class="foto paso__foto" data-foto="maquinaria" data-alt="Maquinaria pesada en operación"></div>
+            <div class="paso__cuerpo"><span class="paso__numero">3</span>
+              <h3>Consulta tu resultado</h3>
+              <p>Entra al portal, revisa tu semáforo y descarga el PDF, o recíbelo en tu correo.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Semáforo ===== -->
+    <section class="seccion seccion--blanca">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <span class="etiqueta-seccion">Fácil de entender</span>
+          <h2>Un semáforo para cada muestra</h2>
+          <p>No necesitas ser experto: cada resultado viene con un color y una explicación en palabras sencillas.</p>
+        </div>
+        <div class="semaforo-demo">
+          <div class="semaforo-demo__item semaforo-demo__item--normal"><span class="icono icono--lleno" aria-hidden="true">check_circle</span><h3>Normal</h3><p>Tu aceite y tu equipo están sanos. Sigue con tu plan de mantenimiento.</p></div>
+          <div class="semaforo-demo__item semaforo-demo__item--precaucion"><span class="icono icono--lleno" aria-hidden="true">warning</span><h3>Precaución</h3><p>Algo empieza a cambiar. Te decimos qué revisar antes de que se convierta en falla.</p></div>
+          <div class="semaforo-demo__item semaforo-demo__item--critico"><span class="icono icono--lleno" aria-hidden="true">error</span><h3>Crítico</h3><p>Requiere atención pronto. Te damos los pasos a seguir y tu asesor te contacta.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Servicios ===== -->
+    <section class="seccion" id="servicios">
+      <div class="contenedor">
+        <div class="seccion__fila">
+          <div class="seccion__encabezado">
+            <span class="etiqueta-seccion">Catálogo de pruebas</span>
+            <h2>Análisis por tipo de lubricante</h2>
+            <p>Pruebas especializadas para cada componente crítico de tu operación o flotilla.</p>
+          </div>
+          <a class="enlace-flecha" href="#pie">Solicitar kit de muestreo <span class="icono" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="servicios">
+          <article class="servicio">
+            <div class="foto servicio__foto" data-foto="maquinaria" data-alt="Camión minero y maquinaria pesada"></div>
+            <div class="servicio__cuerpo"><h3><span class="icono" aria-hidden="true">local_shipping</span>Aceite de motor</h3>
+              <p>Hollín, TBN, dilución por combustible y desgaste en motores diésel y de flotilla.</p>
+              <div class="servicio__pruebas"><span>Viscosidad</span><span>TBN</span><span>Metales</span></div></div>
+          </article>
+          <article class="servicio">
+            <div class="foto servicio__foto" data-foto="tubo" data-alt="Aceite hidráulico en tubo de ensayo"></div>
+            <div class="servicio__cuerpo"><h3><span class="icono" aria-hidden="true">water_drop</span>Aceite hidráulico</h3>
+              <p>Conteo de partículas ISO, humedad y oxidación para proteger bombas y válvulas.</p>
+              <div class="servicio__pruebas"><span>ISO 4406</span><span>Agua</span><span>Oxidación</span></div></div>
+          </article>
+          <article class="servicio">
+            <div class="foto servicio__foto" data-foto="frascos" data-alt="Frascos de muestras de aceite"></div>
+            <div class="servicio__cuerpo"><h3><span class="icono" aria-hidden="true">settings</span>Transmisión</h3>
+              <p>Estabilidad térmica, aditivos y detección temprana de metales de fricción.</p>
+              <div class="servicio__pruebas"><span>Fe</span><span>Cu</span><span>Viscosidad</span></div></div>
+          </article>
+          <article class="servicio">
+            <div class="foto servicio__foto" data-foto="engranes" data-alt="Lubricante dorado sobre engranes de acero"></div>
+            <div class="servicio__cuerpo"><h3><span class="icono" aria-hidden="true">precision_manufacturing</span>Engranes</h3>
+              <p>Viscosidad, desgaste severo y presencia de agua en reductores y diferenciales.</p>
+              <div class="servicio__pruebas"><span>PQ</span><span>Agua</span><span>Metales</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Beneficios ===== -->
+    <section class="seccion seccion--blanca">
+      <div class="contenedor">
+        <div class="seccion__encabezado">
+          <span class="etiqueta-seccion">Mantenimiento predictivo</span>
+          <h2>¿Por qué analizar tu aceite?</h2>
+          <p>Es la forma más rentable de conocer la salud interna de tu maquinaria sin detener la operación.</p>
+        </div>
+        <div class="beneficios">
+          <div class="foto beneficios__foto" data-foto="planta" data-alt="Planta industrial">
+            <div class="beneficios__foto-texto"><strong>Tu aceite cuenta la historia de tu equipo.</strong><span>Escúchalo antes de que falle.</span></div>
+          </div>
+          <div class="beneficios__lista">
+            <article class="beneficio"><span class="icono" aria-hidden="true">build_circle</span><h3>Detecta fallas antes de un paro</h3><p>Identifica desgaste, polvo o fugas de refrigerante semanas antes de una avería costosa.</p></article>
+            <article class="beneficio"><span class="icono" aria-hidden="true">savings</span><h3>Extiende los cambios de aceite</h3><p>Aprovecha al máximo la vida útil de los lubricantes Mobil.</p></article>
+            <article class="beneficio"><span class="icono" aria-hidden="true">trending_down</span><h3>Reduce costos de mantenimiento</h3><p>Programa intervenciones y evita tiempos muertos en planta o flotilla.</p></article>
+            <article class="beneficio"><span class="icono" aria-hidden="true">history_edu</span><h3>Historial por equipo</h3><p>Reportes en PDF y gráficas de tendencia para auditorías y garantías.</p></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Testimonios ===== -->
+    <section class="seccion">
+      <div class="contenedor">
+        <div class="seccion__encabezado seccion__encabezado--centro">
+          <span class="etiqueta-seccion">Clientes que confían en Alchisa</span>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
+        <div class="testimonios">
+          <article class="testimonio">
+            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
+            <blockquote>“Gracias al semáforo detectamos entrada de polvo en dos excavadoras a tiempo y evitamos una reparación mayor de motor.”</blockquote>
+            <footer><span class="avatar">CH</span><div><strong>Ing. Carlos Herrera</strong><small>Jefe de mantenimiento · Minera del Norte</small></div></footer>
+          </article>
+          <article class="testimonio">
+            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
+            <blockquote>“Tener los reportes en 48 horas y descargarlos en PDF nos agilizó muchísimo el control de la flotilla.”</blockquote>
+            <footer><span class="avatar">LM</span><div><strong>Laura Méndez</strong><small>Gerente de flotilla · Transportes del Pacífico</small></div></footer>
+          </article>
+          <article class="testimonio">
+            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
+            <blockquote>“Las recomendaciones vienen muy claras para nuestros técnicos. El portal es sumamente fácil de usar.”</blockquote>
+            <footer><span class="avatar">RS</span><div><strong>Ing. Roberto Salas</strong><small>Supervisor de planta · Aceros de Chihuahua</small></div></footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Llamado final ===== -->
+    <section class="contenedor">
+      <div class="llamado">
+        <div class="foto" data-foto="maquinaria"></div>
+        <div class="llamado__contenido">
+          <h2>¿Ya enviaste tu muestra?</h2>
+          <p>Entra con el correo y la contraseña de tu empresa para ver tus resultados, o pídelos al asistente y te los mandamos por correo.</p>
+          <div class="hero__botones">
+            <a class="boton boton--dorado boton--grande" href="login.html"><span class="icono" aria-hidden="true">login</span>Iniciar sesión</a>
+            <button class="boton boton--blanco boton--grande" type="button" onclick="abrirChat()"><span class="icono" aria-hidden="true">mail</span>Recibir por correo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie"></footer>
+</body>
+</html>
