@@ -84,16 +84,16 @@
 
     var links, accion;
     if (tipo === "admin") {
-      links = enlace("admin.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
+      links = enlace("dashboard.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "portal") {
-      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("perfil.html", "Mi perfil", "account_circle");
+      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("dashboard.html", "Dashboard", "monitoring") + enlace("perfil.html", "Mi perfil", "account_circle");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "simple") {
       links = "";
       accion = '<a class="boton boton--fantasma" href="index.html">' + U.icono("arrow_back") + "<span>Volver al inicio</span></a>";
     } else {
-      links = enlace("index.html", "Inicio") + '<a href="index.html#servicios">Servicios</a><a href="index.html#como-funciona">¿Cómo funciona?</a><a href="#pie">Contacto</a>' + enlace("admin.html", "Panel interno", "monitoring");
+      links = enlace("index.html", "Inicio") + '<a href="index.html#servicios">Servicios</a><a href="index.html#como-funciona">¿Cómo funciona?</a><a href="#pie">Contacto</a>';
       accion = '<a class="boton boton--primario" href="login.html">' + U.icono("login") + "<span>Iniciar sesión</span></a>";
     }
 
@@ -114,7 +114,7 @@
     return '<div class="contenedor pie__rejilla">' +
       '<div><img class="pie__logo" src="img/logo-alchisa.png" alt="Alchisa">' +
       "<p>Distribuidor autorizado de lubricantes Mobil. Laboratorio especializado en análisis de aceite y confiabilidad industrial en México.</p>" +
-      '<div class="pie__redes"><a href="admin.html">Panel interno</a><a href="' + C.facebook + '">Facebook</a><a href="' + C.linkedin + '">LinkedIn</a><a href="' + C.whatsapp + '">WhatsApp</a></div></div>' +
+      '<div class="pie__redes"><a href="' + C.facebook + '">Facebook</a><a href="' + C.linkedin + '">LinkedIn</a><a href="' + C.whatsapp + '">WhatsApp</a></div></div>' +
       '<div><h3>Contacto y horario</h3><ul class="pie__lista">' +
       "<li>" + U.icono("call") + '<a href="tel:' + C.telefono.replace(/[^+\d]/g, "") + '">' + C.telefono + "</a></li>" +
       "<li>" + U.icono("mail") + '<a href="mailto:' + C.correo + '">' + C.correo + "</a></li>" +
