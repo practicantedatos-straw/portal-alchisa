@@ -114,7 +114,7 @@
     return '<div class="contenedor pie__rejilla">' +
       '<div><img class="pie__logo" src="img/logo-alchisa.png" alt="Alchisa">' +
       "<p>Distribuidor autorizado de lubricantes Mobil. Laboratorio especializado en análisis de aceite y confiabilidad industrial en México.</p>" +
-      '<div class="pie__redes"><a href="' + C.facebook + '">Facebook</a><a href="' + C.linkedin + '">LinkedIn</a><a href="' + C.whatsapp + '">WhatsApp</a></div></div>' +
+      '<div class="pie__redes"><a href="admin.html">Panel interno</a><a href="' + C.facebook + '">Facebook</a><a href="' + C.linkedin + '">LinkedIn</a><a href="' + C.whatsapp + '">WhatsApp</a></div></div>' +
       '<div><h3>Contacto y horario</h3><ul class="pie__lista">' +
       "<li>" + U.icono("call") + '<a href="tel:' + C.telefono.replace(/[^+\d]/g, "") + '">' + C.telefono + "</a></li>" +
       "<li>" + U.icono("mail") + '<a href="mailto:' + C.correo + '">' + C.correo + "</a></li>" +

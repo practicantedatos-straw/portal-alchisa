@@ -49,7 +49,8 @@
     },
 
     haySesion: async function () {
-      if (MOCK) return !!sessionStorage.getItem(CLAVE_SESION);
+      // En modo de prueba no se bloquea ninguna página (así se pueden abrir directo con doble clic)
+      if (MOCK) return true;
       var r = await supabase.auth.getSession();
       return !!(r.data && r.data.session);
     },
