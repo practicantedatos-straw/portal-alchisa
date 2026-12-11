@@ -55,3 +55,7 @@ Pasos:
 3. Activar Row Level Security para que cada cliente vea solo sus muestras, y que solo el personal de Alchisa (rol administrador) pueda abrir `admin.html` y leer todas.
 
 La forma de los datos que espera el portal está en `js/datos-ejemplo.js` (campos como `folio`, `equipo`, `componente`, `lubricante`, `fecha_muestreo`, `estado` = `normal` / `precaucion` / `critico`, y una lista de `parametros` con `nombre`, `clave`, `valor`, `unidad`, `limite`, `estado`).
+
+## Publicar en Cloudflare
+
+El repo ya trae `wrangler.jsonc`, así que un Worker conectado a este repositorio lo publica como sitio estático (sin build). Si cambias el nombre del Worker en Cloudflare, cambia también `"name"` en `wrangler.jsonc`.

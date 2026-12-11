@@ -1,0 +1,6 @@
+wrangler.jsonc
+LEEME.md
+.assetsignore
+.git
+.wrangler
+node_modules

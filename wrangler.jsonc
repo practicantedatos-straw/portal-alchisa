@@ -1,0 +1,9 @@
+// Configuración para publicar el portal en Cloudflare Workers (sitio estático)
+{
+  "name": "twilight-salad-0c24",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
