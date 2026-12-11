@@ -80,9 +80,9 @@
     <!-- ===== Gráficas ===== -->
     <section class="graficas-admin" aria-label="Gráficas">
       <div class="tarjeta">
-        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">bar_chart</span><div><h2>Muestras por mes</h2><small>Clic en un mes para filtrar</small></div></div>
-        <div class="barras-mes" id="g-meses"></div>
-        <div class="leyenda-linea"><span><i style="background:var(--normal)"></i>Normal</span><span><i style="background:var(--precaucion)"></i>Precaución</span><span><i style="background:var(--critico)"></i>Crítico</span></div>
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">show_chart</span><div><h2>Muestras por mes</h2><small>Clic en un mes para filtrar</small></div></div>
+        <div class="grafica" id="g-meses"></div>
+        <div class="leyenda-linea"><span><i style="background:var(--azul)"></i>Total</span><span><i style="background:var(--normal)"></i>Normal</span><span><i style="background:var(--precaucion)"></i>Precaución</span><span><i style="background:var(--critico)"></i>Crítico</span></div>
       </div>
       <div class="tarjeta">
         <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">donut_large</span><div><h2>Distribución por estado</h2><small>Clic en un color para filtrar</small></div></div>
@@ -210,17 +210,48 @@
         mapa[k][m.estado]++; mapa[k].total++;
       });
       var llaves = Object.keys(mapa).sort().slice(-12);
+      var el = $("g-meses");
+      if (!llaves.length) { el.innerHTML = '<p class="texto-suave">Sin datos para estos filtros.</p>'; return; }
+      var W = Math.max(320, Math.round(el.clientWidth || 700)), H = 260, m = { t: 20, r: 18, b: 32, l: 36 };
       var max = Math.max.apply(null, llaves.map(function (k) { return mapa[k].total; }).concat([1]));
-      $("g-meses").innerHTML = llaves.length ? llaves.map(function (k) {
-        var d = mapa[k], p = k.split("-");
-        var pila = ["normal", "precaucion", "critico"].map(function (e) {
-          return d[e] ? '<span style="height:' + (d[e] / max * 100) + "%;background:" + G.COLORES[e] + '"></span>' : "";
-        }).join("");
-        return '<button class="barras-mes__col' + (F.mes && F.mes !== k ? " atenuada" : "") + '" data-mes="' + k + '" aria-pressed="' + (F.mes === k) + '" title="' + MESES[+p[1] - 1] + " " + p[0] + ": " + d.total + ' muestras">' +
-          "<b>" + d.total + '</b><div class="barras-mes__pila">' + pila + "</div><small>" + MESES[+p[1] - 1] + " " + p[0].slice(2) + "</small></button>";
-      }).join("") : '<p class="texto-suave">Sin datos para estos filtros.</p>';
-      $("g-meses").querySelectorAll("[data-mes]").forEach(function (b) {
-        b.onclick = function () { F.mes = F.mes === b.dataset.mes ? "" : b.dataset.mes; aplicar(); };
+      max = Math.ceil(max * 1.15);
+      var paso = llaves.length > 1 ? (W - m.l - m.r) / (llaves.length - 1) : 0;
+      var x = function (i) { return llaves.length > 1 ? m.l + i * paso : W / 2; };
+      var y = function (v) { return m.t + (1 - v / max) * (H - m.t - m.b); };
+      var series = [
+        { k: "total", color: "#1E3FA0", ancho: 3 },
+        { k: "normal", color: G.COLORES.normal, ancho: 2 },
+        { k: "precaucion", color: G.COLORES.precaucion, ancho: 2 },
+        { k: "critico", color: G.COLORES.critico, ancho: 2 }
+      ];
+      var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Muestras por mes">';
+      for (var g = 0; g <= 4; g++) {
+        var v = Math.round(max * g / 4), yy = y(v);
+        svg += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E4E7ED"/><text x="' + (m.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end" class="graf__eje">' + v + "</text>";
+      }
+      if (F.mes) {
+        var iSel = llaves.indexOf(F.mes);
+        if (iSel > -1) svg += '<rect x="' + (x(iSel) - Math.max(paso, 30) / 2) + '" y="' + m.t + '" width="' + Math.max(paso, 30) + '" height="' + (H - m.t - m.b) + '" fill="#C9A646" opacity=".15" rx="6"/>';
+      }
+      series.forEach(function (s) {
+        var d = llaves.map(function (k, i) { return (i ? "L" : "M") + x(i) + " " + y(mapa[k][s.k]); }).join(" ");
+        if (s.k === "total") svg += '<path d="' + d + " L" + x(llaves.length - 1) + " " + (H - m.b) + " L" + x(0) + " " + (H - m.b) + ' Z" fill="#1E3FA0" opacity=".06"/>';
+        svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + s.ancho + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        llaves.forEach(function (k, i) {
+          svg += '<circle cx="' + x(i) + '" cy="' + y(mapa[k][s.k]) + '" r="' + (s.k === "total" ? 4.5 : 3.5) + '" fill="#fff" stroke="' + s.color + '" stroke-width="2"/>';
+        });
+      });
+      llaves.forEach(function (k, i) {
+        var p = k.split("-"), d = mapa[k];
+        var etiqueta = MESES[+p[1] - 1] + " " + p[0].slice(2);
+        if (W > 500 || (llaves.length - 1 - i) % 2 === 0) svg += '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 && W > 500 ? "start" : i === llaves.length - 1 ? "end" : "middle") + '" class="graf__eje">' + etiqueta + "</text>";
+        // Zona invisible para hacer clic y ver el detalle del mes
+        svg += '<rect class="zona-mes" data-mes="' + k + '" x="' + (x(i) - Math.max(paso, 30) / 2) + '" y="0" width="' + Math.max(paso, 30) + '" height="' + H + '" fill="transparent" style="cursor:pointer"><title>' +
+          MESES[+p[1] - 1] + " " + p[0] + ": " + d.total + " muestras (Normal " + d.normal + ", Precaución " + d.precaucion + ", Crítico " + d.critico + ")</title></rect>";
+      });
+      el.innerHTML = svg + "</svg>";
+      el.querySelectorAll(".zona-mes").forEach(function (r) {
+        r.onclick = function () { F.mes = F.mes === r.dataset.mes ? "" : r.dataset.mes; aplicar(); };
       });
     }
 
