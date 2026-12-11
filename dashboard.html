@@ -37,15 +37,21 @@
 
     <!-- ===== Filtros ===== -->
     <section class="panel-filtros" aria-label="Filtros">
-      <div class="panel-filtros__rejilla">
-        <label class="campo panel-filtros__busqueda"><span>Buscar</span>
-          <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" placeholder="Folio, cliente, equipo o lubricante…"></div></label>
+      <div class="filtros-principales">
+        <label class="campo filtros-principales__folio"><span>Buscar por folio / ID de resultado</span>
+          <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" class="mono-input" placeholder="Ej. ALC-2026-5661" autocomplete="off"></div></label>
+        <label class="campo"><span>Cliente</span><select id="f-empresa" data-campo="empresa"></select></label>
         <label class="campo"><span>Periodo</span><select id="f-periodo">
           <option value="">Todo el historial</option><option value="30">Últimos 30 días</option><option value="90">Últimos 3 meses</option>
           <option value="180">Últimos 6 meses</option><option value="365">Últimos 12 meses</option><option value="rango">Rango personalizado…</option></select></label>
-        <label class="campo" id="c-desde" hidden><span>Desde</span><input id="f-desde" type="date"></label>
-        <label class="campo" id="c-hasta" hidden><span>Hasta</span><input id="f-hasta" type="date"></label>
-        <label class="campo"><span>Cliente</span><select id="f-empresa" data-campo="empresa"></select></label>
+        <button class="boton boton--contorno filtros-principales__mas" id="b-mas" type="button" aria-expanded="false" aria-controls="mas-filtros">
+          <span class="icono" aria-hidden="true">tune</span>Más filtros<span class="contador-filtros" id="n-mas" hidden></span></button>
+      </div>
+      <div class="filtros-rango" id="c-rango" hidden>
+        <label class="campo"><span>Desde</span><input id="f-desde" type="date"></label>
+        <label class="campo"><span>Hasta</span><input id="f-hasta" type="date"></label>
+      </div>
+      <div class="panel-filtros__rejilla" id="mas-filtros" hidden>
         <label class="campo"><span>Ciudad</span><select id="f-ciudad" data-campo="ciudad"></select></label>
         <label class="campo"><span>Sector</span><select id="f-sector" data-campo="sector"></select></label>
         <label class="campo"><span>Componente</span><select id="f-componente" data-campo="componente"></select></label>
@@ -363,7 +369,12 @@
     }
 
     // ---------- Filtros activos (chips con X) ----------
+    function contarOcultos() {
+      var n = ["ciudad", "sector", "componente", "lubricante", "equipo", "asesor", "parametro", "correo"].filter(function (c) { return $("f-" + c).value; }).length;
+      $("n-mas").textContent = n; $("n-mas").hidden = !n;
+    }
     function pintarActivos() {
+      contarOcultos();
       var chips = [];
       var q = $("f-texto").value.trim();
       if (q) chips.push(["texto", 'Buscar: "' + q + '"']);
@@ -438,7 +449,12 @@
     };
 
     // ---------- Eventos ----------
-    function mostrarRango() { var r = $("f-periodo").value === "rango"; $("c-desde").hidden = !r; $("c-hasta").hidden = !r; }
+    function mostrarRango() { $("c-rango").hidden = $("f-periodo").value !== "rango"; }
+    $("b-mas").onclick = function () {
+      var abrir = $("mas-filtros").hidden;
+      $("mas-filtros").hidden = !abrir;
+      this.setAttribute("aria-expanded", String(abrir));
+    };
     var tEscribir;
     $("f-texto").oninput = function () { clearTimeout(tEscribir); tEscribir = setTimeout(aplicar, 200); };
     $("f-periodo").onchange = function () { mostrarRango(); aplicar(); };
