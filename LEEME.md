@@ -58,4 +58,6 @@ La forma de los datos que espera el portal está en `js/datos-ejemplo.js` (campo
 
 ## Publicar en Cloudflare
 
+Sitio en línea: https://twilight-salad-0c24.practicante-datos.workers.dev/
+
 El repo ya trae `wrangler.jsonc`, así que un Worker conectado a este repositorio lo publica como sitio estático (sin build). Si cambias el nombre del Worker en Cloudflare, cambia también `"name"` en `wrangler.jsonc`.
