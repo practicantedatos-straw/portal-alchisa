@@ -205,7 +205,8 @@ p { margin: 0; }
 .hero h1 { margin-bottom: 16px; }
 .hero h1 em { font-style: normal; color: var(--azul); }
 .hero__texto { font-size: 17px; color: var(--gris-texto); max-width: 520px; margin-bottom: 28px; }
-.hero__botones { display: flex; gap: 12px; flex-wrap: wrap; }
+.hero__botones { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero .hero__botones .boton--grande { padding: 14px 18px; }
 .hero__confianza { display: flex; gap: 20px; margin-top: 28px; flex-wrap: wrap; color: var(--gris-texto); font-size: 13px; }
 .hero__confianza span { display: inline-flex; align-items: center; gap: 6px; }
 .hero__confianza .icono { color: var(--normal); font-size: 18px; }

@@ -93,7 +93,7 @@
       links = "";
       accion = '<a class="boton boton--fantasma" href="index.html">' + U.icono("arrow_back") + "<span>Volver al inicio</span></a>";
     } else {
-      links = enlace("index.html", "Inicio") + '<a href="index.html#servicios">Servicios</a><a href="index.html#como-funciona">¿Cómo funciona?</a><a href="#pie">Contacto</a>';
+      links = enlace("index.html", "Inicio") + '<a href="index.html#servicios">Servicios</a><a href="index.html#como-funciona">¿Cómo funciona?</a><a href="#pie">Contacto</a>' + enlace("admin.html", "Panel interno", "monitoring");
       accion = '<a class="boton boton--primario" href="login.html">' + U.icono("login") + "<span>Iniciar sesión</span></a>";
     }
 
