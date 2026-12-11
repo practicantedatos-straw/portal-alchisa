@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Dashboard de muestras · Panel interno Alchisa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/logo-alchisa.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Ubuntu+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="js/config.js"></script>
+  <script src="js/datos-ejemplo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/datos-admin-ejemplo.js"></script>
+  <script src="js/graficas.js"></script>
+</head>
+<body data-sin-chat>
+  <div id="encabezado" data-tipo="admin"></div>
+
+  <main class="contenedor portal">
+    <div class="admin-cabeza">
+      <div>
+        <span class="etiqueta-seccion">Panel interno del laboratorio</span>
+        <h1 style="margin-top:8px">Dashboard de muestras de todos los clientes</h1>
+        <p class="texto-suave" id="rango-datos">Cargando…</p>
+      </div>
+      <div class="admin-cabeza__acciones">
+        <button class="boton boton--contorno" id="b-limpiar" type="button"><span class="icono" aria-hidden="true">filter_alt_off</span>Limpiar filtros</button>
+        <button class="boton boton--primario" id="b-csv" type="button"><span class="icono" aria-hidden="true">download</span>Exportar a Excel (CSV)</button>
+      </div>
+    </div>
+
+    <!-- ===== Filtros ===== -->
+    <section class="panel-filtros" aria-label="Filtros">
+      <div class="panel-filtros__rejilla">
+        <label class="campo panel-filtros__busqueda"><span>Buscar</span>
+          <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" placeholder="Folio, cliente, equipo o lubricante…"></div></label>
+        <label class="campo"><span>Periodo</span><select id="f-periodo">
+          <option value="">Todo el historial</option><option value="30">Últimos 30 días</option><option value="90">Últimos 3 meses</option>
+          <option value="180">Últimos 6 meses</option><option value="365">Últimos 12 meses</option><option value="rango">Rango personalizado…</option></select></label>
+        <label class="campo" id="c-desde" hidden><span>Desde</span><input id="f-desde" type="date"></label>
+        <label class="campo" id="c-hasta" hidden><span>Hasta</span><input id="f-hasta" type="date"></label>
+        <label class="campo"><span>Cliente</span><select id="f-empresa" data-campo="empresa"></select></label>
+        <label class="campo"><span>Ciudad</span><select id="f-ciudad" data-campo="ciudad"></select></label>
+        <label class="campo"><span>Sector</span><select id="f-sector" data-campo="sector"></select></label>
+        <label class="campo"><span>Componente</span><select id="f-componente" data-campo="componente"></select></label>
+        <label class="campo"><span>Lubricante</span><select id="f-lubricante" data-campo="lubricante"></select></label>
+        <label class="campo"><span>Equipo</span><select id="f-equipo" data-campo="equipo"></select></label>
+        <label class="campo"><span>Asesor</span><select id="f-asesor" data-campo="asesor"></select></label>
+        <label class="campo"><span>Parámetro fuera de límite</span><select id="f-parametro"></select></label>
+        <label class="campo"><span>Enviado por correo</span><select id="f-correo">
+          <option value="">Todos</option><option value="si">Sí, ya se envió</option><option value="no">No, pendiente</option></select></label>
+      </div>
+      <div class="panel-filtros__fila">
+        <div class="chips-estado" role="group" aria-label="Estado">
+          <span>Estado:</span>
+          <button class="chip" data-estado="normal" aria-pressed="false"><i style="background:var(--normal)"></i>Normal</button>
+          <button class="chip" data-estado="precaucion" aria-pressed="false"><i style="background:var(--precaucion)"></i>Precaución</button>
+          <button class="chip" data-estado="critico" aria-pressed="false"><i style="background:var(--critico)"></i>Crítico</button>
+        </div>
+        <div class="filtros-activos" id="filtros-activos"></div>
+      </div>
+    </section>
+
+    <!-- ===== Indicadores ===== -->
+    <section class="kpis-admin" aria-label="Indicadores">
+      <div class="kpi kpi--total"><div class="kpi__fila">Muestras<span class="icono" aria-hidden="true">science</span></div><strong id="k-total">–</strong><small id="k-total-s">en la selección</small></div>
+      <div class="kpi kpi--dorado"><div class="kpi__fila">Clientes<span class="icono" aria-hidden="true" style="color:var(--dorado)">apartment</span></div><strong id="k-clientes">–</strong><small id="k-equipos">–</small></div>
+      <div class="kpi kpi--normal"><div class="kpi__fila">Normal<span class="icono icono--lleno" aria-hidden="true">check_circle</span></div><strong id="k-normal">–</strong><small id="k-normal-p">–</small></div>
+      <div class="kpi kpi--precaucion"><div class="kpi__fila">Precaución<span class="icono icono--lleno" aria-hidden="true">warning</span></div><strong id="k-precaucion">–</strong><small id="k-precaucion-p">–</small></div>
+      <div class="kpi kpi--critico"><div class="kpi__fila">Crítico<span class="icono icono--lleno" aria-hidden="true">error</span></div><strong id="k-critico">–</strong><small id="k-critico-p">–</small></div>
+      <div class="kpi"><div class="kpi__fila">Entrega promedio<span class="icono" aria-hidden="true" style="color:var(--azul)">schedule</span></div><strong id="k-entrega">–</strong><small id="k-correo">–</small></div>
+    </section>
+
+    <!-- ===== Gráficas ===== -->
+    <section class="graficas-admin" aria-label="Gráficas">
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">bar_chart</span><div><h2>Muestras por mes</h2><small>Clic en un mes para filtrar</small></div></div>
+        <div class="barras-mes" id="g-meses"></div>
+        <div class="leyenda-linea"><span><i style="background:var(--normal)"></i>Normal</span><span><i style="background:var(--precaucion)"></i>Precaución</span><span><i style="background:var(--critico)"></i>Crítico</span></div>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">donut_large</span><div><h2>Distribución por estado</h2><small>Clic en un color para filtrar</small></div></div>
+        <div class="dona-caja"><div id="g-dona" class="dona-clic"></div><ul class="leyenda" id="g-leyenda"></ul></div>
+      </div>
+    </section>
+    <section class="graficas-admin graficas-admin--3" aria-label="Más gráficas">
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">apartment</span><div><h2>Por cliente</h2><small>Clic para filtrar</small></div></div>
+        <ul class="barras-h" id="g-clientes"></ul>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">settings</span><div><h2>Por componente</h2><small>Clic para filtrar</small></div></div>
+        <ul class="barras-h" id="g-componentes"></ul>
+      </div>
+      <div class="tarjeta">
+        <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">warning</span><div><h2>Parámetros fuera de límite</h2><small>Cuántas muestras tienen cada problema</small></div></div>
+        <ul class="barras-h" id="g-parametros"></ul>
+      </div>
+    </section>
+
+    <!-- ===== Tabla ===== -->
+    <section class="tabla-caja" aria-label="Lista de muestras" style="margin-top:4px">
+      <div class="tabla-caja__encabezado"><h2>Muestras</h2><span class="contador" id="contador">–</span></div>
+      <div style="overflow-x:auto"><table class="tabla tabla--clic tabla--admin">
+        <thead><tr>
+          <th><button data-col="folio">Folio<span class="icono">unfold_more</span></button></th>
+          <th><button data-col="empresa">Cliente<span class="icono">unfold_more</span></button></th>
+          <th><button data-col="equipo">Equipo<span class="icono">unfold_more</span></button></th>
+          <th><button data-col="estado">Estado<span class="icono">unfold_more</span></button></th>
+          <th><button data-col="lubricante">Lubricante<span class="icono">unfold_more</span></button></th>
+          <th><button data-col="fecha_muestreo">Fecha<span class="icono">unfold_more</span></button></th>
+          <th>Correo</th>
+          <th><span class="sr-only">Ver</span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table></div>
+      <div id="tabla-vacia"></div>
+      <div class="paginacion">
+        <span id="pag-info"></span>
+        <div class="paginacion__botones" id="pag-botones"></div>
+        <label>Filas: <select id="pag-tam"><option>10</option><option selected>15</option><option>25</option><option>50</option></select></label>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie" data-tipo="corto"></footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", async function () {
+    var U = AlchisaUI, G = AlchisaGraficas;
+    var MESES = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    var ORDEN_ESTADO = { critico: 0, precaucion: 1, normal: 2 };
+    var todas = [], filtradas = [];
+    var pagina = 1, orden = { col: "fecha_muestreo", dir: -1 };
+    var $ = function (id) { return document.getElementById(id); };
+
+    // Estado de los filtros
+    var F = { estados: new Set(), mes: "" };
+    var CAMPOS = ["empresa", "ciudad", "sector", "componente", "lubricante", "equipo", "asesor"];
+    var ETIQUETAS = { empresa: "Cliente", ciudad: "Ciudad", sector: "Sector", componente: "Componente", lubricante: "Lubricante", equipo: "Equipo", asesor: "Asesor" };
+
+    function opciones(sel, valores, todos) {
+      var actual = sel.value;
+      sel.innerHTML = '<option value="">' + todos + "</option>" + valores.map(function (v) { return '<option value="' + U.escapar(v) + '">' + U.escapar(v) + "</option>"; }).join("");
+      sel.value = valores.indexOf(actual) > -1 ? actual : "";
+    }
+    function unicos(lista, campo) { return Array.from(new Set(lista.map(function (m) { return m[campo]; }))).sort(); }
+    function sumarDias(iso, d) { var f = new Date(iso); f.setDate(f.getDate() + d); return f.toISOString().slice(0, 10); }
+    var HOY = "2026-12-10"; // Con datos reales usar: new Date().toISOString().slice(0, 10)
+
+    // ---------- Aplicar filtros ----------
+    function pasa(m, ignorar) {
+      var q = $("f-texto").value.trim().toLowerCase();
+      if (q && (m.folio + " " + m.empresa + " " + m.equipo + " " + m.lubricante + " " + m.componente).toLowerCase().indexOf(q) === -1) return false;
+      for (var i = 0; i < CAMPOS.length; i++) {
+        var c = CAMPOS[i], v = $("f-" + c).value;
+        if (c !== ignorar && v && m[c] !== v) return false;
+      }
+      var per = $("f-periodo").value;
+      if (per === "rango") {
+        if ($("f-desde").value && m.fecha_muestreo < $("f-desde").value) return false;
+        if ($("f-hasta").value && m.fecha_muestreo > $("f-hasta").value) return false;
+      } else if (per && m.fecha_muestreo < sumarDias(HOY, -Number(per))) return false;
+      if (F.mes && ignorar !== "mes" && m.fecha_muestreo.slice(0, 7) !== F.mes) return false;
+      if (F.estados.size && ignorar !== "estado" && !F.estados.has(m.estado)) return false;
+      var p = $("f-parametro").value;
+      if (p && !m.parametros.some(function (x) { return x.clave === p && x.estado !== "normal"; })) return false;
+      var c2 = $("f-correo").value;
+      if (c2 && (c2 === "si") !== !!m.enviado_por_correo) return false;
+      return true;
+    }
+
+    function aplicar(reiniciarPagina) {
+      if (reiniciarPagina !== false) pagina = 1;
+      filtradas = todas.filter(function (m) { return pasa(m); });
+      pintarKpis(); pintarMeses(); pintarDona(); pintarBarrasH(); pintarTabla(); pintarActivos();
+    }
+
+    // ---------- Indicadores ----------
+    function pintarKpis() {
+      var n = filtradas.length, c = { normal: 0, precaucion: 0, critico: 0 }, dias = 0, enviados = 0;
+      filtradas.forEach(function (m) {
+        c[m.estado]++;
+        if (m.fecha_reporte) dias += (new Date(m.fecha_reporte) - new Date(m.fecha_muestreo)) / 86400000;
+        if (m.enviado_por_correo) enviados++;
+      });
+      var pct = function (x) { return n ? (Math.round(x / n * 1000) / 10).toLocaleString("es-MX") + " %" : "0 %"; };
+      $("k-total").textContent = U.numero(n);
+      $("k-total-s").textContent = "de " + U.numero(todas.length) + " en total";
+      $("k-clientes").textContent = unicos(filtradas, "empresa").length;
+      $("k-equipos").textContent = unicos(filtradas, "equipo").length + " tipos de equipo";
+      ["normal", "precaucion", "critico"].forEach(function (k) { $("k-" + k).textContent = U.numero(c[k]); $("k-" + k + "-p").textContent = pct(c[k]) + " de la selección"; });
+      $("k-entrega").textContent = n ? (Math.round(dias / n * 10) / 10).toLocaleString("es-MX") + " días" : "–";
+      $("k-correo").textContent = pct(enviados) + " enviadas por correo";
+    }
+
+    // ---------- Muestras por mes ----------
+    function pintarMeses() {
+      var base = todas.filter(function (m) { return pasa(m, "mes"); });
+      var mapa = {};
+      base.forEach(function (m) {
+        var k = m.fecha_muestreo.slice(0, 7);
+        mapa[k] = mapa[k] || { normal: 0, precaucion: 0, critico: 0, total: 0 };
+        mapa[k][m.estado]++; mapa[k].total++;
+      });
+      var llaves = Object.keys(mapa).sort().slice(-12);
+      var max = Math.max.apply(null, llaves.map(function (k) { return mapa[k].total; }).concat([1]));
+      $("g-meses").innerHTML = llaves.length ? llaves.map(function (k) {
+        var d = mapa[k], p = k.split("-");
+        var pila = ["normal", "precaucion", "critico"].map(function (e) {
+          return d[e] ? '<span style="height:' + (d[e] / max * 100) + "%;background:" + G.COLORES[e] + '"></span>' : "";
+        }).join("");
+        return '<button class="barras-mes__col' + (F.mes && F.mes !== k ? " atenuada" : "") + '" data-mes="' + k + '" aria-pressed="' + (F.mes === k) + '" title="' + MESES[+p[1] - 1] + " " + p[0] + ": " + d.total + ' muestras">' +
+          "<b>" + d.total + '</b><div class="barras-mes__pila">' + pila + "</div><small>" + MESES[+p[1] - 1] + " " + p[0].slice(2) + "</small></button>";
+      }).join("") : '<p class="texto-suave">Sin datos para estos filtros.</p>';
+      $("g-meses").querySelectorAll("[data-mes]").forEach(function (b) {
+        b.onclick = function () { F.mes = F.mes === b.dataset.mes ? "" : b.dataset.mes; aplicar(); };
+      });
+    }
+
+    // ---------- Dona ----------
+    function pintarDona() {
+      var base = todas.filter(function (m) { return pasa(m, "estado"); });
+      var c = { normal: 0, precaucion: 0, critico: 0 };
+      base.forEach(function (m) { c[m.estado]++; });
+      var n = base.length || 1;
+      G.dona($("g-dona"), c);
+      // Hacer clic en los arcos de la dona
+      var arcos = $("g-dona").querySelectorAll("circle[stroke-dasharray]");
+      var claves = ["normal", "precaucion", "critico"].filter(function (k) { return c[k]; });
+      arcos.forEach(function (a, i) { a.setAttribute("data-estado", claves[i]); a.onclick = function () { alternarEstado(claves[i]); }; });
+      $("g-leyenda").innerHTML = ["normal", "precaucion", "critico"].map(function (k) {
+        var activo = !F.estados.size || F.estados.has(k);
+        return '<li style="cursor:pointer;opacity:' + (activo ? 1 : .4) + '" data-estado="' + k + '"><i style="background:' + G.COLORES[k] + '"></i>' + U.ESTADOS[k].texto + "<b>" + U.numero(c[k]) + " · " + Math.round(c[k] / n * 100) + " %</b></li>";
+      }).join("");
+      $("g-leyenda").querySelectorAll("li").forEach(function (li) { li.onclick = function () { alternarEstado(li.dataset.estado); }; });
+    }
+    function alternarEstado(e) {
+      if (F.estados.has(e)) F.estados.delete(e); else F.estados.add(e);
+      document.querySelectorAll(".chip[data-estado]").forEach(function (ch) { ch.setAttribute("aria-pressed", String(F.estados.has(ch.dataset.estado))); });
+      aplicar();
+    }
+
+    // ---------- Barras horizontales ----------
+    function barrasPorCampo(contenedor, campo, limite) {
+      var base = todas.filter(function (m) { return pasa(m, campo); });
+      var mapa = {};
+      base.forEach(function (m) {
+        var k = m[campo]; mapa[k] = mapa[k] || { normal: 0, precaucion: 0, critico: 0, total: 0 };
+        mapa[k][m.estado]++; mapa[k].total++;
+      });
+      var filas = Object.keys(mapa).sort(function (a, b) { return mapa[b].total - mapa[a].total; }).slice(0, limite || 8);
+      var max = Math.max.apply(null, filas.map(function (k) { return mapa[k].total; }).concat([1]));
+      var actual = $("f-" + campo).value;
+      contenedor.innerHTML = filas.length ? filas.map(function (k) {
+        var d = mapa[k];
+        var seg = ["normal", "precaucion", "critico"].map(function (e) { return d[e] ? '<span style="width:' + (d[e] / max * 100) + "%;background:" + G.COLORES[e] + '" title="' + U.ESTADOS[e].texto + ": " + d[e] + '"></span>' : ""; }).join("");
+        return '<li><button data-valor="' + U.escapar(k) + '" aria-pressed="' + (actual === k) + '"><span class="barras-h__nombre" title="' + U.escapar(k) + '">' + U.escapar(k) + '</span><span class="barras-h__pista">' + seg + '</span><span class="barras-h__valor">' + d.total + "</span></button></li>";
+      }).join("") : '<li class="texto-suave">Sin datos.</li>';
+      contenedor.querySelectorAll("button").forEach(function (b) {
+        b.onclick = function () { var s = $("f-" + campo); s.value = s.value === b.dataset.valor ? "" : b.dataset.valor; aplicar(); };
+      });
+    }
+    function pintarBarrasH() {
+      barrasPorCampo($("g-clientes"), "empresa", 8);
+      barrasPorCampo($("g-componentes"), "componente", 8);
+      // Parámetros fuera de límite
+      var cuenta = {};
+      filtradas.forEach(function (m) { m.parametros.forEach(function (p) {
+        if (p.estado === "normal") return;
+        cuenta[p.clave] = cuenta[p.clave] || { nombre: p.nombre, precaucion: 0, critico: 0, total: 0 };
+        cuenta[p.clave][p.estado]++; cuenta[p.clave].total++;
+      }); });
+      var claves = Object.keys(cuenta).sort(function (a, b) { return cuenta[b].total - cuenta[a].total; }).slice(0, 8);
+      var max = Math.max.apply(null, claves.map(function (k) { return cuenta[k].total; }).concat([1]));
+      var actual = $("f-parametro").value;
+      $("g-parametros").innerHTML = claves.length ? claves.map(function (k) {
+        var d = cuenta[k];
+        return '<li><button data-valor="' + k + '" aria-pressed="' + (actual === k) + '"><span class="barras-h__nombre">' + d.nombre + '</span><span class="barras-h__pista">' +
+          (d.precaucion ? '<span style="width:' + (d.precaucion / max * 100) + "%;background:" + G.COLORES.precaucion + '"></span>' : "") +
+          (d.critico ? '<span style="width:' + (d.critico / max * 100) + "%;background:" + G.COLORES.critico + '"></span>' : "") +
+          '</span><span class="barras-h__valor">' + d.total + "</span></button></li>";
+      }).join("") : '<li class="lista-vacia"><span class="icono">verified</span>Ningún parámetro fuera de límite.</li>';
+      $("g-parametros").querySelectorAll("button").forEach(function (b) {
+        b.onclick = function () { var s = $("f-parametro"); s.value = s.value === b.dataset.valor ? "" : b.dataset.valor; aplicar(); };
+      });
+    }
+
+    // ---------- Tabla ----------
+    function pintarTabla() {
+      var lista = filtradas.slice().sort(function (a, b) {
+        var x = a[orden.col], y = b[orden.col];
+        if (orden.col === "estado") { x = ORDEN_ESTADO[x]; y = ORDEN_ESTADO[y]; }
+        return (x > y ? 1 : x < y ? -1 : 0) * orden.dir;
+      });
+      var tam = Number($("pag-tam").value), paginas = Math.max(1, Math.ceil(lista.length / tam));
+      pagina = Math.min(pagina, paginas);
+      var trozo = lista.slice((pagina - 1) * tam, pagina * tam);
+      $("contador").textContent = U.numero(lista.length) + (lista.length === 1 ? " muestra" : " muestras");
+      $("tbody").innerHTML = trozo.map(function (m) {
+        return '<tr data-folio="' + m.folio + '"><td><span class="mono">' + m.folio + "</span></td>" +
+          "<td><strong>" + U.escapar(m.empresa) + '</strong><small class="texto-suave" style="display:block;font-size:12px">' + U.escapar(m.ciudad) + "</small></td>" +
+          '<td><div class="equipo-celda"><div class="foto" data-foto="' + m.foto + '"></div><div>' + U.escapar(m.equipo) + "<small>" + U.escapar(m.componente) + "</small></div></div></td>" +
+          "<td>" + U.insignia(m.estado) + "</td>" +
+          "<td>" + U.escapar(m.lubricante) + '</td><td class="num">' + U.fecha(m.fecha_muestreo) + "</td>" +
+          "<td>" + (m.enviado_por_correo ? '<span class="icono correo-si" title="Enviado">mark_email_read</span>' : '<span class="icono correo-no" title="Pendiente">schedule_send</span>') + "</td>" +
+          '<td class="accion"><span class="enlace-flecha">Ver<span class="icono">chevron_right</span></span></td></tr>';
+      }).join("");
+      $("tabla-vacia").innerHTML = lista.length ? "" : '<div class="estado-vacio"><div class="estado-vacio__icono"><span class="icono">search_off</span></div><h3>No hay muestras con estos filtros</h3><p>Quita algún filtro para ver más resultados.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="document.getElementById(\'b-limpiar\').click()">Limpiar filtros</button></div></div>';
+      $("tbody").querySelectorAll("tr").forEach(function (tr) { tr.onclick = function () { abrirCajon(tr.dataset.folio); }; });
+      document.querySelectorAll("th button[data-col]").forEach(function (b) {
+        var activo = b.dataset.col === orden.col;
+        if (activo) b.setAttribute("data-orden", orden.dir); else b.removeAttribute("data-orden");
+        b.querySelector(".icono").textContent = activo ? (orden.dir === 1 ? "arrow_upward" : "arrow_downward") : "unfold_more";
+      });
+
+      // Paginación
+      $("pag-info").textContent = lista.length ? "Mostrando " + ((pagina - 1) * tam + 1) + "–" + Math.min(pagina * tam, lista.length) + " de " + U.numero(lista.length) : "";
+      var nums = [];
+      for (var i = 1; i <= paginas; i++) if (i === 1 || i === paginas || Math.abs(i - pagina) <= 1) nums.push(i); else if (nums[nums.length - 1] !== "…") nums.push("…");
+      $("pag-botones").innerHTML = '<button data-p="' + (pagina - 1) + '"' + (pagina === 1 ? " disabled" : "") + ' aria-label="Anterior"><span class="icono" style="font-size:18px">chevron_left</span></button>' +
+        nums.map(function (n) { return n === "…" ? "<span>…</span>" : '<button data-p="' + n + '" aria-current="' + (n === pagina) + '">' + n + "</button>"; }).join("") +
+        '<button data-p="' + (pagina + 1) + '"' + (pagina === paginas ? " disabled" : "") + ' aria-label="Siguiente"><span class="icono" style="font-size:18px">chevron_right</span></button>';
+      $("pag-botones").querySelectorAll("button").forEach(function (b) { b.onclick = function () { pagina = Number(b.dataset.p); pintarTabla(); }; });
+      U.cargarFotos();
+    }
+
+    // ---------- Filtros activos (chips con X) ----------
+    function pintarActivos() {
+      var chips = [];
+      var q = $("f-texto").value.trim();
+      if (q) chips.push(["texto", 'Buscar: "' + q + '"']);
+      CAMPOS.forEach(function (c) { if ($("f-" + c).value) chips.push([c, ETIQUETAS[c] + ": " + $("f-" + c).value]); });
+      if ($("f-periodo").value) chips.push(["periodo", "Periodo: " + $("f-periodo").selectedOptions[0].text.replace("…", "")]);
+      if (F.mes) { var p = F.mes.split("-"); chips.push(["mes", "Mes: " + MESES[+p[1] - 1] + " " + p[0]]); }
+      F.estados.forEach(function (e) { chips.push(["estado:" + e, "Estado: " + U.ESTADOS[e].texto]); });
+      if ($("f-parametro").value) chips.push(["parametro", "Fuera de límite: " + $("f-parametro").selectedOptions[0].text]);
+      if ($("f-correo").value) chips.push(["correo", "Correo: " + $("f-correo").selectedOptions[0].text]);
+      $("filtros-activos").innerHTML = chips.map(function (c) {
+        return '<span class="filtro-activo">' + U.escapar(c[1]) + '<button data-quitar="' + U.escapar(c[0]) + '" aria-label="Quitar filtro"><span class="icono">close</span></button></span>';
+      }).join("");
+      $("filtros-activos").querySelectorAll("button").forEach(function (b) {
+        b.onclick = function () {
+          var k = b.dataset.quitar;
+          if (k === "texto") $("f-texto").value = "";
+          else if (k === "mes") F.mes = "";
+          else if (k.indexOf("estado:") === 0) { alternarEstado(k.slice(7)); return; }
+          else if (k === "periodo") { $("f-periodo").value = ""; mostrarRango(); }
+          else $("f-" + k).value = "";
+          aplicar();
+        };
+      });
+    }
+
+    // ---------- Panel lateral con el detalle ----------
+    function abrirCajon(folio) {
+      var m = todas.find(function (x) { return x.folio === folio; });
+      if (!m) return;
+      var fondo = document.createElement("div"); fondo.className = "cajon-fondo";
+      var caj = document.createElement("aside"); caj.className = "cajon"; caj.setAttribute("aria-label", "Detalle de " + folio);
+      caj.innerHTML = '<button class="cajon__cerrar" aria-label="Cerrar"><span class="icono">close</span></button>' +
+        '<div class="foto cajon__foto" data-foto="' + m.foto + '"></div>' +
+        '<div class="cajon__cabeza"><small class="texto-suave">Folio de muestra</small><h2>' + m.folio + '</h2><div style="margin-top:8px">' + U.insignia(m.estado) + "</div></div>" +
+        '<div class="cajon__cuerpo"><div class="tarjeta"><dl class="datos-lista">' +
+        [["Cliente", m.empresa], ["Ciudad", m.ciudad], ["Equipo", m.equipo], ["Componente", m.componente], ["Lubricante", m.lubricante], ["Horas del aceite", U.numero(m.horas_aceite) + " h"],
+         ["Fecha de muestreo", U.fecha(m.fecha_muestreo)], ["Fecha de reporte", U.fecha(m.fecha_reporte)], ["Asesor", m.asesor], ["Enviado por correo", m.enviado_por_correo ? "Sí" : "Pendiente"]]
+          .map(function (d) { return "<div><dt>" + d[0] + "</dt><dd>" + U.escapar(d[1]) + "</dd></div>"; }).join("") +
+        '</dl></div><div class="tabla-caja"><table class="tabla"><thead><tr><th>Parámetro</th><th>Valor</th><th>Límite</th><th>Estado</th></tr></thead><tbody>' +
+        m.parametros.map(function (p) { return "<tr><td>" + p.nombre + '</td><td class="num"><strong>' + p.valor + "</strong> " + p.unidad + '</td><td class="num texto-suave">' + p.limite + "</td><td>" + U.insignia(p.estado) + "</td></tr>"; }).join("") +
+        '</tbody></table></div><button class="boton boton--primario boton--ancho" id="cajon-correo"><span class="icono">forward_to_inbox</span>Reenviar reporte al cliente</button></div>';
+      document.body.append(fondo, caj);
+      U.cargarFotos();
+      function cerrar() { fondo.remove(); caj.remove(); document.removeEventListener("keydown", esc); }
+      function esc(e) { if (e.key === "Escape") cerrar(); }
+      fondo.onclick = cerrar; caj.querySelector(".cajon__cerrar").onclick = cerrar;
+      document.addEventListener("keydown", esc);
+      caj.querySelector(".cajon__cerrar").focus();
+      caj.querySelector("#cajon-correo").onclick = async function () {
+        this.disabled = true;
+        await AlchisaAPI.enviarPorCorreo(m.folio, "");
+        U.aviso("Reporte " + m.folio + " reenviado a " + m.empresa);
+        this.disabled = false;
+      };
+    }
+
+    // ---------- Exportar CSV (se abre en Excel) ----------
+    $("b-csv").onclick = function () {
+      var claves = todas.length ? todas[0].parametros.map(function (p) { return p; }) : [];
+      var enc = ["Folio", "Cliente", "Ciudad", "Sector", "Equipo", "Componente", "Lubricante", "Fecha de muestreo", "Fecha de reporte", "Horas del aceite", "Estado", "Asesor", "Enviado por correo"]
+        .concat(claves.map(function (p) { return p.nombre + " (" + p.unidad + ")"; }));
+      var filas = filtradas.map(function (m) {
+        return [m.folio, m.empresa, m.ciudad, m.sector, m.equipo, m.componente, m.lubricante, U.fecha(m.fecha_muestreo), U.fecha(m.fecha_reporte), m.horas_aceite, U.ESTADOS[m.estado].texto, m.asesor, m.enviado_por_correo ? "Sí" : "No"]
+          .concat(claves.map(function (c) { var p = m.parametros.find(function (x) { return x.clave === c.clave; }); return p ? p.valor : ""; }));
+      });
+      var csv = [enc].concat(filas).map(function (f) { return f.map(function (v) { return '"' + String(v).replace(/"/g, '""') + '"'; }).join(","); }).join("\r\n");
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8" }));
+      a.download = "muestras-alchisa-" + new Date().toISOString().slice(0, 10) + ".csv";
+      a.click();
+      U.aviso("Se descargaron " + filtradas.length + " muestras.");
+    };
+
+    // ---------- Eventos ----------
+    function mostrarRango() { var r = $("f-periodo").value === "rango"; $("c-desde").hidden = !r; $("c-hasta").hidden = !r; }
+    var tEscribir;
+    $("f-texto").oninput = function () { clearTimeout(tEscribir); tEscribir = setTimeout(aplicar, 200); };
+    $("f-periodo").onchange = function () { mostrarRango(); aplicar(); };
+    ["f-desde", "f-hasta", "f-parametro", "f-correo"].concat(CAMPOS.map(function (c) { return "f-" + c; })).forEach(function (id) { $(id).onchange = function () { aplicar(); }; });
+    document.querySelectorAll(".chip[data-estado]").forEach(function (ch) { ch.onclick = function () { alternarEstado(ch.dataset.estado); }; });
+    $("pag-tam").onchange = function () { pagina = 1; pintarTabla(); };
+    document.querySelectorAll("th button[data-col]").forEach(function (b) {
+      b.onclick = function () { orden = { col: b.dataset.col, dir: orden.col === b.dataset.col ? -orden.dir : 1 }; pintarTabla(); };
+    });
+    $("b-limpiar").onclick = function () {
+      $("f-texto").value = ""; $("f-periodo").value = ""; $("f-desde").value = ""; $("f-hasta").value = "";
+      $("f-parametro").value = ""; $("f-correo").value = "";
+      CAMPOS.forEach(function (c) { $("f-" + c).value = ""; });
+      F.estados.clear(); F.mes = "";
+      document.querySelectorAll(".chip[data-estado]").forEach(function (ch) { ch.setAttribute("aria-pressed", "false"); });
+      mostrarRango(); aplicar();
+    };
+
+    // ---------- Carga ----------
+    try {
+      todas = await AlchisaAPI.obtenerTodasLasMuestras();
+    } catch (e) {
+      document.querySelector("main").innerHTML = '<div class="tarjeta estado-vacio estado-vacio--error"><div class="estado-vacio__icono"><span class="icono">cloud_off</span></div><h3>No pudimos cargar las muestras</h3><p>Revisa la conexión e intenta de nuevo.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="location.reload()">Reintentar</button></div></div>';
+      return;
+    }
+    CAMPOS.forEach(function (c) { opciones($("f-" + c), unicos(todas, c), c === "empresa" ? "Todos los clientes" : "Todos"); });
+    var params = todas.length ? todas[0].parametros : [];
+    $("f-parametro").innerHTML = '<option value="">Cualquiera</option>' + params.map(function (p) { return '<option value="' + p.clave + '">' + p.nombre + "</option>"; }).join("");
+    var fechas = todas.map(function (m) { return m.fecha_muestreo; }).sort();
+    $("rango-datos").textContent = U.numero(todas.length) + " muestras de " + unicos(todas, "empresa").length + " clientes · del " + U.fecha(fechas[0]) + " al " + U.fecha(fechas[fechas.length - 1]);
+    aplicar();
+  });
+  </script>
+</body>
+</html>

@@ -14,7 +14,7 @@ window.ALCHISA_CONFIG = {
 
   // --- Datos de contacto (aparecen en el pie de página) ---
   CONTACTO: {
-    telefono: "+52 (614) 412 8890",
+    telefono: "+52 (614) 192 6025",
     correo: "resultados@alchisa.com.mx",
     horario: "Lun a Vie: 8:00 – 18:00 h · Sáb: 9:00 – 13:00 h",
     direccion: "Av. Tecnológico 4200, Col. Industrial, Chihuahua, Chih.",

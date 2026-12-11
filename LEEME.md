@@ -12,6 +12,8 @@ Para ver los estados especiales de "Mis resultados" agrega al final de la direcc
 - `resultados.html?demo=error` → "No pudimos cargar tus resultados"
 - `resultados.html?demo=vacio` → "Aún no hay resultados"
 
+Panel interno de prueba: abre `admin.html` (o el enlace "¿Eres personal de Alchisa?" en el login). Trae 260 muestras falsas de 8 clientes.
+
 ## Páginas
 
 | Archivo | Qué es |
@@ -22,6 +24,7 @@ Para ver los estados especiales de "Mis resultados" agrega al final de la direcc
 | `resultados.html` | Mis resultados: resumen, alertas, próximas tomas, filtros y lista de muestras |
 | `detalle.html?folio=...` | Detalle de una muestra: estado, diagnóstico, historial, tendencia y tabla de parámetros |
 | `perfil.html` | Datos de la empresa, asesor y cambio de contraseña |
+| `admin.html` | **Panel interno** (personal de Alchisa): dashboard de todos los clientes y todas sus muestras, con filtros, gráficas que filtran al hacer clic, tabla ordenable y exportación a Excel (CSV) |
 
 ## Dónde cambiar cosas
 
@@ -42,12 +45,13 @@ Todas las páginas piden datos **solo** a través de `js/api.js`. Cada función 
 | `obtenerPerfil` | tabla `clientes` |
 | `obtenerMuestras`, `obtenerMuestra(folio)` | tablas `muestras` + `parametros` |
 | `obtenerProximasTomas` | tabla `proximas_tomas` |
+| `obtenerTodasLasMuestras` (panel interno) | `muestras` + `clientes` + `parametros`, solo para usuarios con rol de administrador |
 | `urlPdf(folio)` | Storage, bucket `reportes` |
 | `enviarPorCorreo(folio, correo)` | Edge Function del chatbot / correo |
 
 Pasos:
 1. En `js/config.js` poner `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `USAR_DATOS_DE_EJEMPLO: false`.
 2. Quitar el comentario de la línea de `supabase-js` en el `<head>` de cada página.
-3. Activar Row Level Security para que cada cliente vea solo sus muestras.
+3. Activar Row Level Security para que cada cliente vea solo sus muestras, y que solo el personal de Alchisa (rol administrador) pueda abrir `admin.html` y leer todas.
 
 La forma de los datos que espera el portal está en `js/datos-ejemplo.js` (campos como `folio`, `equipo`, `componente`, `lubricante`, `fecha_muestreo`, `estado` = `normal` / `precaucion` / `critico`, y una lista de `parametros` con `nombre`, `clave`, `valor`, `unidad`, `limite`, `estado`).

@@ -110,6 +110,22 @@
       return r.data;
     },
 
+    /* ---------- Dashboard interno (personal de Alchisa) ---------- */
+    // Con Supabase, solo usuarios con rol de administrador deben poder leer
+    // las muestras de todos los clientes (se controla con Row Level Security).
+    obtenerTodasLasMuestras: async function () {
+      if (MOCK) {
+        if (demo === "error") { await esperar(null, 600); throw new Error("demo"); }
+        return esperar(window.ALCHISA_DATOS_ADMIN.muestras.slice(), 600);
+      }
+      var r = await supabase.from("muestras")
+        .select("*, clientes(empresa, ciudad, sector, asesor), parametros(*)")
+        .order("fecha_muestreo", { ascending: false });
+      if (r.error) throw r.error;
+      // Aplana los datos del cliente para que el dashboard los lea igual que en el ejemplo
+      return r.data.map(function (m) { return Object.assign({}, m.clientes, m); });
+    },
+
     /* ---------- Acciones ---------- */
     // URL del PDF oficial del reporte (por ejemplo, en Supabase Storage)
     urlPdf: async function (folio) {

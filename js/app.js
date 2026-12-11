@@ -80,10 +80,13 @@
   function encabezado(tipo) {
     var logo = '<a class="encabezado__logo" href="index.html" aria-label="Alchisa, ir al inicio">' +
       '<img src="img/logo-alchisa.png" alt="Alchisa">' +
-      '<span class="encabezado__etiqueta">' + (tipo === "portal" ? "Portal de clientes" : "Laboratorio de aceite") + "</span></a>";
+      '<span class="encabezado__etiqueta">' + (tipo === "portal" ? "Portal de clientes" : tipo === "admin" ? "Panel interno" : "Laboratorio de aceite") + "</span></a>";
 
     var links, accion;
-    if (tipo === "portal") {
+    if (tipo === "admin") {
+      links = enlace("admin.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
+      accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
+    } else if (tipo === "portal") {
       links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("perfil.html", "Mi perfil", "account_circle");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "simple") {
@@ -171,7 +174,7 @@
     var tipo = enc ? enc.getAttribute("data-tipo") : "publico";
 
     // Páginas privadas: si no hay sesión, mandar a iniciar sesión
-    if (tipo === "portal" && !(await window.AlchisaAPI.haySesion())) {
+    if ((tipo === "portal" || tipo === "admin") && !(await window.AlchisaAPI.haySesion())) {
       location.replace("login.html?volver=" + encodeURIComponent(pagina + location.search));
       return;
     }
