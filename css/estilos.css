@@ -786,3 +786,4 @@ p { margin: 0; }
 .certificado span { font-size: 13px; color: #DCE4FB; }
 @media (max-width: 1024px) { .paquetes { grid-template-columns: 1fr; } .individuales { grid-template-columns: 1fr 1fr; } .calidad { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .paquete { grid-template-columns: 1fr; } .paquete__foto { height: 160px; } .individuales { grid-template-columns: 1fr; } .normas li { grid-template-columns: 1fr; gap: 4px; } }
+.hero__foto img, .paso__foto img { object-position: 75% center; }
