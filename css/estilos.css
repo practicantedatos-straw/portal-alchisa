@@ -789,3 +789,7 @@ p { margin: 0; }
 .hero__foto img { object-position: 92% center; }
 .paso__foto img, .paquete__foto img { object-position: 65% 30%; } .beneficios__foto img { object-position: center 30%; }
 .hero__mini { right: auto; left: -18px; top: -18px; width: 34%; }
+.individual { padding: 0 0 20px; overflow: hidden; }
+.individual__foto { aspect-ratio: 16 / 10; }
+.individual > .individual__codigo { margin: -30px 0 0 20px; position: relative; z-index: 1; border: 3px solid #fff; box-sizing: content-box; }
+.individual > div:last-child { padding: 0 20px; }
