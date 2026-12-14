@@ -30,13 +30,16 @@ window.ALCHISA_CONFIG = {
   // y cambia la ruta aquí, por ejemplo: "img/hero.jpg".
   // Si una foto no carga, se ve un fondo azul/dorado en su lugar (no se rompe el diseño).
   FOTOS: {
-    hero: "img/tecnica-laboratorio.webp",
+    hero: "img/ejecutiva-reporte.webp",
+    ejecutiva: "img/ejecutiva-reporte.webp",
+    equipo: "img/equipo-alchisa.webp",
+    entrega: "img/entrega-muestras.webp",
     frascos: "img/frascos-muestras.webp",
     tubo: "img/tecnica-laboratorio-chica.webp",
     maquinaria: "img/mina-excavadora-camion.webp",
     planta: "img/laboratorio-equipos.webp",
     engranes: "img/engranes-aceite.webp",
-    login: "img/mina-excavadora-camion.webp",
+    login: "img/equipo-alchisa.webp",
     excavadora: "img/maquinaria-minera.webp"
   }
 };
