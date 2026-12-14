@@ -31,7 +31,7 @@ window.ALCHISA_CONFIG = {
   // Si una foto no carga, se ve un fondo azul/dorado en su lugar (no se rompe el diseño).
   FOTOS: {
     hero: "img/tecnica-laboratorio.webp",
-    frascos: "img/laboratorio-equipos-chica.webp",
+    frascos: "img/frascos-muestras.webp",
     tubo: "img/tecnica-laboratorio-chica.webp",
     maquinaria: "img/mina-excavadora-camion.webp",
     planta: "img/laboratorio-equipos.webp",
