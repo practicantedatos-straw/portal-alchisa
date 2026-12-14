@@ -25,8 +25,8 @@
   --critico: #B91C1C;  --critico-fondo: #FEE2E2;  --critico-texto: #7F1D1D;
 
   /* Tipografía */
-  --f-titulo: "Outfit", system-ui, sans-serif;
-  --f-cuerpo: "Ubuntu Sans", system-ui, sans-serif;
+  --f-titulo: "Montserrat", system-ui, sans-serif;
+  --f-cuerpo: "Montserrat", system-ui, sans-serif;
   --f-mono: "Source Code Pro", ui-monospace, monospace;
 
   /* Formas */
@@ -53,7 +53,7 @@ body {
 img { max-width: 100%; display: block; }
 a { color: var(--azul); }
 h1, h2, h3, h4 { font-family: var(--f-titulo); line-height: 1.2; margin: 0; color: var(--texto); }
-h1 { font-size: clamp(28px, 4vw, 42px); letter-spacing: -.5px; }
+h1 { font-size: clamp(26px, 3.6vw, 40px); letter-spacing: -.8px; font-weight: 800; }
 h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.25px; }
 h3 { font-size: 18px; font-weight: 600; }
 p { margin: 0; }
@@ -124,6 +124,7 @@ p { margin: 0; }
 .foto {
   position: relative; overflow: hidden;
   background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 18c-9 13-17 23-17 33a17 17 0 0 0 34 0c0-10-8-20-17-33z' fill='%23C9A646' fill-opacity='.55'/%3E%3Cpath d='M43 52a8 8 0 0 0 8 8' stroke='%23fff' stroke-opacity='.6' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 34% no-repeat,
     radial-gradient(circle at 75% 30%, rgba(201, 166, 70, .55), transparent 55%),
     linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
 }
