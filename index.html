@@ -100,23 +100,15 @@
           <p>No necesitas ser experto: cada resultado viene con un color y una explicación en palabras sencillas.</p>
         </div>
         <div class="semaforo-demo">
-          <div class="semaforo-demo__item semaforo-demo__item--normal">
-            <div class="semaforo-demo__cabeza"><span class="semaforo-demo__luz"><span class="icono icono--lleno" aria-hidden="true">check</span></span><span class="semaforo-demo__nivel">Nivel 1</span></div>
-            <h3>Normal</h3>
-            <p>Tu aceite y tu equipo están sanos. Sigue con tu plan de mantenimiento.</p>
-            <div class="semaforo-demo__ejemplo"><span>Viscosidad</span><b>Dentro de rango</b></div>
+          <div class="semaforo-demo__caja" aria-hidden="true">
+            <span class="semaforo-demo__luz semaforo-demo__luz--normal"><span class="icono icono--lleno">check</span></span>
+            <span class="semaforo-demo__luz semaforo-demo__luz--precaucion"><span class="icono icono--lleno">priority_high</span></span>
+            <span class="semaforo-demo__luz semaforo-demo__luz--critico"><span class="icono icono--lleno">close</span></span>
           </div>
-          <div class="semaforo-demo__item semaforo-demo__item--precaucion">
-            <div class="semaforo-demo__cabeza"><span class="semaforo-demo__luz"><span class="icono icono--lleno" aria-hidden="true">priority_high</span></span><span class="semaforo-demo__nivel">Nivel 2</span></div>
-            <h3>Precaución</h3>
-            <p>Algo empieza a cambiar. Te decimos qué revisar antes de que se convierta en falla.</p>
-            <div class="semaforo-demo__ejemplo"><span>Hierro (Fe)</span><b>En aumento</b></div>
-          </div>
-          <div class="semaforo-demo__item semaforo-demo__item--critico">
-            <div class="semaforo-demo__cabeza"><span class="semaforo-demo__luz"><span class="icono icono--lleno" aria-hidden="true">close</span></span><span class="semaforo-demo__nivel">Nivel 3</span></div>
-            <h3>Crítico</h3>
-            <p>Requiere atención pronto. Te damos los pasos a seguir y tu asesor te contacta.</p>
-            <div class="semaforo-demo__ejemplo"><span>Agua</span><b>Fuera de límite</b></div>
+          <div class="semaforo-demo__filas">
+            <div class="semaforo-demo__item semaforo-demo__item--normal"><h3>Normal</h3><p>Tu aceite y tu equipo están sanos. Sigue con tu plan de mantenimiento.</p></div>
+            <div class="semaforo-demo__item semaforo-demo__item--precaucion"><h3>Precaución</h3><p>Algo empieza a cambiar. Te decimos qué revisar antes de que se convierta en falla.</p></div>
+            <div class="semaforo-demo__item semaforo-demo__item--critico"><h3>Crítico</h3><p>Requiere atención pronto. Te damos los pasos a seguir y tu asesor te contacta.</p></div>
           </div>
         </div>
       </div>

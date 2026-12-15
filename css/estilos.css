@@ -281,28 +281,19 @@ p { margin: 0; }
 .beneficio h3 { font-size: 16px; margin-bottom: 6px; }
 .beneficio p { color: var(--gris-texto); font-size: 14px; }
 
-.semaforo-demo {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
-  background: linear-gradient(135deg, var(--azul) 0%, var(--azul-oscuro) 100%);
-  border-radius: var(--r-lg); padding: 28px; position: relative; overflow: hidden;
-  border-top: 4px solid var(--dorado);
-}
-.semaforo-demo::after { content: ""; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; border-radius: 50%; background: rgba(201,166,70,.12); pointer-events: none; }
-.semaforo-demo__item {
-  --c: var(--normal); --cf: var(--normal-fondo); --ct: var(--normal-texto);
-  position: relative; z-index: 1; background: #fff; border-radius: var(--r-md); padding: 22px;
-  display: flex; flex-direction: column; box-shadow: 0 10px 24px rgba(10,20,60,.18);
-}
-.semaforo-demo__item--precaucion { --c: var(--precaucion); --cf: var(--precaucion-fondo); --ct: var(--precaucion-texto); }
-.semaforo-demo__item--critico { --c: var(--critico); --cf: var(--critico-fondo); --ct: var(--critico-texto); }
-.semaforo-demo__cabeza { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.semaforo-demo__luz { width: 46px; height: 46px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 6px var(--cf); }
-.semaforo-demo__luz .icono { font-size: 26px; }
-.semaforo-demo__nivel { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--dorado-oscuro); background: var(--dorado-claro); padding: 4px 10px; border-radius: 999px; }
-.semaforo-demo__item h3 { color: var(--azul); margin-bottom: 6px; }
-.semaforo-demo__item p { color: var(--gris-texto); flex: 1; }
-.semaforo-demo__ejemplo { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--gris-borde); display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--gris-texto); }
-.semaforo-demo__ejemplo b { color: var(--ct); background: var(--cf); padding: 2px 10px; border-radius: 999px; font-weight: 600; white-space: nowrap; }
+.semaforo-demo { display: grid; grid-template-columns: 150px 1fr; gap: 28px; background: var(--fondo, #F5F6F8); border-radius: var(--r-lg); padding: 28px; }
+.semaforo-demo__caja { background: linear-gradient(180deg, var(--azul), var(--azul-oscuro)); border: 4px solid var(--dorado); border-radius: 60px; padding: 20px 0; display: flex; flex-direction: column; align-items: center; justify-content: space-around; gap: 14px; }
+.semaforo-demo__luz { width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.semaforo-demo__luz .icono { font-size: 38px; }
+.semaforo-demo__luz--normal { background: var(--normal); box-shadow: 0 0 22px #22C55E; }
+.semaforo-demo__luz--precaucion { background: var(--precaucion); box-shadow: 0 0 22px #F59E0B; }
+.semaforo-demo__luz--critico { background: var(--critico); box-shadow: 0 0 22px #EF4444; }
+.semaforo-demo__filas { display: flex; flex-direction: column; justify-content: space-around; gap: 14px; min-width: 0; }
+.semaforo-demo__item { background: #fff; border-radius: var(--r-md); padding: 16px 20px; border-left: 6px solid var(--normal); box-shadow: 0 4px 14px rgba(10,20,60,.08); }
+.semaforo-demo__item--precaucion { border-left-color: #D97706; }
+.semaforo-demo__item--critico { border-left-color: var(--critico); }
+.semaforo-demo__item h3 { color: var(--azul); margin-bottom: 4px; }
+.semaforo-demo__item p { color: var(--gris-texto); margin: 0; }
 
 .testimonios { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .testimonio { background: #fff; border: 1px solid var(--gris-borde); border-radius: var(--r-md); padding: 24px; display: flex; flex-direction: column; gap: 18px; }
@@ -590,7 +581,10 @@ p { margin: 0; }
   .hero__mini { display: none; }
   .hero__flotante { left: 12px; bottom: 12px; }
   .pasos, .testimonios, .semaforo-demo { grid-template-columns: 1fr; }
-  .semaforo-demo { padding: 18px; }
+  .semaforo-demo { padding: 18px; gap: 18px; }
+  .semaforo-demo__caja { flex-direction: row; padding: 14px 20px; justify-content: center; gap: 18px; }
+  .semaforo-demo__luz { width: 58px; height: 58px; }
+  .semaforo-demo__luz .icono { font-size: 30px; }
   .beneficios__foto { min-height: 260px; }
   .pie__rejilla { grid-template-columns: 1fr; gap: 28px; }
   .acceso { grid-template-columns: 1fr; min-height: 0; }
