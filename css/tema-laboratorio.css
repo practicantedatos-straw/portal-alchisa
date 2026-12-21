@@ -249,3 +249,63 @@ a { color: var(--azul); }
   .kpi { padding: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .bienvenida__aceite video { display: none; } }
+
+
+/* =========================================================
+   MIS RESULTADOS · saludo editorial (como Morrow Form + Coral)
+   ========================================================= */
+.saludo-ed { --crema: #F1EADF; --crema-2: #F8F4EC; --tinta: #2A2118; margin-bottom: 28px; border-radius: var(--r-lg); overflow: hidden; background: var(--crema); }
+.saludo-ed__hero { position: relative; isolation: isolate; min-height: clamp(460px, 70vh, 620px); display: grid; place-items: center; text-align: center; color: #fff; overflow: hidden; }
+.saludo-ed__foto { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; transform: scale(1.04); }
+.saludo-ed__hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(ellipse 70% 62% at 50% 48%, rgba(20,14,6,.58) 0, rgba(20,14,6,.28) 70%, rgba(20,14,6,.12) 100%), linear-gradient(180deg, rgba(20,14,6,.1) 0, rgba(20,14,6,.5) 100%); }
+.saludo-ed__texto { padding: clamp(44px, 7vw, 84px) clamp(20px, 5vw, 48px) clamp(110px, 12vw, 120px); max-width: 780px; display: grid; justify-items: center; gap: 14px; }
+.saludo-ed__etiqueta { font: 500 11px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.82); display: flex; align-items: center; gap: 12px; }
+.saludo-ed__etiqueta::before, .saludo-ed__etiqueta::after { content: ""; width: 28px; height: 1px; background: rgba(255,255,255,.55); }
+.saludo-ed h1 { color: #fff; font: 400 clamp(34px, 6vw, 68px)/1.02 var(--f-titulo); letter-spacing: -.045em; }
+.saludo-ed h1 .serif { font-size: 1.08em; }
+.saludo-ed h1 .serif em { color: #FBE7A6; }
+.saludo-ed__bajada { color: rgba(255,255,255,.88); font-size: clamp(15px, 1.8vw, 18px); max-width: 44ch; }
+.saludo-ed__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 999px; font: 600 14.5px/1 var(--f-titulo); text-decoration: none; cursor: pointer; border: 0; transition: background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease); }
+.pill .icono { font-size: 18px; }
+.pill--luz { background: #fff; color: var(--tinta); }
+.pill--linea { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.8); }
+.pill--luz:hover { background: var(--dorado); color: var(--tinta); }
+.pill--linea:hover { background: #fff; color: var(--tinta); box-shadow: none; }
+.saludo-ed .bienvenida__fecha { background: rgba(255,255,255,.14); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); margin-top: 4px; }
+.saludo-ed .bienvenida__fecha .icono { color: #FBE7A6; }
+.saludo-ed__asesor { position: absolute; left: 20px; bottom: 20px; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); color: #fff; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--r-md); }
+.saludo-ed__asesor small { color: rgba(255,255,255,.75); }
+.saludo-ed__asesor a { color: #fff; }
+.saludo-ed__asesor .avatar { background: var(--dorado); color: var(--tinta); }
+
+/* Franja de texto en movimiento */
+.cinta { background: var(--tinta, #2A2118); color: #F3E9D6; overflow: hidden; padding-block: 13px; }
+.cinta__pista { display: flex; align-items: center; gap: 22px; width: max-content; animation: cinta 34s linear infinite; }
+.cinta span { font: italic 400 clamp(15px, 1.8vw, 18px)/1 var(--f-serif); white-space: nowrap; }
+.cinta i { width: 6px; height: 6px; border-radius: 50%; background: var(--dorado); flex: none; }
+@keyframes cinta { to { transform: translateX(-50%); } }
+
+/* Accesos rápidos: tarjetas con foto sobre crema */
+.accesos { padding: clamp(22px, 4vw, 36px); }
+.accesos__rotulo { display: flex; align-items: center; gap: 14px; font: 500 11px/1.2 var(--f-mono); letter-spacing: .1em; text-transform: uppercase; color: #6B5F52; margin-bottom: 16px; }
+.accesos__rotulo i { width: 44px; height: 1px; background: #6B5F52; }
+.accesos__tarjetas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.acceso-ed { display: block; background: var(--crema-2); border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: var(--tinta); box-shadow: 0 20px 40px -32px rgba(42,33,24,.5); transition: transform .4s var(--ease), box-shadow .4s var(--ease); }
+.acceso-ed figure { margin: 0; aspect-ratio: 16 / 10; overflow: hidden; background: #E6DCCB; }
+.acceso-ed img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.acceso-ed img.acceso-ed__clara { object-fit: contain; background: #fff; padding: 6px 0; }
+.acceso-ed span { display: block; padding: 14px 16px 16px; font: 500 15px/1.3 var(--f-titulo); letter-spacing: -.01em; }
+.acceso-ed em { font: italic 400 1.08em var(--f-serif); color: #8A6A10; }
+.acceso-ed:hover { transform: translateY(-3px); box-shadow: 0 26px 50px -30px rgba(42,33,24,.55); }
+.acceso-ed:hover img { transform: scale(1.05); }
+@media (max-width: 860px) {
+  .saludo-ed__asesor { position: static; margin: 0 20px 20px; }
+  .saludo-ed__hero { place-items: end center; }
+  .saludo-ed__texto { padding-bottom: 28px; }
+  .accesos__tarjetas { grid-template-columns: 1fr; }
+  .acceso-ed { display: grid; grid-template-columns: 110px 1fr; align-items: center; }
+  .acceso-ed figure { aspect-ratio: 1; height: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .cinta__pista { animation: none; } }
+#mis-muestras, #alertas, #proximas { scroll-margin-top: 140px; }

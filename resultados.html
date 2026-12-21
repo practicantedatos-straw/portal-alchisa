@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="stylesheet" href="css/tema-laboratorio.css?v=2">
+  <link rel="stylesheet" href="css/tema-laboratorio.css?v=3">
   <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="js/config.js"></script>
@@ -23,21 +23,30 @@
   <div id="encabezado" data-tipo="portal"></div>
 
   <main class="contenedor portal">
-    <!-- Bienvenida: aceite en movimiento difuminado, como el inicio -->
-    <section class="bienvenida bienvenida--aceite">
-      <div class="bienvenida__aceite" aria-hidden="true">
-        <video data-video-aceite muted playsinline loop preload="metadata" poster="img/aceite-video-poster.webp" disablepictureinpicture>
-          <source src="video/aceite.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="bienvenida__contenido">
-        <div>
-          <p class="bienvenida__etiqueta">Portal de clientes</p>
+    <!-- Saludo editorial: foto grande de aceite, título elegante y franja en movimiento -->
+    <section class="saludo-ed" aria-labelledby="saludo">
+      <div class="saludo-ed__hero">
+        <img class="saludo-ed__foto" src="img/reporte-aceite-motor.webp" width="736" height="890" alt="" aria-hidden="true">
+        <div class="saludo-ed__texto">
+          <p class="saludo-ed__etiqueta">Portal de clientes</p>
           <h1 id="saludo">¡Hola!</h1>
-          <p>Aquí consultas tus muestras y descargas tus reportes de laboratorio.</p>
+          <p class="saludo-ed__bajada">Aquí consultas tus muestras y descargas tus reportes de laboratorio.</p>
+          <div class="saludo-ed__acciones">
+            <a class="pill pill--luz" href="#mis-muestras">Ver mis muestras<span class="icono" aria-hidden="true">arrow_downward</span></a>
+            <button class="pill pill--linea" type="button" onclick="abrirChat()">Recibir reporte por correo</button>
+          </div>
           <span class="bienvenida__fecha"><span class="icono" aria-hidden="true">update</span><span id="actualizado">Cargando…</span></span>
         </div>
-        <div class="bienvenida__asesor" id="asesor" hidden></div>
+        <div class="bienvenida__asesor saludo-ed__asesor" id="asesor" hidden></div>
+      </div>
+      <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por equipo</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por equipo</span><i></i><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por equipo</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por equipo</span><i></i></div></div>
+      <div class="accesos">
+        <p class="accesos__rotulo">Accesos rápidos<i></i></p>
+        <div class="accesos__tarjetas">
+          <a class="acceso-ed" href="#mis-muestras"><figure><img src="img/reporte-aceite-garrafas.webp" width="480" height="718" alt="" loading="lazy" class="acceso-ed__clara"></figure><span>Mis muestras <em>— Ver todas</em></span></a>
+          <a class="acceso-ed" href="#alertas"><figure><img src="img/card-gota-luz.webp" width="640" height="800" alt="" loading="lazy"></figure><span>Requieren atención <em>— Revisar</em></span></a>
+          <a class="acceso-ed" href="#proximas"><figure><img src="img/reporte-trabajador.webp" width="736" height="1051" alt="" loading="lazy"></figure><span>Próximas tomas <em>— Planear</em></span></a>
+        </div>
       </div>
     </section>
 
@@ -77,7 +86,7 @@
     </section>
 
     <!-- Lista de muestras -->
-    <section class="tabla-caja" aria-label="Lista de muestras">
+    <section class="tabla-caja" id="mis-muestras" aria-label="Lista de muestras">
       <div class="tabla-caja__encabezado"><h2>Mis <span class="serif"><em>muestras</em></span></h2><span class="contador" id="contador">Cargando…</span></div>
       <div id="tabla-zona"></div>
     </section>
