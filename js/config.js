@@ -34,7 +34,7 @@ window.ALCHISA_CONFIG = {
     ejecutiva: "img/ejecutiva-reporte.webp",
     equipo: "img/equipo-alchisa.webp",
     entrega: "img/entrega-muestras.webp",
-    frascos: "img/fs01-equipo.webp",
+    frascos: "img/analisis-cristaleria-1200.webp",
     tubo: "img/frasco-pipeta.webp",
     frasco: "img/frasco-pipeta.webp",
     fs01: "img/fs01-aplicando-muestra.webp",
@@ -43,7 +43,7 @@ window.ALCHISA_CONFIG = {
     maquinaria: "img/mina-excavadora-camion.webp",
     planta: "img/laboratorio-equipos.webp",
     engranes: "img/engranes-aceite.webp",
-    login: "img/equipo-alchisa.webp",
+    login: "img/analisis-vertido-1200.webp",
     excavadora: "img/maquinaria-minera.webp"
   }
 };

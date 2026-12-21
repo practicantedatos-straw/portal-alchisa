@@ -18,7 +18,7 @@
       inicio += largo;
     });
     el.innerHTML = '<svg viewBox="0 0 140 140" role="img" aria-label="Distribución de muestras por estado">' +
-      '<circle r="' + r + '" cx="70" cy="70" fill="none" stroke="#EEF0F4" stroke-width="18"/>' + arcos +
+      '<circle r="' + r + '" cx="70" cy="70" fill="none" stroke="#F0F2F2" stroke-width="18"/>' + arcos +
       '<text x="70" y="68" text-anchor="middle" class="dona__total">' + total + "</text>" +
       '<text x="70" y="86" text-anchor="middle" class="dona__etiqueta">muestras</text></svg>';
   }
@@ -41,7 +41,7 @@
     // Rejilla
     for (var g = 0; g <= 4; g++) {
       var v = min + (g / 4) * (max - min), yy = y(v);
-      svg += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E4E7ED"/>' +
+      svg += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E2E6E6"/>' +
         '<text x="' + (m.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end" class="graf__eje">' + (Math.round(v * 10) / 10) + "</text>";
     }
     // Banda o línea de límite
@@ -54,11 +54,11 @@
       '<text x="' + (W - m.r) + '" y="' + (y(lim.min) + 14) + '" text-anchor="end" class="graf__limite">Mínimo ' + lim.min + "</text>";
     // Área y línea
     var d = puntos.map(function (p, i) { return (i ? "L" : "M") + x(i) + " " + y(p.valor); }).join(" ");
-    svg += '<path d="' + d + " L" + x(puntos.length - 1) + " " + (H - m.b) + " L" + x(0) + " " + (H - m.b) + ' Z" fill="#1E3FA0" opacity="0.06"/>';
-    svg += '<path d="' + d + '" fill="none" stroke="#1E3FA0" stroke-width="2.5" stroke-linejoin="round"/>';
+    svg += '<path d="' + d + " L" + x(puntos.length - 1) + " " + (H - m.b) + " L" + x(0) + " " + (H - m.b) + ' Z" fill="#1F3437" opacity="0.06"/>';
+    svg += '<path d="' + d + '" fill="none" stroke="#1F3437" stroke-width="2.5" stroke-linejoin="round"/>';
     // Puntos
     puntos.forEach(function (p, i) {
-      svg += '<circle cx="' + x(i) + '" cy="' + y(p.valor) + '" r="5" fill="#fff" stroke="' + (COLORES[p.estado] || "#1E3FA0") + '" stroke-width="2.5"><title>' + p.etiqueta + ": " + p.valor + "</title></circle>" +
+      svg += '<circle cx="' + x(i) + '" cy="' + y(p.valor) + '" r="5" fill="#fff" stroke="' + (COLORES[p.estado] || "#1F3437") + '" stroke-width="2.5"><title>' + p.etiqueta + ": " + p.valor + "</title></circle>" +
         '<text x="' + x(i) + '" y="' + (H - 10) + '" text-anchor="' + (i === 0 && puntos.length > 1 ? "start" : i === puntos.length - 1 ? "end" : "middle") + '" class="graf__eje">' + p.etiqueta + "</text>";
     });
     el.innerHTML = svg + "</svg>";

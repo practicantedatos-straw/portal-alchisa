@@ -4,12 +4,13 @@
   <title>Dashboard · Portal de resultados Alchisa</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/logo-alchisa.png">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Roboto:wght@400;500;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/tema-laboratorio.css?v=1">
   <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="js/config.js"></script>
@@ -26,7 +27,7 @@
     <div class="admin-cabeza">
       <div>
         <span class="etiqueta-seccion">Dashboard interactivo</span>
-        <h1 style="margin-top:8px">Dashboard de muestras</h1>
+        <h1 style="margin-top:8px">Dashboard de <span class="serif"><em>muestras</em></span></h1>
         <p class="texto-suave" id="rango-datos">Cargando…</p>
       </div>
       <div class="admin-cabeza__acciones">
@@ -225,7 +226,7 @@
       var x = function (i) { return llaves.length > 1 ? m.l + i * paso : W / 2; };
       var y = function (v) { return m.t + (1 - v / max) * (H - m.t - m.b); };
       var series = [
-        { k: "total", color: "#1E3FA0", ancho: 3 },
+        { k: "total", color: "#1F3437", ancho: 3 },
         { k: "normal", color: G.COLORES.normal, ancho: 2 },
         { k: "precaucion", color: G.COLORES.precaucion, ancho: 2 },
         { k: "critico", color: G.COLORES.critico, ancho: 2 }
@@ -233,7 +234,7 @@
       var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Muestras por mes">';
       for (var g = 0; g <= 4; g++) {
         var v = Math.round(max * g / 4), yy = y(v);
-        svg += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E4E7ED"/><text x="' + (m.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end" class="graf__eje">' + v + "</text>";
+        svg += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E2E6E6"/><text x="' + (m.l - 8) + '" y="' + (yy + 4) + '" text-anchor="end" class="graf__eje">' + v + "</text>";
       }
       if (F.mes) {
         var iSel = llaves.indexOf(F.mes);
@@ -241,7 +242,7 @@
       }
       series.forEach(function (s) {
         var d = llaves.map(function (k, i) { return (i ? "L" : "M") + x(i) + " " + y(mapa[k][s.k]); }).join(" ");
-        if (s.k === "total") svg += '<path d="' + d + " L" + x(llaves.length - 1) + " " + (H - m.b) + " L" + x(0) + " " + (H - m.b) + ' Z" fill="#1E3FA0" opacity=".06"/>';
+        if (s.k === "total") svg += '<path d="' + d + " L" + x(llaves.length - 1) + " " + (H - m.b) + " L" + x(0) + " " + (H - m.b) + ' Z" fill="#1F3437" opacity=".06"/>';
         svg += '<path d="' + d + '" fill="none" stroke="' + s.color + '" stroke-width="' + s.ancho + '" stroke-linejoin="round" stroke-linecap="round"/>';
         llaves.forEach(function (k, i) {
           svg += '<circle cx="' + x(i) + '" cy="' + y(mapa[k][s.k]) + '" r="' + (s.k === "total" ? 4.5 : 3.5) + '" fill="#fff" stroke="' + s.color + '" stroke-width="2"/>';

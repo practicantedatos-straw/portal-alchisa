@@ -18,7 +18,7 @@ Panel interno de prueba: abre `dashboard.html` (o el enlace "¿Eres personal de 
 
 | Archivo | Qué es |
 |---|---|
-| `index.html` | Inicio público (portada, cómo funciona, semáforo, servicios, beneficios, testimonios, contacto) |
+| `index.html` | Inicio público del **Laboratorio ALCHISA** (diseño nuevo: video de aceite, paquetes, análisis, calidad, cómo enviar, preguntas, contacto). Usa sus propios archivos: `css/sitio.css`, `js/sitio.js`, `fonts/`, `vendor/` y `video/`. Todos los botones "Consultar mi muestra" llevan a `login.html`. Los datos que faltan se ven como marcadores amarillos; el WhatsApp se llena en el objeto `CONTACTO` de `js/sitio.js`. |
 | `login.html` | Iniciar sesión |
 | `recuperar.html` | Recuperar contraseña |
 | `resultados.html` | Mis resultados: resumen, alertas, próximas tomas, filtros y lista de muestras |
@@ -30,7 +30,7 @@ Panel interno de prueba: abre `dashboard.html` (o el enlace "¿Eres personal de 
 
 - **Fotos, teléfono, correo, dirección y horario:** `js/config.js` (un solo lugar para todo el sitio).
   Para usar fotos propias, guárdalas en `img/` y pon la ruta, por ejemplo `"img/hero.jpg"`.
-- **Colores, letras y espacios:** `css/estilos.css` (las variables están al inicio).
+- **Colores, letras y espacios:** `css/tema-laboratorio.css` manda sobre `css/estilos.css` (mismo diseño que el inicio: petróleo `#1F3437`, aceite `#E3B21E`, Montserrat + Instrument Serif + Inter, botones en píldora). El semáforo conserva verde, ámbar y rojo.
 - **Encabezado, pie de página y asistente (chat):** `js/app.js`. Se dibujan igual en todas las páginas.
 - **Datos de ejemplo:** `js/datos-ejemplo.js`.
 

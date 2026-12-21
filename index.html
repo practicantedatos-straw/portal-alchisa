@@ -1,260 +1,320 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX" class="no-js">
 <head>
-  <title>Alchisa · Resultados de análisis de aceite</title>
-  <meta name="description" content="Consulta en línea los resultados de análisis de aceite de tu maquinaria. Laboratorio Alchisa, distribuidor autorizado de lubricantes Mobil.">
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" href="img/logo-alchisa.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Roboto:wght@400;500;700&family=Source+Code+Pro:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css">
-  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
-  <script src="js/config.js"></script>
-  <script src="js/datos-ejemplo.js"></script>
-  <script src="js/api.js"></script>
-  <script src="js/app.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Laboratorio ALCHISA · Análisis de aceite lubricante en Chihuahua</title>
+<meta name="description" content="Análisis de aceite lubricante con normas ASTM: viscosidad, metales, infrarrojo y conteo de partículas. Consulta los resultados de tu muestra en línea.">
+<meta name="theme-color" content="#FFFFFF">
+<!-- Compartir en redes y WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Laboratorio ALCHISA">
+<meta property="og:title" content="Laboratorio ALCHISA · Análisis de aceite lubricante">
+<meta property="og:description" content="Análisis de aceite con datos que cuidan tu maquinaria. Consulta los resultados de tu muestra en línea.">
+<meta property="og:image" content="img/og-imagen.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/montserrat-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/aceite-video-poster.webp" as="image">
+<script>document.documentElement.className=document.documentElement.className.replace('no-js','js');</script>
+<link rel="stylesheet" href="css/sitio.css?v=5">
 </head>
 <body>
-  <div id="encabezado" data-tipo="publico"></div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <main>
-    <!-- ===== Portada ===== -->
-    <section class="hero">
-      <div class="contenedor hero__rejilla">
-        <div>
-          <span class="hero__sello"><span class="icono icono--lleno" aria-hidden="true">verified</span>Distribuidor autorizado de lubricantes Mobil</span>
-          <h1>Tus resultados de <em>análisis de aceite</em>, claros y a un clic</h1>
-          <p class="hero__texto">Entra con tu cuenta, revisa el estado de salud de tu maquinaria con un semáforo fácil de entender y descarga tus reportes oficiales en PDF.</p>
-          <div class="hero__botones">
-            <a class="boton boton--primario boton--grande" href="login.html"><span class="icono" aria-hidden="true">lab_profile</span>Consultar mis resultados</a>
-            <a class="boton boton--contorno boton--grande" href="#como-funciona">¿Cómo funciona?</a>
-          </div>
-          <div class="hero__confianza">
-            <span><span class="icono" aria-hidden="true">check_circle</span>Certificación ISO 9001:2015</span>
-            <span><span class="icono" aria-hidden="true">check_circle</span>Reporte oficial en PDF</span>
-            <span><span class="icono" aria-hidden="true">check_circle</span>Normas ASTM</span>
-          </div>
-        </div>
-        <div class="hero__media">
-          <div class="foto hero__foto" data-foto="hero" data-alt="Ejecutiva de Laboratorio Alchisa revisando un reporte de análisis"></div>
-          <div class="foto hero__mini" data-foto="frascos" data-alt="Frascos con muestras de aceite"></div>
-          <div class="hero__flotante">
-            <span class="icono icono--lleno" aria-hidden="true">check_circle</span>
-            <div><strong>Muestra ALC-2026-8492</strong><small>Estado: Normal · listo para descargar</small></div>
-          </div>
-        </div>
+<!-- ===== INICIO Barra superior ===== -->
+<header class="top" data-top>
+  <div class="wrap top__in">
+    <a class="top__logo" href="#inicio" aria-label="Laboratorio ALCHISA, ir al inicio"><img src="img/lab-logo.png" width="378" height="178" alt="Laboratorio ALCHISA"></a>
+    <nav class="top__nav" aria-label="Principal">
+      <a href="#paquetes">Análisis</a><a href="#calidad">Calidad</a><a href="#enviar">Cómo enviar</a><a href="#contacto">Contacto</a>
+    </nav>
+    <a class="btn" href="login.html" data-portal><span class="top__btn-txt-largo">Consultar mi muestra</span><span class="top__btn-txt-corto">Mi muestra</span><span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+  </div>
+</header>
+<!-- ===== FIN Barra superior ===== -->
+
+<main id="contenido">
+
+<!-- ===== INICIO Portada ===== -->
+<section class="portada wrap" id="inicio" data-portada aria-labelledby="h-portada">
+  <div class="sello">
+    <div class="fondo" aria-hidden="true">
+      <video class="fondo__video" data-video muted playsinline preload="metadata" poster="img/aceite-video-poster.webp" disablepictureinpicture>
+        <source src="video/aceite.mp4" type="video/mp4">
+      </video>
+    </div>
+    <h1 class="marca" id="h-portada">
+      <span class="ln marca__1"><span class="ln__in">Laboratorio</span></span>
+      <span class="ln"><span class="ln__in marca__2">ALCHISA</span></span>
+    </h1>
+    <p class="lema" data-lema>
+      <span class="ln"><span class="ln__in">Análisis de aceite</span></span>
+      <span class="ln"><span class="ln__in"><em>con datos</em> que cuidan</span></span>
+      <span class="ln"><span class="ln__in">tu maquinaria.</span></span>
+    </p>
+    <div class="portada__acciones" data-pieza>
+      <a class="btn btn--cta" href="login.html" data-portal>Consultar mi muestra<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+      <a class="enlace" href="#enviar">¿Cómo envío una muestra?</a>
+    </div>
+  </div>
+  <nav class="indice" aria-label="En esta página" data-indice>
+    <a href="#consultar">Tu reporte</a><a href="#paquetes">Paquetes</a><a href="#analisis">Análisis individuales</a><a href="#calidad">Calidad</a><a href="#enviar">Cómo enviar</a><a href="#preguntas">Preguntas</a>
+  </nav>
+</section>
+<!-- ===== FIN Portada ===== -->
+
+<!-- ===== INICIO Reporte en línea ===== -->
+<section class="sec" id="consultar" aria-labelledby="h-reporte">
+  <span id="como-funciona" aria-hidden="true"></span>
+  <div class="wrap reporte">
+    <div>
+      <p class="sec__nombre dato"><i></i>Tu reporte</p>
+      <h2 class="sec__titulo" id="h-reporte" data-split>Tu reporte, <span class="serif"><em>listo</em></span> en línea.</h2>
+      <p class="sec__intro" data-reveal>Consulta los resultados de cada equipo desde tu celular o tu computadora: un semáforo te dice cómo está y descargas el reporte oficial en PDF.</p>
+      <ol class="pasos" data-pasos>
+        <li class="paso"><span class="paso__n">01</span><h3>Envías tu muestra</h3><p>Nos haces llegar el frasco con el aceite de tu equipo.</p></li>
+        <li class="paso"><span class="paso__n">02</span><h3>La analizamos</h3><p>Medimos tu aceite con métodos de normas ASTM.</p></li>
+        <li class="paso"><span class="paso__n">03</span><h3>Consultas tu reporte</h3><p>Entras con el correo y la contraseña de tu empresa, revisas el semáforo y descargas el PDF.</p></li>
+      </ol>
+      <div class="reporte__acc" data-reveal>
+        <a class="btn" href="login.html" data-portal>Consultar mi muestra<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+        <span class="nota">Tu reporte está listo en <span class="falta">[TIEMPO DE ENTREGA]</span>.</span>
       </div>
-    </section>
+    </div>
+    <figure class="reporte__foto" data-revelar>
+      <img src="img/analista-reporte-1100.webp" srcset="img/analista-reporte-640.webp 640w, img/analista-reporte-1100.webp 1100w" sizes="(min-width:900px) 45vw, 90vw" width="1100" height="747" alt="Analista del Laboratorio ALCHISA revisando un reporte de análisis" loading="lazy">
+      <figcaption class="chip dato">Semáforo y reporte en PDF</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- ===== FIN Reporte en línea ===== -->
 
-    <!-- ===== Cifras ===== -->
-    <section class="cifras" aria-label="Cifras del laboratorio">
-      <div class="contenedor cifras__rejilla">
-        <div class="cifra"><span class="icono" aria-hidden="true">workspace_premium</span><div><strong>ISO 9001:2015</strong><small>laboratorio certificado</small></div></div>
-        <div class="cifra"><span class="icono" aria-hidden="true">verified_user</span><div><strong>NMX-EC-17025</strong><small>procesos de laboratorio</small></div></div>
-        <div class="cifra"><span class="icono" aria-hidden="true">science</span><div><strong>4 normas ASTM</strong><small>métodos internacionales</small></div></div>
-        <div class="cifra"><span class="icono" aria-hidden="true">picture_as_pdf</span><div><strong>PDF</strong><small>reporte oficial descargable</small></div></div>
-      </div>
-    </section>
-
-    <!-- ===== Cómo funciona ===== -->
-    <section class="seccion" id="como-funciona">
-      <div class="contenedor">
-        <div class="seccion__encabezado seccion__encabezado--centro">
-          <span class="etiqueta-seccion">Proceso simple</span>
-          <h2>¿Cómo funciona?</h2>
-          <p>Tres pasos para cuidar la vida útil de tus motores, transmisiones y sistemas hidráulicos.</p>
-        </div>
-        <div class="pasos">
-          <article class="paso">
-            <div class="foto paso__foto" data-foto="entrega" data-alt="Técnico de Laboratorio Alchisa recibiendo la caja de muestras"></div>
-            <div class="paso__cuerpo"><span class="paso__numero">1</span>
-              <h3>Toma tu muestra</h3>
-              <p>Extrae el aceite de tu equipo con el kit Alchisa y envía la botella al laboratorio.</p></div>
-          </article>
-          <article class="paso">
-            <div class="foto paso__foto" data-foto="frasco" data-alt="Frasco de muestra de aceite con pipeta en el laboratorio"></div>
-            <div class="paso__cuerpo"><span class="paso__numero">2</span>
-              <h3>La analizamos</h3>
-              <p>Medimos viscosidad, metales de desgaste y contaminantes con métodos certificados.</p></div>
-          </article>
-          <article class="paso">
-            <div class="foto paso__foto" data-foto="equipo" data-alt="Equipo de Laboratorio Alchisa revisando resultados"></div>
-            <div class="paso__cuerpo"><span class="paso__numero">3</span>
-              <h3>Consulta tu resultado</h3>
-              <p>Entra al portal, revisa tu semáforo y descarga el PDF, o recíbelo en tu correo.</p></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Semáforo ===== -->
-    <section class="seccion seccion--blanca">
-      <div class="contenedor">
-        <div class="seccion__encabezado">
-          <span class="etiqueta-seccion">Fácil de entender</span>
-          <h2>Un semáforo para cada muestra</h2>
-          <p>No necesitas ser experto: cada resultado viene con un color y una explicación en palabras sencillas.</p>
-        </div>
-        <div class="semaforo-demo">
-          <div class="semaforo-demo__caja" aria-hidden="true">
-            <span class="semaforo-demo__luz semaforo-demo__luz--normal"><span class="icono icono--lleno">check</span></span>
-            <span class="semaforo-demo__luz semaforo-demo__luz--precaucion"><span class="icono icono--lleno">priority_high</span></span>
-            <span class="semaforo-demo__luz semaforo-demo__luz--critico"><span class="icono icono--lleno">close</span></span>
-          </div>
-          <div class="semaforo-demo__filas">
-            <div class="semaforo-demo__item semaforo-demo__item--normal"><h3>Normal</h3><p>Tu aceite y tu equipo están sanos. Sigue con tu plan de mantenimiento.</p></div>
-            <div class="semaforo-demo__item semaforo-demo__item--precaucion"><h3>Precaución</h3><p>Algo empieza a cambiar. Te decimos qué revisar antes de que se convierta en falla.</p></div>
-            <div class="semaforo-demo__item semaforo-demo__item--critico"><h3>Crítico</h3><p>Requiere atención pronto. Te damos los pasos a seguir y tu asesor te contacta.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Servicios ===== -->
-    <section class="seccion" id="servicios">
-      <div class="contenedor">
-        <div class="seccion__encabezado seccion__encabezado--centro">
-          <span class="etiqueta-seccion">Servicios de análisis</span>
-          <h2>Nuestro portafolio de servicios</h2>
-          <p>En Laboratorio Alchisa nos complace presentarle opciones para el análisis de aceite lubricante de sus equipos.</p>
-        </div>
-
-        <div class="paquetes">
-          <article class="paquete">
-            <div class="foto paquete__foto" data-foto="entrega" data-alt="Caja de muestras Laboratorio Alchisa"></div>
-            <div class="paquete__cuerpo">
-              <span class="paquete__tipo">Paquete</span>
-              <h3>Análisis Complete</h3>
-              <p>Servicio de análisis físico-químico de aceite lubricante, que incluye:</p>
-              <ul class="paquete__lista">
-                <li><span class="icono" aria-hidden="true">check_circle</span>Medición de viscosidad</li>
-                <li><span class="icono" aria-hidden="true">check_circle</span>Análisis elemental</li>
-                <li><span class="icono" aria-hidden="true">check_circle</span>Análisis por espectroscopía infrarroja (IR)</li>
-              </ul>
-              <p class="paquete__ideal"><span class="icono" aria-hidden="true">lightbulb</span>Ideal para evaluar el estado del lubricante y detectar posibles anomalías en los equipos.</p>
-            </div>
-          </article>
-          <article class="paquete paquete--destacado">
-            <div class="foto paquete__foto" data-foto="maquinaria" data-alt="Maquinaria pesada"></div>
-            <div class="paquete__cuerpo">
-              <span class="paquete__tipo"><span class="icono" aria-hidden="true">star</span>El más completo</span>
-              <h3>Análisis Advanced</h3>
-              <p>Nuestro análisis más completo, que incluye:</p>
-              <ul class="paquete__lista">
-                <li><span class="icono" aria-hidden="true">check_circle</span>Medición de viscosidad</li>
-                <li><span class="icono" aria-hidden="true">check_circle</span>Análisis elemental</li>
-                <li><span class="icono" aria-hidden="true">check_circle</span>Análisis infrarrojo (IR)</li>
-                <li><span class="icono" aria-hidden="true">check_circle</span>Conteo y análisis de partículas</li>
-              </ul>
-              <p class="paquete__ideal"><span class="icono" aria-hidden="true">lightbulb</span>Permite una evaluación más profunda del estado del lubricante y del desgaste interno de la maquinaria.</p>
-            </div>
-          </article>
-        </div>
-
-        <h3 class="subtitulo-seccion">Análisis individuales específicos</h3>
-        <div class="individuales">
-          <article class="individual"><div class="foto individual__foto" data-foto="fs01" data-alt="Aplicando muestra en el equipo FS-01"></div><span class="individual__codigo">FS</span><div><h4>Contaminación</h4><p>Muestra parámetros como contenido de agua, oxidación, nitración, sulfatación y otros de una muestra de aceite lubricante.</p></div></article>
-          <article class="individual"><div class="foto individual__foto" data-foto="fs01equipo" data-alt="Equipo de análisis del laboratorio"></div><span class="individual__codigo">SP</span><div><h4>Metales</h4><p>Muestra diferentes elementos metálicos y no metálicos de una muestra de aceite lubricante.</p></div></article>
-          <article class="individual"><div class="foto individual__foto" data-foto="mp01" data-alt="Pipeta MP-01 para muestra"></div><span class="individual__codigo">MN</span><div><h4>Viscosidad</h4><p>Mide la viscosidad cinemática de una muestra de aceite lubricante.</p></div></article>
-          <article class="individual"><div class="foto individual__foto" data-foto="frasco" data-alt="Frasco de muestra de aceite"></div><span class="individual__codigo">LN</span><div><h4>Conteo de partículas</h4><p>Realiza el conteo de partículas conforme al código de limpieza ISO 4406 de una muestra de aceite lubricante.</p></div></article>
-        </div>
-        <div style="text-align:center;margin-top:28px">
-          <a class="boton boton--primario" href="#pie"><span class="icono" aria-hidden="true">call</span>Solicitar información o kit de muestreo</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Calidad ===== -->
-    <section class="seccion seccion--blanca" id="calidad">
-      <div class="contenedor calidad">
-        <div>
-          <span class="etiqueta-seccion">Calidad respaldada</span>
-          <h2 style="margin:12px 0 10px">Normas internacionales</h2>
-          <p class="texto-suave" style="margin-bottom:24px">Nuestros análisis se realizan conforme a estándares reconocidos internacionalmente, entre ellos:</p>
-          <ul class="normas">
-            <li><strong>ASTM D6595-22</strong><span>Determinación de metales de desgaste y contaminantes.</span></li>
-            <li><strong>ASTM D7596-23</strong><span>Conteo y clasificación de partículas.</span></li>
-            <li><strong>ASTM D8092-22</strong><span>Determinación de viscosidad cinemática.</span></li>
-            <li><strong>ASTM D7889-21</strong><span>Evaluación de propiedades mediante espectroscopía infrarroja.</span></li>
+<!-- ===== INICIO Paquetes ===== -->
+<section class="sec paquetes" id="paquetes" aria-labelledby="h-paquetes">
+  <span id="servicios" aria-hidden="true"></span>
+  <div class="wrap">
+    <p class="sec__nombre dato"><i></i>Paquetes</p>
+    <h2 class="sec__titulo" id="h-paquetes" data-split>Elige qué tan a <span class="serif"><em>fondo</em></span> quieres ver.</h2>
+    <p class="sec__intro" data-reveal>Dos paquetes para conocer el estado de tu lubricante. El Advanced suma el conteo de partículas para ver el desgaste interno.</p>
+    <div class="planes">
+      <article class="plan" data-reveal>
+        <div class="plan__img"><img src="img/analisis-cristaleria-1200.webp" srcset="img/analisis-cristaleria-640.webp 640w, img/analisis-cristaleria-1200.webp 1200w" sizes="(min-width:860px) 46vw, 90vw" width="1200" height="1200" alt="Aceite vertido en un frasco entre material de laboratorio" loading="lazy" style="object-position:50% 62%"></div>
+        <div class="plan__cuerpo">
+          <p class="plan__tag dato">Análisis físico-químico</p>
+          <h3>Análisis <span class="serif"><em>Complete</em></span></h3>
+          <p class="plan__desc">Para evaluar el estado del lubricante y detectar posibles anomalías en tus equipos.</p>
+          <ul class="incluye" data-incluye>
+            <li>Medición de viscosidad</li>
+            <li>Análisis elemental</li>
+            <li>Espectroscopía infrarroja (IR)</li>
           </ul>
+          <a class="btn btn--suave" href="#contacto" data-wa="Hola, me interesa el Análisis Complete para mis equipos.">Solicitar análisis</a>
         </div>
-        <div class="certificaciones">
-          <p class="certificaciones__titulo">Además, ALCHISA cuenta con:</p>
-          <div class="certificado"><span class="icono" aria-hidden="true">workspace_premium</span><div><strong>ISO 9001:2015</strong><span>Certificación de sistema de gestión de calidad</span></div></div>
-          <div class="certificado"><span class="icono" aria-hidden="true">verified</span><div><strong>NMX-EC-17025-IMNC-2017</strong><span>Procesos de laboratorio basados en esta norma</span></div></div>
+      </article>
+      <article class="plan plan--top" data-reveal data-plan-top>
+        <span class="plan__sello dato">El más completo</span>
+        <div class="plan__img"><img src="img/analisis-vertido-1200.webp" srcset="img/analisis-vertido-640.webp 640w, img/analisis-vertido-1200.webp 1200w" sizes="(min-width:860px) 46vw, 90vw" width="1200" height="1200" alt="Mano con guante vertiendo aceite desde un vaso de precipitado" loading="lazy" style="object-position:55% 60%"></div>
+        <div class="plan__cuerpo">
+          <p class="plan__tag dato">Evaluación más profunda</p>
+          <h3>Análisis <span class="serif"><em>Advanced</em></span></h3>
+          <p class="plan__desc">Para ver a fondo el estado del lubricante y el desgaste interno de tu maquinaria.</p>
+          <ul class="incluye" data-incluye>
+            <li>Medición de viscosidad</li>
+            <li>Análisis elemental</li>
+            <li>Análisis infrarrojo (IR)</li>
+            <li class="extra">Conteo y análisis de partículas</li>
+          </ul>
+          <a class="btn" href="#contacto" data-wa="Hola, me interesa el Análisis Advanced para mis equipos.">Solicitar análisis<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
         </div>
-      </div>
-    </section>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Paquetes ===== -->
 
-    <!-- ===== Beneficios ===== -->
-    <section class="seccion seccion--blanca">
-      <div class="contenedor">
-        <div class="seccion__encabezado">
-          <span class="etiqueta-seccion">Mantenimiento predictivo</span>
-          <h2>¿Por qué analizar tu aceite?</h2>
-          <p>Es la forma más rentable de conocer la salud interna de tu maquinaria sin detener la operación.</p>
-        </div>
-        <div class="beneficios">
-          <div class="foto beneficios__foto" data-foto="equipo" data-alt="Equipo de Laboratorio Alchisa">
-            <div class="beneficios__foto-texto"><strong>Tu aceite cuenta la historia de tu equipo.</strong><span>Escúchalo antes de que falle.</span></div>
-          </div>
-          <div class="beneficios__lista">
-            <article class="beneficio"><span class="icono" aria-hidden="true">build_circle</span><h3>Detecta fallas antes de un paro</h3><p>Identifica desgaste, polvo o fugas de refrigerante semanas antes de una avería costosa.</p></article>
-            <article class="beneficio"><span class="icono" aria-hidden="true">savings</span><h3>Extiende los cambios de aceite</h3><p>Aprovecha al máximo la vida útil de los lubricantes Mobil.</p></article>
-            <article class="beneficio"><span class="icono" aria-hidden="true">trending_down</span><h3>Reduce costos de mantenimiento</h3><p>Programa intervenciones y evita tiempos muertos en planta o flotilla.</p></article>
-            <article class="beneficio"><span class="icono" aria-hidden="true">history_edu</span><h3>Historial por equipo</h3><p>Reportes en PDF y gráficas de tendencia para auditorías y garantías.</p></article>
-          </div>
-        </div>
-      </div>
-    </section>
+<!-- ===== INICIO Análisis individuales ===== -->
+<section class="sec" id="analisis" aria-labelledby="h-analisis">
+  <div class="wrap catalogo">
+    <figure class="catalogo__foto" data-revelar>
+      <img src="img/espectrometro-muestra-1100.webp" srcset="img/espectrometro-muestra-640.webp 640w, img/espectrometro-muestra-1100.webp 1100w" sizes="(min-width:900px) 40vw, 90vw" width="1100" height="657" alt="Gota de aceite iluminada dentro del espectrómetro del laboratorio" loading="lazy">
+    </figure>
+    <div>
+      <p class="sec__nombre dato"><i></i>Análisis individuales</p>
+      <h2 class="sec__titulo" id="h-analisis" data-split>¿Buscas algo <span class="serif"><em>puntual</em></span>? Elige un análisis.</h2>
+      <ul class="lista">
+        <li class="item" data-item>
+          <span class="item__clave" aria-hidden="true">FS</span>
+          <h3>Contaminación <span class="dato" style="color:var(--muted)">· FS</span></h3>
+          <p>Contenido de agua, oxidación, nitración, sulfatación y otros parámetros de tu aceite.</p>
+          <a href="#contacto" data-wa="Hola, quiero cotizar el análisis FS (Contaminación).">Solicitar<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        </li>
+        <li class="item" data-item>
+          <span class="item__clave" aria-hidden="true">SP</span>
+          <h3>Metales <span class="dato" style="color:var(--muted)">· SP</span></h3>
+          <p>Elementos metálicos y no metálicos presentes en tu muestra.</p>
+          <a href="#contacto" data-wa="Hola, quiero cotizar el análisis SP (Metales).">Solicitar<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        </li>
+        <li class="item" data-item>
+          <span class="item__clave" aria-hidden="true">MN</span>
+          <h3>Viscosidad <span class="dato" style="color:var(--muted)">· MN</span></h3>
+          <p>Viscosidad cinemática: si tu aceite conserva el grosor que necesita para proteger.</p>
+          <a href="#contacto" data-wa="Hola, quiero cotizar el análisis MN (Viscosidad).">Solicitar<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        </li>
+        <li class="item" data-item>
+          <span class="item__clave" aria-hidden="true">LN</span>
+          <h3>Conteo de partículas <span class="dato" style="color:var(--muted)">· LN</span></h3>
+          <p>Conteo de partículas según el código de limpieza ISO 4406.</p>
+          <a href="#contacto" data-wa="Hola, quiero cotizar el análisis LN (Conteo de partículas).">Solicitar<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Análisis individuales ===== -->
 
-    <!-- ===== Testimonios ===== -->
-    <section class="seccion">
-      <div class="contenedor">
-        <div class="seccion__encabezado seccion__encabezado--centro">
-          <span class="etiqueta-seccion">Clientes que confían en Alchisa</span>
-          <h2>Lo que dicen nuestros clientes</h2>
-        </div>
-        <div class="testimonios">
-          <article class="testimonio">
-            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
-            <blockquote>“Gracias al semáforo detectamos entrada de polvo en dos excavadoras a tiempo y evitamos una reparación mayor de motor.”</blockquote>
-            <footer><span class="avatar">CH</span><div><strong>Ing. Carlos Herrera</strong><small>Jefe de mantenimiento · Minera del Norte</small></div></footer>
-          </article>
-          <article class="testimonio">
-            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
-            <blockquote>“Tener los reportes en 48 horas y descargarlos en PDF nos agilizó muchísimo el control de la flotilla.”</blockquote>
-            <footer><span class="avatar">LM</span><div><strong>Laura Méndez</strong><small>Gerente de flotilla · Transportes del Pacífico</small></div></footer>
-          </article>
-          <article class="testimonio">
-            <div class="testimonio__estrellas" aria-label="5 de 5 estrellas"><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span><span class="icono icono--lleno">star</span></div>
-            <blockquote>“Las recomendaciones vienen muy claras para nuestros técnicos. El portal es sumamente fácil de usar.”</blockquote>
-            <footer><span class="avatar">RS</span><div><strong>Ing. Roberto Salas</strong><small>Supervisor de planta · Aceros de Chihuahua</small></div></footer>
-          </article>
-        </div>
-      </div>
-    </section>
+<!-- ===== INICIO Calidad ===== -->
+<section class="sec calidad" id="calidad" aria-labelledby="h-calidad">
+  <div class="wrap">
+    <p class="sec__nombre dato"><i></i>Calidad</p>
+    <h2 class="sec__titulo" id="h-calidad" data-split>Calidad que se puede <span class="serif"><em>comprobar</em></span>.</h2>
+    <p class="sec__intro" data-reveal>Tus resultados salen de métodos reconocidos en todo el mundo, no de una apreciación.</p>
+    <div class="pilares">
+      <article class="pilar" data-reveal><p class="pilar__n dato">01 · Certificación</p><h3>ISO 9001:2015</h3><p>ALCHISA cuenta con certificación ISO 9001:2015.</p></article>
+      <article class="pilar" data-reveal><p class="pilar__n dato">02 · Procesos</p><h3>NMX-EC-17025-IMNC-2017</h3><p>Nuestros procesos están basados en esta norma para laboratorios de ensayo.</p></article>
+      <article class="pilar" data-reveal><p class="pilar__n dato">03 · Métodos</p><h3>4 normas ASTM</h3><p>Cada análisis sigue un método internacional, explicado abajo.</p></article>
+    </div>
+    <div class="normas">
+      <dl class="normas__lista" data-normas>
+        <div class="norma"><dt><b>ASTM D6595-22</b></dt><dd><span>Metales de desgaste y contaminantes.</span></dd></div>
+        <div class="norma"><dt><b>ASTM D7596-23</b></dt><dd><span>Conteo y clasificación de partículas.</span></dd></div>
+        <div class="norma"><dt><b>ASTM D8092-22</b></dt><dd><span>Viscosidad cinemática.</span></dd></div>
+        <div class="norma"><dt><b>ASTM D7889-21</b></dt><dd><span>Propiedades por espectroscopía infrarroja.</span></dd></div>
+      </dl>
+      <figure class="normas__foto" data-revelar>
+        <img src="img/equipo-revision-1100.webp" srcset="img/equipo-revision-640.webp 640w, img/equipo-revision-1100.webp 1100w" sizes="(min-width:900px) 45vw, 90vw" width="1100" height="789" alt="Equipo del Laboratorio ALCHISA revisando resultados" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Calidad ===== -->
 
-    <!-- ===== Llamado final ===== -->
-    <section class="contenedor">
-      <div class="llamado">
-        <div class="foto" data-foto="maquinaria"></div>
-        <div class="llamado__contenido">
-          <h2>¿Ya enviaste tu muestra?</h2>
-          <p>Entra con el correo y la contraseña de tu empresa para ver tus resultados, o pídelos al asistente y te los mandamos por correo.</p>
-          <div class="hero__botones">
-            <a class="boton boton--dorado boton--grande" href="login.html"><span class="icono" aria-hidden="true">login</span>Iniciar sesión</a>
-            <button class="boton boton--blanco boton--grande" type="button" onclick="abrirChat()"><span class="icono" aria-hidden="true">mail</span>Recibir por correo</button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
+<!-- ===== INICIO Cómo enviar ===== -->
+<section class="sec" id="enviar" aria-labelledby="h-enviar">
+  <div class="wrap">
+    <p class="sec__nombre dato"><i></i>Cómo enviar</p>
+    <h2 class="sec__titulo" id="h-enviar" data-split>Tu muestra, del equipo al <span class="serif"><em>laboratorio</em></span>.</h2>
+    <ol class="envio" data-envio>
+      <li class="envio__paso" data-reveal>
+        <div class="envio__foto"><img src="img/frasco-muestra-pipeta-1100.webp" srcset="img/frasco-muestra-pipeta-640.webp 640w, img/frasco-muestra-pipeta-1100.webp 1100w" sizes="(min-width:860px) 30vw, 90vw" width="1100" height="662" alt="Frasco con muestra de aceite junto a una pipeta" loading="lazy"></div>
+        <p class="envio__n dato">Paso 01</p>
+        <h3>Toma la muestra</h3>
+        <p><span class="falta">[CÓMO Y DE DÓNDE SE TOMA LA MUESTRA]</span></p>
+      </li>
+      <li class="envio__paso" data-reveal>
+        <div class="envio__foto"><img src="img/pipeta-mp01-1100.webp" srcset="img/pipeta-mp01-640.webp 640w, img/pipeta-mp01-1100.webp 1100w" sizes="(min-width:860px) 30vw, 90vw" width="1100" height="745" alt="Mano con guante sosteniendo una muestra identificada" loading="lazy"></div>
+        <p class="envio__n dato">Paso 02</p>
+        <h3>Identifícala</h3>
+        <p><span class="falta">[QUÉ DATOS LLEVA LA ETIQUETA DEL FRASCO]</span></p>
+      </li>
+      <li class="envio__paso" data-reveal>
+        <div class="envio__foto"><img src="img/caja-laboratorio-entrega-1100.webp" srcset="img/caja-laboratorio-entrega-640.webp 640w, img/caja-laboratorio-entrega-1100.webp 1100w" sizes="(min-width:860px) 30vw, 90vw" width="1100" height="691" alt="Entrega de una caja del Laboratorio ALCHISA" loading="lazy"></div>
+        <p class="envio__n dato">Paso 03</p>
+        <h3>Entrégala</h3>
+        <p><span class="falta">[DÓNDE Y CÓMO SE ENTREGA O SE RECOGE]</span></p>
+      </li>
+    </ol>
+    <div class="envio__acc" data-reveal>
+      <a class="btn" href="#contacto" data-wa="Hola, quiero enviar una muestra de aceite. ¿Cómo empiezo?">Solicitar análisis<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+      <span class="nota">Te decimos qué paquete conviene a tu equipo.</span>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Cómo enviar ===== -->
 
-  <footer id="pie"></footer>
+<!-- ===== INICIO Preguntas ===== -->
+<section class="sec" id="preguntas" aria-labelledby="h-preguntas" style="padding-top:0">
+  <div class="wrap faq">
+    <div>
+      <p class="sec__nombre dato"><i></i>Preguntas</p>
+      <h2 class="sec__titulo" id="h-preguntas" data-split>Lo que suelen <span class="serif"><em>preguntarnos</em></span>.</h2>
+    </div>
+    <div class="faq__lista" data-reveal>
+      <details class="pregunta">
+        <summary>¿Qué diferencia hay entre Complete y Advanced?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p>Los dos incluyen viscosidad, análisis elemental e infrarrojo. El Advanced suma el conteo y análisis de partículas, que da una evaluación más profunda del desgaste interno de tu maquinaria.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿Qué es el código ISO 4406?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p>Es el código de limpieza que usamos en el análisis LN. Resume cuántas partículas hay en tu aceite según su tamaño, para saber qué tan limpio está.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿Con qué normas trabajan?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p>Con ASTM D6595-22, D7596-23, D8092-22 y D7889-21. ALCHISA cuenta con certificación ISO 9001:2015 y procesos basados en la NMX-EC-17025-IMNC-2017.</p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿En cuánto tiempo tengo mi reporte?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p><span class="falta">[TIEMPO DE ENTREGA DEL REPORTE]</span></p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿Cuánto cuesta un análisis?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p><span class="falta">[PRECIO, "DESDE" O CÓMO SE COTIZA]</span></p></div>
+      </details>
+      <details class="pregunta">
+        <summary>¿Cómo entro a ver mis resultados?<i aria-hidden="true"></i></summary>
+        <div class="pregunta__r"><p>Con el correo y la contraseña de tu empresa, desde el botón "Consultar mi muestra". Ahí ves cada muestra con su semáforo (normal, precaución o crítico) y descargas el reporte en PDF.</p><p>Si aún no tienes cuenta, tu asesor de ALCHISA te da acceso.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- ===== FIN Preguntas ===== -->
+
+<!-- ===== INICIO Contacto ===== -->
+<section class="sec contacto" id="contacto" aria-labelledby="h-contacto" data-contacto>
+  <div class="wrap">
+    <p class="sec__nombre dato"><i></i>Contacto</p>
+    <h2 class="contacto__titulo" id="h-contacto" data-split>¿Revisamos tu <span class="serif"><em>aceite</em></span>?</h2>
+    <div class="contacto__acc" data-reveal>
+      <a class="btn" href="login.html" data-portal>Consultar mi muestra<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+      <a class="btn btn--borde" href="#contacto" data-wa="Hola, quiero información del Laboratorio ALCHISA.">Solicitar análisis</a>
+    </div>
+    <dl class="datos" data-reveal>
+      <div><dt class="dato">WhatsApp</dt><dd><span class="falta">[WHATSAPP]</span></dd></div>
+      <div><dt class="dato">Correo</dt><dd><span class="falta">[CORREO]</span></dd></div>
+      <div><dt class="dato">Dirección</dt><dd><span class="falta">[DIRECCIÓN DEL LABORATORIO]</span>, Chihuahua</dd></div>
+      <div><dt class="dato">Horario</dt><dd><span class="falta">[HORARIO]</span></dd></div>
+    </dl>
+  </div>
+</section>
+<!-- ===== FIN Contacto ===== -->
+
+</main>
+
+<!-- ===== INICIO Pie ===== -->
+<footer class="pie" id="pie">
+  <div class="wrap pie__in">
+    <span class="pie__logo"><img src="img/lab-logo.png" width="378" height="178" alt="Laboratorio ALCHISA" loading="lazy"></span>
+    <nav aria-label="Pie de página"><a href="#paquetes">Análisis</a><a href="#calidad">Calidad</a><a href="#enviar">Cómo enviar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+    <p>© 2026 ALCHISA · Distribuidor de lubricantes Mobil · <span class="falta">[AVISO DE PRIVACIDAD]</span></p>
+  </div>
+</footer>
+<!-- ===== FIN Pie ===== -->
+
+<!-- Barra fija del celular -->
+<div class="barra" data-barra>
+  <a class="btn" href="login.html" data-portal>Consultar mi muestra<span class="btn__ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 13 13 3M6 3h7v7"/></svg></span></a>
+</div>
+
+<script src="vendor/gsap.min.js?v=3.13.0" defer></script>
+<script src="vendor/ScrollTrigger.min.js?v=3.13.0" defer></script>
+<script src="vendor/SplitText.min.js?v=3.13.0" defer></script>
+<script src="vendor/lenis.min.js?v=1.3.11" defer></script>
+<script src="js/sitio.js?v=1" defer></script>
 </body>
 </html>
