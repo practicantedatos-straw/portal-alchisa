@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="stylesheet" href="css/tema-laboratorio.css?v=1">
+  <link rel="stylesheet" href="css/tema-laboratorio.css?v=4">
   <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="js/config.js"></script>
@@ -73,10 +73,17 @@
 
       // ----- Ficha + veredicto + diagnóstico + historial + tendencia + tabla -----
       cont.innerHTML =
-        '<section class="ficha" aria-label="Datos de la muestra">' +
-          '<div class="foto ficha__foto" data-foto="' + (muestra.foto || "maquinaria") + '" data-alt="' + U.escapar(muestra.equipo) + '"></div>' +
+        '<section class="ficha-ed" aria-label="Datos de la muestra">' +
+          '<div class="ficha-ed__hero">' +
+            '<div class="foto ficha-ed__foto" data-foto="' + (muestra.foto || "maquinaria") + '" data-alt="' + U.escapar(muestra.equipo) + '"></div>' +
+            '<div class="ficha-ed__texto">' +
+              '<p class="ficha-ed__etiqueta">Folio de muestra</p>' +
+              '<h1>' + U.escapar(muestra.folio) + '</h1>' +
+              '<p class="ficha-ed__equipo">' + U.escapar(muestra.equipo) + ' <span class="serif"><em>— ' + U.escapar(muestra.componente) + '</em></span></p>' +
+              U.insignia(muestra.estado) +
+            '</div>' +
+          '</div>' +
           '<div class="ficha__cuerpo">' +
-            '<div class="ficha__arriba"><div><small>Folio de muestra</small><h1>' + U.escapar(muestra.folio) + "</h1></div>" + U.insignia(muestra.estado) + "</div>" +
             '<dl class="ficha__datos">' +
               dato("precision_manufacturing", "Equipo", muestra.equipo) +
               dato("settings", "Componente", muestra.componente) +
@@ -126,7 +133,7 @@
           }).join("") + "</tbody></table></section>";
 
       function dato(icono, titulo, valor) {
-        return '<div><span class="icono" aria-hidden="true">' + icono + "</span><div><dt>" + titulo + "</dt><dd>" + U.escapar(valor) + "</dd></div></div>";
+        return "<div><dt>" + titulo + "</dt><dd>" + U.escapar(valor) + "</dd></div>";
       }
 
       // Barra que muestra qué tan cerca está el valor del límite
