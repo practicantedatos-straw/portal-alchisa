@@ -196,3 +196,56 @@ a { color: var(--azul); }
 
 /* Logo de ALCHISA en blanco y dorado, directo sobre el petróleo */
 .pie__logo { background: none; padding: 0; border-radius: 0; height: 48px; }
+
+/* =========================================================
+   MIS RESULTADOS · estilo del inicio (aceite, limpio)
+   ========================================================= */
+.portal { padding-top: 24px; }
+
+/* Saludo claro con el aceite en movimiento, difuminado hacia el blanco */
+.bienvenida--aceite { background: #fff; color: var(--azul); box-shadow: none; border-radius: var(--r-lg); isolation: isolate; margin-bottom: 28px; }
+.bienvenida--aceite::after { display: none; }
+.bienvenida__aceite { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: url(../img/aceite-video-poster.webp) 50% 35% / cover;
+  -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(0,0,0,.55) 35%, #000 70%); mask-image: linear-gradient(90deg, rgba(0,0,0,.25) 0, rgba(0,0,0,.55) 35%, #000 70%); }
+.bienvenida__aceite video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: saturate(.92) brightness(1.06); }
+.bienvenida__aceite::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,.9) 0, rgba(255,255,255,.55) 45%, rgba(255,255,255,.05) 100%); }
+.bienvenida--aceite .bienvenida__contenido { padding: clamp(28px, 5vw, 56px) clamp(22px, 4vw, 48px); align-items: center; }
+.bienvenida__etiqueta { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris-texto); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.bienvenida__etiqueta::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dorado); }
+.bienvenida--aceite h1 { color: var(--azul); font-size: clamp(30px, 4.4vw, 52px); line-height: 1.02; letter-spacing: -.04em; max-width: 16ch; text-shadow: 0 0 22px rgba(255,255,255,.7); }
+.bienvenida--aceite h1 .serif { font-size: 1.08em; }
+.bienvenida--aceite h1 .serif em { color: var(--dorado-oscuro); }
+.bienvenida--aceite p { color: var(--gris-texto); margin-top: 10px; font-size: 16px; }
+.bienvenida--aceite .bienvenida__fecha { background: rgba(255,255,255,.85); color: var(--azul); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.bienvenida--aceite .bienvenida__fecha .icono { color: var(--dorado-oscuro); }
+.bienvenida--aceite .bienvenida__asesor { background: rgba(255,255,255,.82); border: 1px solid rgba(255,255,255,.9); color: var(--azul); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--r-md); box-shadow: 0 20px 40px -26px rgba(31,52,55,.4); }
+.bienvenida--aceite .bienvenida__asesor small { color: var(--gris-texto); }
+.bienvenida--aceite .bienvenida__asesor a { color: var(--azul); }
+
+/* Tarjetas resumen: limpias, número grande en Montserrat y punto de color */
+.kpi { border: 1px solid var(--gris-borde); border-top: 1px solid var(--gris-borde); border-radius: var(--r-lg); padding: 22px; background: #fff; transition: background .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+.kpi:hover { border-color: var(--dorado); box-shadow: var(--sombra-alta); }
+.kpi[aria-pressed="true"] { background: var(--dorado-claro); border-color: var(--dorado); box-shadow: 0 0 0 1px var(--dorado) inset; }
+.kpi__fila { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--gris-texto); }
+.kpi__fila .icono { font-size: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--dorado); }
+.kpi--normal .kpi__fila .icono { background: var(--normal); }
+.kpi--precaucion .kpi__fila .icono { background: var(--precaucion); }
+.kpi--critico .kpi__fila .icono { background: var(--critico); }
+.kpi strong { font: 600 clamp(34px, 4vw, 46px)/1 var(--f-titulo); letter-spacing: -.04em; margin: 16px 0 6px; color: var(--azul); }
+.kpi small { font-size: 13.5px; }
+
+/* Paneles y tabla con el aire del inicio */
+.portal .tarjeta { box-shadow: none; border-color: var(--gris-borde); }
+.portal .tarjeta__titulo h2 { font-size: 18px; letter-spacing: -.02em; }
+.filtros { background: #fff; border: 1px solid var(--gris-borde); border-radius: var(--r-lg); padding: 18px 20px; }
+.filtros .campo > span { font: 500 11px/1.2 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; }
+.portal .tabla-caja { box-shadow: none; }
+.tabla-caja__encabezado h2 { font-size: clamp(22px, 2.6vw, 28px); letter-spacing: -.03em; }
+.tabla-caja__encabezado h2 .serif { font-size: 1.1em; }
+.tabla-caja__encabezado h2 .serif em { color: var(--dorado-oscuro); }
+@media (max-width: 600px) {
+  .bienvenida__aceite { -webkit-mask-image: none; mask-image: none; }
+  .bienvenida__aceite::after { background: linear-gradient(180deg, rgba(255,255,255,.92) 0, rgba(255,255,255,.7) 60%, rgba(255,255,255,.35) 100%); }
+  .kpi { padding: 18px; }
+}
+@media (prefers-reduced-motion: reduce) { .bienvenida__aceite video { display: none; } }

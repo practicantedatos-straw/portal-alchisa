@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
-  <link rel="stylesheet" href="css/tema-laboratorio.css?v=1">
+  <link rel="stylesheet" href="css/tema-laboratorio.css?v=2">
   <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
   <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
   <script src="js/config.js"></script>
@@ -23,13 +23,18 @@
   <div id="encabezado" data-tipo="portal"></div>
 
   <main class="contenedor portal">
-    <!-- Bienvenida con foto -->
-    <section class="bienvenida">
-      <div class="foto" data-foto="maquinaria"></div>
+    <!-- Bienvenida: aceite en movimiento difuminado, como el inicio -->
+    <section class="bienvenida bienvenida--aceite">
+      <div class="bienvenida__aceite" aria-hidden="true">
+        <video data-video-aceite muted playsinline loop preload="metadata" poster="img/aceite-video-poster.webp" disablepictureinpicture>
+          <source src="video/aceite.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="bienvenida__contenido">
         <div>
+          <p class="bienvenida__etiqueta">Portal de clientes</p>
           <h1 id="saludo">¡Hola!</h1>
-          <p>Aquí puedes consultar tus muestras y descargar tus reportes de laboratorio.</p>
+          <p>Aquí consultas tus muestras y descargas tus reportes de laboratorio.</p>
           <span class="bienvenida__fecha"><span class="icono" aria-hidden="true">update</span><span id="actualizado">Cargando…</span></span>
         </div>
         <div class="bienvenida__asesor" id="asesor" hidden></div>
@@ -73,7 +78,7 @@
 
     <!-- Lista de muestras -->
     <section class="tabla-caja" aria-label="Lista de muestras">
-      <div class="tabla-caja__encabezado"><h2>Mis muestras</h2><span class="contador" id="contador">Cargando…</span></div>
+      <div class="tabla-caja__encabezado"><h2>Mis <span class="serif"><em>muestras</em></span></h2><span class="contador" id="contador">Cargando…</span></div>
       <div id="tabla-zona"></div>
     </section>
   </main>
@@ -207,10 +212,17 @@
         };
       });
 
+      // Video de aceite del saludo: solo corre si no pidieron menos movimiento
+      (function () {
+        var v = document.querySelector("[data-video-aceite]");
+        if (!v || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var p = v.play(); if (p && p.catch) p.catch(function () {});
+      })();
+
       // Carga de datos
       mostrarCargando();
       AlchisaAPI.obtenerPerfil().then(function (c) {
-        document.getElementById("saludo").textContent = "¡Hola, " + c.empresa + "!";
+        document.getElementById("saludo").innerHTML = '¡Hola, <span class="serif"><em>' + U.escapar(c.empresa) + "</em></span>!";
         if (c.asesor) {
           var a = document.getElementById("asesor");
           a.innerHTML = '<span class="avatar">' + c.asesor.nombre.replace(/^(Lic|Ing)\.\s*/, "").split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2) + "</span>" +
