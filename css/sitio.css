@@ -237,7 +237,7 @@ html.lenis,html.lenis body{height:auto}
 .pie{background:var(--brand);color:#A9BDBE;border-top:1px solid rgba(255,255,255,.12)}
 .pie__in{display:grid;gap:18px;padding-block:34px 110px;justify-items:start;font-size:13.5px}
 .pie__logo{background:#fff;border-radius:var(--r-sm);padding:8px 12px}
-.pie__logo img{height:40px;width:auto}
+.pie__logo img{height:38px;width:auto}
 .pie nav{display:flex;flex-wrap:wrap;gap:4px 16px}
 .pie nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .pie nav a:hover{color:#fff}
