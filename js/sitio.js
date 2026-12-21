@@ -54,9 +54,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!video) return;
     if (RM) return; // con "Reducir movimiento" se queda la imagen fija
     const jugar = () => { const p = video.play(); if (p && p.catch) p.catch(() => {}); };
-    const volver = () => { video.currentTime = 3.5; jugar(); }; // repite desde 3.5 s: el corte no se nota
-    video.addEventListener('timeupdate', () => { if (video.duration && video.currentTime > video.duration - .35) volver(); });
-    video.addEventListener('ended', volver);
+    // Repetición suave: al final el video se desvanece hacia su imagen fija y vuelve a aparecer desde el inicio,
+    // así el corte no se nota (el servidor manda el video completo y no deja saltar a media reproducción).
+    video.style.transition = 'opacity .6s ease';
+    let fundido = false;
+    video.addEventListener('timeupdate', () => {
+      if (!video.duration) return;
+      if (!fundido && video.currentTime > video.duration - .75) { fundido = true; video.style.opacity = '0'; }
+      else if (fundido && video.currentTime > .2 && video.currentTime < 2) { fundido = false; video.style.opacity = '1'; }
+    });
+    video.addEventListener('ended', () => { video.currentTime = 0; jugar(); });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(([e]) => (e.isIntersecting ? jugar() : video.pause()), { threshold: 0 }).observe(video);
     } else jugar();
