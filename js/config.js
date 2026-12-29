@@ -9,8 +9,8 @@ window.ALCHISA_CONFIG = {
   // Mientras USAR_DATOS_DE_EJEMPLO sea true, el portal funciona con datos falsos
   // para que se pueda ver y probar el diseño.
   USAR_DATOS_DE_EJEMPLO: true,
-  SUPABASE_URL: "",       // dirección de la API de Supabase, ej. "https://supabase.miempresa.com"
-  SUPABASE_ANON_KEY: "",  // SOLO la clave pública (anon). Nunca la service_role: este archivo lo puede ver cualquiera.
+  SUPABASE_URL: "https://supabase.alchisa.com",
+  SUPABASE_ANON_KEY: "sb_publishable_6TyqApUd7Pa1X4MUXVGD2f_uMwIwoZ0",  // SOLO la clave pública (anon / publishable). Nunca la service_role: este archivo lo puede ver cualquiera.
   SUPABASE_ESQUEMA: "lab",
   SUPABASE_BUCKET_PDF: "lab-reports",
   // Valores de reports.status que ya puede ver el cliente. Los confirma quien administra la base.

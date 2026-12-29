@@ -47,7 +47,7 @@ Todas las páginas piden datos **solo** a través de `js/api.js`, que ya sabe le
 | Descargar PDF | Bucket privado `lab-reports`, con enlace temporal |
 
 Pasos, en `js/config.js`:
-1. Llenar `SUPABASE_URL` y `SUPABASE_ANON_KEY` (la clave pública). **Nunca** poner la `service_role`.
+1. `SUPABASE_URL` y `SUPABASE_ANON_KEY` (la clave pública) ya están puestas. **Nunca** poner la `service_role`. La API tiene que exponer el esquema `lab`.
 2. Poner en `ESTATUS_VISIBLES` los valores de `reports.status` que el cliente ya puede ver, por ejemplo `["valor"]`. Vacío = no se muestra ninguno.
 3. Cambiar `USAR_DATOS_DE_EJEMPLO` a `false`.
 
