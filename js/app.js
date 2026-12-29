@@ -78,6 +78,7 @@
 
   /* ---------- Encabezado ---------- */
   var pagina = location.pathname.split("/").pop() || "index.html";
+  if (pagina.indexOf(".") === -1) pagina += ".html"; // en línea, Cloudflare quita el ".html" de la dirección
   function enlace(href, texto, icono) {
     var activo = pagina === href ? ' aria-current="page"' : "";
     return '<a href="' + href + '"' + activo + ">" + (icono ? U.icono(icono) : "") + "<span>" + texto + "</span></a>";
