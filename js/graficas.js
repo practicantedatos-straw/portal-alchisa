@@ -27,7 +27,7 @@
   function linea(el, puntos, opciones) {
     opciones = opciones || {};
     var W = Math.max(320, Math.round(el.clientWidth || 560)), H = W < 500 ? 200 : 240, m = { t: 16, r: 30, b: 30, l: 40 };
-    if (puntos.length < 2) { el.innerHTML = '<p class="texto-suave" style="padding:24px 0">Todavía no hay suficientes muestras de este equipo para mostrar una tendencia. Aparecerá a partir de la segunda muestra.</p>'; return; }
+    if (puntos.length < 2) { el.innerHTML = '<p class="texto-suave" style="padding:24px 0">Todavía no hay suficientes muestras de este aceite para mostrar una tendencia. Aparecerá a partir de la segunda muestra.</p>'; return; }
     var vals = puntos.map(function (p) { return p.valor; });
     var lim = opciones.limite || {};
     var extra = [lim.min, lim.max].filter(function (x) { return x != null; });

@@ -53,6 +53,7 @@ window.ALCHISA_CONFIG = {
     fs01: "img/fs01-aplicando-muestra.webp",
     fs01equipo: "img/fs01-equipo.webp",
     mp01: "img/pipeta-mp01.webp",
+    aceite: "img/analisis-vertido-1200.webp", // muestras, dentro del portal
     maquinaria: "img/mina-excavadora-camion.webp",
     planta: "img/laboratorio-equipos.webp",
     engranes: "img/engranes-aceite.webp",
