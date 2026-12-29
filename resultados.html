@@ -38,7 +38,7 @@
         </div>
         <div class="bienvenida__asesor saludo-ed__asesor" id="asesor" hidden></div>
       </div>
-      <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por equipo</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por equipo</span><i></i><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por equipo</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por equipo</span><i></i></div></div>
+      <div class="cinta" aria-hidden="true"><div class="cinta__pista"><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por aceite</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por aceite</span><i></i><span>Semáforo por muestra</span><i></i><span>Reporte oficial en PDF</span><i></i><span>Normas ASTM</span><i></i><span>Historial por aceite</span><i></i><span>ISO 9001:2015</span><i></i><span>Tendencias por aceite</span><i></i></div></div>
       <div class="accesos">
         <p class="accesos__rotulo">Accesos rápidos<i></i></p>
         <div class="accesos__tarjetas">
@@ -76,9 +76,9 @@
     <!-- Buscador y filtros -->
     <section class="filtros" aria-label="Buscador y filtros">
       <label class="campo"><span>Buscar</span>
-        <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" placeholder="Folio, equipo o lubricante…"></div></label>
+        <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" placeholder="Folio o aceite…"></div></label>
       <label class="campo"><span>Mes</span><select id="f-mes"><option value="">Todas las fechas</option></select></label>
-      <label class="campo"><span>Equipo</span><select id="f-equipo"><option value="">Todos los equipos</option></select></label>
+      <label class="campo"><span>Aceite</span><select id="f-aceite"><option value="">Todos los aceites</option></select></label>
       <label class="campo"><span>Estado</span><select id="f-estado">
         <option value="">Todos los estados</option><option value="normal">Normal</option><option value="precaucion">Precaución</option><option value="critico">Crítico</option></select></label>
       <button class="boton boton--fantasma" id="f-limpiar" type="button"><span class="icono" aria-hidden="true">filter_alt_off</span>Limpiar</button>
@@ -101,7 +101,7 @@
       var zona = document.getElementById("tabla-zona");
       var f = {
         texto: document.getElementById("f-texto"), mes: document.getElementById("f-mes"),
-        equipo: document.getElementById("f-equipo"), estado: document.getElementById("f-estado")
+        aceite: document.getElementById("f-aceite"), estado: document.getElementById("f-estado")
       };
 
       // --- Estado: cargando ---
@@ -115,7 +115,7 @@
       function mostrarMensaje(tipo) {
         var t = {
           vacio: { icono: "inventory_2", titulo: "Aún no hay resultados", texto: "Cuando el laboratorio termine de analizar tus muestras, aparecerán aquí. Normalmente tarda 48 horas.", botones: '<button class="boton boton--contorno" onclick="abrirChat()"><span class="icono">chat</span>Preguntar en el chat</button>' },
-          filtro: { icono: "search_off", titulo: "No encontramos muestras con esos filtros", texto: "Prueba con otro folio o equipo, o limpia los filtros para ver todo.", botones: '<button class="boton boton--primario" id="limpiar-2"><span class="icono">filter_alt_off</span>Limpiar filtros</button>' },
+          filtro: { icono: "search_off", titulo: "No encontramos muestras con esos filtros", texto: "Prueba con otro folio o aceite, o limpia los filtros para ver todo.", botones: '<button class="boton boton--primario" id="limpiar-2"><span class="icono">filter_alt_off</span>Limpiar filtros</button>' },
           error: { icono: "cloud_off", titulo: "No pudimos cargar tus resultados", texto: "Ocurrió un problema temporal al conectar con el laboratorio. Intenta de nuevo en unos momentos.", botones: '<button class="boton boton--primario" onclick="location.reload()"><span class="icono">refresh</span>Reintentar</button>' }
         }[tipo];
         zona.innerHTML = '<div class="estado-vacio ' + (tipo === "error" ? "estado-vacio--error" : "") + '"><div class="estado-vacio__icono"><span class="icono" aria-hidden="true">' + t.icono + "</span></div><h3>" + t.titulo + "</h3><p>" + t.texto + '</p><div class="estado-vacio__botones">' + t.botones + "</div></div>";
@@ -128,7 +128,7 @@
         var lista = todas.filter(function (m) {
           if (q && (m.folio + " " + m.equipo + " " + m.lubricante + " " + m.componente).toLowerCase().indexOf(q) === -1) return false;
           if (f.mes.value && m.fecha_muestreo.slice(0, 7) !== f.mes.value) return false;
-          if (f.equipo.value && m.equipo !== f.equipo.value) return false;
+          if (f.aceite.value && m.lubricante !== f.aceite.value) return false;
           if (f.estado.value && m.estado !== f.estado.value) return false;
           return true;
         });
@@ -144,13 +144,12 @@
           var url = U.urlDetalle(m);
           return '<tr data-url="' + U.escapar(url) + '">' +
             '<td data-col="folio"><span class="mono">' + U.escapar(m.folio) + "</span></td>" +
-            '<td data-col="equipo"><div class="equipo-celda"><div class="foto" data-foto="' + (m.foto || "maquinaria") + '"></div><div><strong>' + U.escapar(m.equipo) + "</strong><small>" + U.escapar(m.componente) + "</small></div></div></td>" +
-            '<td data-col="lubricante">' + U.escapar(m.lubricante) + "</td>" +
+            '<td data-col="equipo"><div class="equipo-celda"><div class="foto" data-foto="' + (m.foto || "aceite") + '"></div><div><strong>' + U.escapar(m.lubricante) + "</strong><small>" + U.escapar(m.componente) + "</small></div></div></td>" +
             '<td data-col="fecha" class="num">' + U.fecha(m.fecha_muestreo) + "</td>" +
             '<td data-col="estado">' + U.insignia(m.estado) + "</td>" +
             '<td class="accion"><a class="enlace-flecha" href="' + U.escapar(url) + '">Ver resultado<span class="icono" aria-hidden="true">arrow_forward</span></a></td></tr>';
         }).join("");
-        zona.innerHTML = '<table class="tabla tabla--clic tabla--tarjetas"><thead><tr><th>Folio</th><th>Equipo</th><th>Lubricante</th><th>' + (lista.some(function (m) { return m.fecha_etiqueta; }) ? "Fecha" : "Fecha de muestreo") + '</th><th>Estado</th><th><span class="sr-only"></span></th></tr></thead><tbody>' + filas + "</tbody></table>";
+        zona.innerHTML = '<table class="tabla tabla--clic tabla--tarjetas"><thead><tr><th>Folio</th><th>Aceite</th><th>' + (lista.some(function (m) { return m.fecha_etiqueta; }) ? "Fecha" : "Fecha de muestreo") + '</th><th>Estado</th><th><span class="sr-only"></span></th></tr></thead><tbody>' + filas + "</tbody></table>";
         zona.querySelectorAll("tr[data-url]").forEach(function (tr) {
           tr.onclick = function (e) { if (!e.target.closest("a")) location.href = tr.getAttribute("data-url"); };
         });
@@ -158,7 +157,7 @@
       }
 
       function limpiar() {
-        f.texto.value = ""; f.mes.value = ""; f.equipo.value = ""; f.estado.value = "";
+        f.texto.value = ""; f.mes.value = ""; f.aceite.value = ""; f.estado.value = "";
         filtrar();
       }
 
@@ -180,26 +179,26 @@
           return '<li><i style="background:' + AlchisaGraficas.COLORES[k] + '"></i>' + U.ESTADOS[k].texto + "<b>" + pct(c[k]) + "</b></li>";
         }).join("");
 
-        // Alertas: solo la muestra más reciente de cada equipo, si está en precaución o crítico
+        // Alertas: solo la muestra más reciente de cada aceite e identificación, si está en precaución o crítico
         var vistos = {}, alertas = [];
         todas.slice().sort(function (a, b) { return b.fecha_muestreo.localeCompare(a.fecha_muestreo); }).forEach(function (m) {
-          var llave = m.equipo + "|" + m.componente;
+          var llave = U.mismaSerie(m);
           if (vistos[llave]) return; vistos[llave] = true;
           if (m.estado !== "normal") alertas.push(m);
         });
         alertas.sort(function (a, b) { return (b.estado === "critico") - (a.estado === "critico"); });
         document.getElementById("alertas").innerHTML = alertas.length ? alertas.slice(0, 3).map(function (m) {
-          return '<li><a href="' + U.escapar(U.urlDetalle(m)) + '"><div class="foto lista-mini__foto" data-foto="' + (m.foto || "maquinaria") + '"></div>' +
-            '<div class="lista-mini__texto"><strong>' + U.escapar(m.equipo) + "</strong><small>" + U.escapar(m.componente) + " · " + U.escapar(m.folio) + "</small></div>" + U.insignia(m.estado) + "</a></li>";
-        }).join("") : '<li class="lista-vacia"><span class="icono">verified</span>Todo en orden. Ningún equipo requiere atención.</li>';
+          return '<li><a href="' + U.escapar(U.urlDetalle(m)) + '"><div class="foto lista-mini__foto" data-foto="' + (m.foto || "aceite") + '"></div>' +
+            '<div class="lista-mini__texto"><strong>' + U.escapar(m.lubricante) + "</strong><small>Folio " + U.escapar(m.folio) + "</small></div>" + U.insignia(m.estado) + "</a></li>";
+        }).join("") : '<li class="lista-vacia"><span class="icono">verified</span>Todo en orden. Ninguna muestra requiere atención.</li>';
 
         // Fecha de la última actualización
         var ultima = todas.reduce(function (a, m) { return m.fecha_muestreo > a ? m.fecha_muestreo : a; }, "");
         document.getElementById("actualizado").textContent = ultima ? "Último resultado: " + U.fecha(ultima) : "Sin resultados todavía";
 
         // Opciones de filtros a partir de los datos
-        var equipos = Array.from(new Set(todas.map(function (m) { return m.equipo; }))).sort();
-        f.equipo.innerHTML = '<option value="">Todos los equipos</option>' + equipos.map(function (e) { return "<option>" + U.escapar(e) + "</option>"; }).join("");
+        var aceites = Array.from(new Set(todas.map(function (m) { return m.lubricante; }))).sort();
+        f.aceite.innerHTML = '<option value="">Todos los aceites</option>' + aceites.map(function (e) { return "<option>" + U.escapar(e) + "</option>"; }).join("");
         var meses = Array.from(new Set(todas.map(function (m) { return m.fecha_muestreo.slice(0, 7); }))).sort().reverse();
         f.mes.innerHTML = '<option value="">Todas las fechas</option>' + meses.map(function (k) {
           var p = k.split("-"); var t = MESES[+p[1] - 1]; return '<option value="' + k + '">' + t.charAt(0).toUpperCase() + t.slice(1) + " " + p[0] + "</option>";
@@ -209,7 +208,7 @@
 
       // Eventos
       f.texto.oninput = filtrar;
-      [f.mes, f.equipo, f.estado].forEach(function (s) { s.onchange = filtrar; });
+      [f.mes, f.aceite, f.estado].forEach(function (s) { s.onchange = filtrar; });
       document.getElementById("f-limpiar").onclick = limpiar;
       document.querySelectorAll(".kpi").forEach(function (k) {
         k.onclick = function () {

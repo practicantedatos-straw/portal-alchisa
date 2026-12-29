@@ -28,6 +28,8 @@
     },
     // ¿El parámetro está fuera de límite? ("sin_dato" no cuenta como falla)
     fueraDeLimite: function (p) { return p.estado === "precaucion" || p.estado === "critico"; },
+    // Muestras comparables entre sí: mismo cliente, mismo aceite y misma identificación
+    mismaSerie: function (m) { return [m.empresa, m.lubricante, m.equipo].join("|"); },
     urlDetalle: function (m) {
       return "detalle.html?folio=" + encodeURIComponent(m.folio) + (m.id ? "&id=" + encodeURIComponent(m.id) : "");
     },

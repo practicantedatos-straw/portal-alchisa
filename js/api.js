@@ -51,13 +51,6 @@
     };
   }
 
-  function fotoDe(componente) {
-    var c = String(componente || "").toLowerCase();
-    if (/engran|reductor|gear/.test(c)) return "engranes";
-    if (/compresor|turbina|compressor|turbine/.test(c)) return "planta";
-    return "maquinaria";
-  }
-
   // Une textos del laboratorio, uno por párrafo, sin vacíos ni repetidos
   function unirTextos(lista) {
     return lista.filter(function (t, i) { return t && lista.indexOf(t) === i; }).join("\n\n");
@@ -80,11 +73,12 @@
     return {
       id: r.id, folio: r.report_number || r.sample_id || "Sin folio",
       empresa: cliente.company_name || "Sin cliente", region: cliente.region || "",
-      equipo: r.asset_name || r.sample_description || "Equipo sin nombre",
-      componente: r.component_type || "Sin especificar", lubricante: r.oil_name || "Sin especificar",
+      lubricante: r.oil_name || "Aceite sin especificar",
+      componente: r.component_type || "", // en la base trae el tipo de aceite, ej. "Hidráulico, mineral"
+      equipo: r.asset_name || r.sample_id || "", // solo es la identificación de la muestra
       planta: [r.asset_plant, r.asset_location].filter(Boolean).join(" · "),
       fecha_muestreo: soloFecha(fecha[0]), fecha_etiqueta: fecha[1], fecha_reporte: soloFecha(r.report_date),
-      estado: estado, foto: fotoDe(r.component_type),
+      estado: estado, foto: "aceite",
       diagnostico: unirTextos([r.observations, r.diagnosis]),
       recomendacion: unirTextos([r.actions, r.recommendations]),
       enviado_por_correo: !!r.emailed_at, pdf: r.storage_path,

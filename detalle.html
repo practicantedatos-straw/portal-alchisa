@@ -46,7 +46,7 @@
       var muestra, historial = [];
 
       var TEXTO_ESTADO = {
-        normal: "Muestra analizada sin anomalías. Tu equipo puede seguir operando.",
+        normal: "Muestra analizada sin anomalías. El aceite está en buen estado.",
         precaucion: "Hay parámetros fuera de lo ideal. Revisa las recomendaciones.",
         critico: "Hay valores fuera de límite. Atiende las recomendaciones lo antes posible."
       };
@@ -60,7 +60,7 @@
         muestra = await AlchisaAPI.obtenerMuestra(folio, id);
         if (!muestra) return noEncontrada();
         var todas = await AlchisaAPI.obtenerMuestras().catch(function () { return [muestra]; });
-        historial = todas.filter(function (m) { return m.empresa === muestra.empresa && m.equipo === muestra.equipo && m.componente === muestra.componente; })
+        historial = todas.filter(function (m) { return U.mismaSerie(m) === U.mismaSerie(muestra); })
           .sort(function (a, b) { return a.fecha_muestreo.localeCompare(b.fecha_muestreo); });
       } catch (e) {
         cont.innerHTML = '<div class="tarjeta estado-vacio estado-vacio--error"><div class="estado-vacio__icono"><span class="icono">cloud_off</span></div><h3>No pudimos cargar este resultado</h3><p>Intenta de nuevo en unos momentos.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="location.reload()">Reintentar</button></div></div>';
@@ -77,21 +77,21 @@
       cont.innerHTML =
         '<section class="ficha-ed" aria-label="Datos de la muestra">' +
           '<div class="ficha-ed__hero">' +
-            '<div class="foto ficha-ed__foto" data-foto="' + (muestra.foto || "maquinaria") + '" data-alt="' + U.escapar(muestra.equipo) + '"></div>' +
+            '<div class="foto ficha-ed__foto" data-foto="' + (muestra.foto || "aceite") + '" data-alt="' + U.escapar("Muestra de " + muestra.lubricante) + '"></div>' +
             '<div class="ficha-ed__texto">' +
               '<p class="ficha-ed__etiqueta">Folio de muestra</p>' +
               '<h1>' + U.escapar(muestra.folio) + '</h1>' +
-              '<p class="ficha-ed__equipo">' + U.escapar(muestra.equipo) + ' <span class="serif"><em>— ' + U.escapar(muestra.componente) + '</em></span></p>' +
+              '<p class="ficha-ed__equipo">' + U.escapar(muestra.lubricante) + (muestra.componente ? ' <span class="serif"><em>— ' + U.escapar(muestra.componente) + "</em></span>" : "") + '</p>' +
               U.insignia(muestra.estado) +
             '</div>' +
           '</div>' +
           '<div class="ficha__cuerpo">' +
             '<dl class="ficha__datos">' +
-              dato("precision_manufacturing", "Equipo", muestra.equipo) +
-              dato("settings", "Componente", muestra.componente) +
-              dato("oil_barrel", "Lubricante", muestra.lubricante) +
+              dato("oil_barrel", "Aceite", muestra.lubricante) +
+              dato("category", "Tipo de aceite", muestra.componente || "—") +
+              dato("label", "Identificación de la muestra", muestra.equipo || "—") +
               dato("calendar_today", muestra.fecha_etiqueta || "Fecha de muestreo", U.fecha(muestra.fecha_muestreo)) +
-              dato("timer", "Horas del aceite", muestra.horas_aceite ? U.numero(muestra.horas_aceite) + " h" : "—") +
+              dato("event_available", "Fecha de reporte", U.fecha(muestra.fecha_reporte)) +
               dato("science", "Parámetros analizados", muestra.parametros.length) +
             "</dl></div></section>" +
 
@@ -108,8 +108,8 @@
             '<h3><span class="icono" aria-hidden="true">handyman</span>¿Qué te recomendamos hacer?</h3><p class="texto-lab">' + U.escapar(muestra.recomendacion || "Sin recomendaciones adicionales.") + "</p>" +
             '<div class="diagnostico__asesor" id="asesor"></div>' +
           "</section>" +
-          '<section class="tarjeta" aria-label="Historial del equipo">' +
-            '<div class="tarjeta__titulo"><span class="icono" aria-hidden="true">timeline</span><h2>Historial de este equipo</h2></div>' +
+          '<section class="tarjeta" aria-label="Historial del aceite">' +
+            '<div class="tarjeta__titulo"><span class="icono" aria-hidden="true">timeline</span><h2>Historial de este aceite</h2></div>' +
             '<ol class="linea-tiempo">' + historial.slice().reverse().slice(0, 5).map(function (m) {
               var actual = m.id ? m.id === muestra.id : m.folio === muestra.folio;
               return '<li class="lt--' + m.estado + (actual ? " lt--actual" : "") + '"><a href="' + U.escapar(U.urlDetalle(m)) + '"' + (actual ? ' aria-current="page"' : "") + ">" +
