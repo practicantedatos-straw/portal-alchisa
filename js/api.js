@@ -58,6 +58,11 @@
     return "maquinaria";
   }
 
+  // Une textos del laboratorio, uno por párrafo, sin vacíos ni repetidos
+  function unirTextos(lista) {
+    return lista.filter(function (t, i) { return t && lista.indexOf(t) === i; }).join("\n\n");
+  }
+
   function aMuestra(r) {
     var parametros = (r.results || []).slice().sort(function (a, b) { return a.position - b.position; }).map(aParametro);
     var cliente = r.clients || {};
@@ -80,8 +85,8 @@
       planta: [r.asset_plant, r.asset_location].filter(Boolean).join(" · "),
       fecha_muestreo: soloFecha(fecha[0]), fecha_etiqueta: fecha[1], fecha_reporte: soloFecha(r.report_date),
       estado: estado, foto: fotoDe(r.component_type),
-      diagnostico: r.diagnosis || r.observations || "",
-      recomendacion: [r.actions, r.recommendations].filter(function (t, i, l) { return t && l.indexOf(t) === i; }).join("\n\n"),
+      diagnostico: unirTextos([r.observations, r.diagnosis]),
+      recomendacion: unirTextos([r.actions, r.recommendations]),
       enviado_por_correo: !!r.emailed_at, pdf: r.storage_path,
       parametros: parametros
     };

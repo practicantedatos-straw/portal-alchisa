@@ -114,7 +114,7 @@
               var actual = m.id ? m.id === muestra.id : m.folio === muestra.folio;
               return '<li class="lt--' + m.estado + (actual ? " lt--actual" : "") + '"><a href="' + U.escapar(U.urlDetalle(m)) + '"' + (actual ? ' aria-current="page"' : "") + ">" +
                 "<strong>" + U.fecha(m.fecha_muestreo) + ' · <span class="mono">' + U.escapar(m.folio) + "</span>" + U.insignia(m.estado) + (actual ? ' <small class="texto-suave">(esta muestra)</small>' : "") + "</strong>" +
-                (m.diagnostico ? "<p>" + U.escapar(m.diagnostico.split(". ")[0].replace(/\.$/, "")) + ".</p>" : "") + "</a></li>";
+                (m.diagnostico ? "<p>" + U.escapar(m.diagnostico.split(/\. |\n/)[0].replace(/\.$/, "")) + ".</p>" : "") + "</a></li>";
             }).join("") + "</ol>" +
           "</section>" +
         "</div>" +
