@@ -88,7 +88,7 @@
 
   function encabezado(tipo, personal) {
     var logo = '<a class="encabezado__logo" href="index.html" aria-label="Alchisa, ir al inicio">' +
-      '<img src="img/lab-logo.png" alt="Laboratorio ALCHISA">' +
+      '<img src="img/lab-logo.png?v=2" alt="Laboratorio ALCHISA">' +
       '<span class="encabezado__etiqueta">' + (tipo === "portal" ? "Portal de clientes" : tipo === "admin" ? "Panel interno" : "Laboratorio de aceite") + "</span></a>";
 
     var links, accion;
