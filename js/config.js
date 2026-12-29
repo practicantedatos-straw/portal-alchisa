@@ -54,7 +54,7 @@ window.ALCHISA_CONFIG = {
     maquinaria: "img/mina-excavadora-camion.webp",
     planta: "img/laboratorio-equipos.webp",
     engranes: "img/engranes-aceite.webp",
-    login: "img/analisis-vertido-1200.webp",
+    login: "img/envase-aceite-1200.webp",
     excavadora: "img/maquinaria-minera.webp"
   }
 };
