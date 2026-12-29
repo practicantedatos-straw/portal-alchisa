@@ -23,10 +23,16 @@
     ESTADOS: {
       normal: { texto: "Normal", icono: "check_circle", clase: "normal" },
       precaucion: { texto: "Precaución", icono: "warning", clase: "precaucion" },
-      critico: { texto: "Crítico", icono: "error", clase: "critico" }
+      critico: { texto: "Crítico", icono: "error", clase: "critico" },
+      sin_dato: { texto: "Sin evaluar", icono: "help", clase: "sin-dato" } // solo para parámetros sin alarma
+    },
+    // ¿El parámetro está fuera de límite? ("sin_dato" no cuenta como falla)
+    fueraDeLimite: function (p) { return p.estado === "precaucion" || p.estado === "critico"; },
+    urlDetalle: function (m) {
+      return "detalle.html?folio=" + encodeURIComponent(m.folio) + (m.id ? "&id=" + encodeURIComponent(m.id) : "");
     },
     insignia: function (estado) {
-      var e = U.ESTADOS[estado] || U.ESTADOS.normal;
+      var e = U.ESTADOS[estado] || U.ESTADOS.sin_dato;
       return '<span class="insignia insignia--' + e.clase + '"><span class="insignia__punto"></span>' + e.texto + "</span>";
     },
     numero: function (n) {
@@ -77,7 +83,7 @@
     return '<a href="' + href + '"' + activo + ">" + (icono ? U.icono(icono) : "") + "<span>" + texto + "</span></a>";
   }
 
-  function encabezado(tipo) {
+  function encabezado(tipo, personal) {
     var logo = '<a class="encabezado__logo" href="index.html" aria-label="Alchisa, ir al inicio">' +
       '<img src="img/lab-logo.png" alt="Laboratorio ALCHISA">' +
       '<span class="encabezado__etiqueta">' + (tipo === "portal" ? "Portal de clientes" : tipo === "admin" ? "Panel interno" : "Laboratorio de aceite") + "</span></a>";
@@ -87,7 +93,7 @@
       links = enlace("dashboard.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "portal") {
-      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("dashboard.html", "Dashboard", "monitoring") + enlace("perfil.html", "Mi perfil", "account_circle");
+      links = enlace("resultados.html", "Mis resultados", "lab_profile") + (personal ? enlace("dashboard.html", "Dashboard", "monitoring") : "") + enlace("perfil.html", "Mi perfil", "account_circle");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "simple") {
       links = "";
@@ -179,9 +185,14 @@
       return;
     }
 
+    // El dashboard muestra a todos los clientes: solo lo ve el personal de Alchisa
+    var privada = tipo === "portal" || tipo === "admin";
+    var personal = privada && await window.AlchisaAPI.esPersonal();
+    if (pagina === "dashboard.html" && !personal) { location.replace("resultados.html"); return; }
+
     if (enc) {
       enc.classList.add("encabezado");
-      enc.innerHTML = encabezado(tipo);
+      enc.innerHTML = encabezado(tipo, personal);
       var menu = enc.querySelector(".encabezado__menu");
       if (menu) menu.onclick = function () {
         var abierto = enc.classList.toggle("menu-abierto");
@@ -194,7 +205,12 @@
     }
     var p = document.getElementById("pie");
     if (p) { p.classList.add("pie"); p.innerHTML = pie(p.getAttribute("data-tipo")); }
-    if (!document.body.hasAttribute("data-sin-chat")) chat();
+    if (window.AlchisaAPI.puedeEnviarCorreo) {
+      if (!document.body.hasAttribute("data-sin-chat")) chat();
+    } else {
+      // Todavía no hay envío automático: los botones abren un correo al laboratorio
+      window.abrirChat = function () { location.href = "mailto:" + C.correo; };
+    }
     cargarFotos();
     document.body.classList.add("listo");
   });

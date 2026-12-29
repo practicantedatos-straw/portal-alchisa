@@ -34,27 +34,26 @@ Panel interno de prueba: abre `dashboard.html` (o el enlace "¿Eres personal de 
 - **Encabezado, pie de página y asistente (chat):** `js/app.js`. Se dibujan igual en todas las páginas.
 - **Datos de ejemplo:** `js/datos-ejemplo.js`.
 
-## Para quien conecte Supabase
+## Conexión con Supabase (esquema `lab`)
 
-Todas las páginas piden datos **solo** a través de `js/api.js`. Cada función ya trae un ejemplo con Supabase:
+Todas las páginas piden datos **solo** a través de `js/api.js`, que ya sabe leer el esquema `lab`. Mientras `USAR_DATOS_DE_EJEMPLO` sea `true`, el portal sigue con datos falsos. El portal solo lee: nunca escribe en la base.
 
-| Función | Supabase sugerido |
+| Portal | Base de datos |
 |---|---|
-| `iniciarSesion`, `cerrarSesion`, `haySesion` | `supabase.auth` (correo y contraseña) |
-| `recuperarContrasena`, `cambiarContrasena` | `auth.resetPasswordForEmail`, `auth.updateUser` |
-| `obtenerPerfil` | tabla `clientes` |
-| `obtenerMuestras`, `obtenerMuestra(folio)` | tablas `muestras` + `parametros` |
-| `obtenerProximasTomas` | tabla `proximas_tomas` |
-| `obtenerTodasLasMuestras` (panel interno) | `muestras` + `clientes` + `parametros`, solo para usuarios con rol de administrador |
-| `urlPdf(folio)` | Storage, bucket `reportes` |
-| `enviarPorCorreo(folio, correo)` | Edge Function del chatbot / correo |
+| Inicio de sesión y contraseñas | Usuarios de Supabase Auth |
+| Mi perfil | `client_users` + `clients` |
+| Mis resultados y detalle | `reports` + `results` + `parameters` |
+| Dashboard | Las mismas tablas. Solo entra quien cumple `lab.is_staff()` |
+| Descargar PDF | Bucket privado `lab-reports`, con enlace temporal |
 
-Pasos:
-1. En `js/config.js` poner `SUPABASE_URL`, `SUPABASE_ANON_KEY` y `USAR_DATOS_DE_EJEMPLO: false`.
-2. Quitar el comentario de la línea de `supabase-js` en el `<head>` de cada página.
-3. Activar Row Level Security para que cada cliente vea solo sus muestras, y que solo el personal de Alchisa (rol administrador) pueda abrir `dashboard.html` y leer todas.
+Pasos, en `js/config.js`:
+1. Llenar `SUPABASE_URL` y `SUPABASE_ANON_KEY` (la clave pública). **Nunca** poner la `service_role`.
+2. Poner en `ESTATUS_VISIBLES` los valores de `reports.status` que el cliente ya puede ver, por ejemplo `["valor"]`. Vacío = no se muestra ninguno.
+3. Cambiar `USAR_DATOS_DE_EJEMPLO` a `false`.
 
-La forma de los datos que espera el portal está en `js/datos-ejemplo.js` (campos como `folio`, `equipo`, `componente`, `lubricante`, `fecha_muestreo`, `estado` = `normal` / `precaucion` / `critico`, y una lista de `parametros` con `nombre`, `clave`, `valor`, `unidad`, `limite`, `estado`).
+Para probar con reportes de prueba o sin revisar: `MOSTRAR_REPORTES_DE_PRUEBA: true`. Regresarlo a `false` antes de publicar.
+
+La base no tiene próximas tomas, horas de aceite, límites, RFC ni asesor. Con datos reales, casi todas esas partes se ocultan. El envío por correo se activa con `ENVIO_POR_CORREO` cuando exista la función `enviar-reporte`.
 
 ## Publicar en Cloudflare
 

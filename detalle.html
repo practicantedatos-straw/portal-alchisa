@@ -11,8 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/tema-laboratorio.css?v=4">
-  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="vendor/supabase-js-2.121.0.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/datos-ejemplo.js"></script>
   <script src="js/api.js"></script>
@@ -41,7 +40,8 @@
   <script>
     document.addEventListener("DOMContentLoaded", async function () {
       var U = AlchisaUI, G = AlchisaGraficas;
-      var folio = new URLSearchParams(location.search).get("folio") || "ALC-2026-8492";
+      var q = new URLSearchParams(location.search), id = q.get("id");
+      var folio = q.get("folio") || (ALCHISA_CONFIG.USAR_DATOS_DE_EJEMPLO ? "ALC-2026-8492" : "");
       var cont = document.getElementById("contenido");
       var muestra, historial = [];
 
@@ -57,10 +57,10 @@
       }
 
       try {
-        muestra = await AlchisaAPI.obtenerMuestra(folio);
+        muestra = await AlchisaAPI.obtenerMuestra(folio, id);
         if (!muestra) return noEncontrada();
         var todas = await AlchisaAPI.obtenerMuestras().catch(function () { return [muestra]; });
-        historial = todas.filter(function (m) { return m.equipo === muestra.equipo && m.componente === muestra.componente; })
+        historial = todas.filter(function (m) { return m.empresa === muestra.empresa && m.equipo === muestra.equipo && m.componente === muestra.componente; })
           .sort(function (a, b) { return a.fecha_muestreo.localeCompare(b.fecha_muestreo); });
       } catch (e) {
         cont.innerHTML = '<div class="tarjeta estado-vacio estado-vacio--error"><div class="estado-vacio__icono"><span class="icono">cloud_off</span></div><h3>No pudimos cargar este resultado</h3><p>Intenta de nuevo en unos momentos.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="location.reload()">Reintentar</button></div></div>';
@@ -69,7 +69,9 @@
 
       document.title = muestra.folio + " · Portal de resultados Alchisa";
       var e = U.ESTADOS[muestra.estado];
-      var fuera = muestra.parametros.filter(function (p) { return p.estado !== "normal"; });
+      var fuera = muestra.parametros.filter(U.fueraDeLimite);
+      var hayLimites = muestra.parametros.some(function (p) { return p.limite; });
+      var graficables = muestra.parametros.filter(function (p) { return typeof p.valor === "number"; });
 
       // ----- Ficha + veredicto + diagnóstico + historial + tendencia + tabla -----
       cont.innerHTML =
@@ -88,7 +90,7 @@
               dato("precision_manufacturing", "Equipo", muestra.equipo) +
               dato("settings", "Componente", muestra.componente) +
               dato("oil_barrel", "Lubricante", muestra.lubricante) +
-              dato("calendar_today", "Fecha de muestreo", U.fecha(muestra.fecha_muestreo)) +
+              dato("calendar_today", muestra.fecha_etiqueta || "Fecha de muestreo", U.fecha(muestra.fecha_muestreo)) +
               dato("timer", "Horas del aceite", muestra.horas_aceite ? U.numero(muestra.horas_aceite) + " h" : "—") +
               dato("science", "Parámetros analizados", muestra.parametros.length) +
             "</dl></div></section>" +
@@ -102,34 +104,35 @@
         '<div class="detalle-rejilla">' +
           '<section class="tarjeta diagnostico" aria-label="Diagnóstico y recomendación">' +
             '<div class="tarjeta__titulo"><span class="icono" aria-hidden="true">fact_check</span><h2>Diagnóstico y recomendación</h2></div>' +
-            '<h3><span class="icono" aria-hidden="true">search</span>¿Qué encontramos en tu aceite?</h3><p>' + U.escapar(muestra.diagnostico) + "</p>" +
-            '<h3><span class="icono" aria-hidden="true">handyman</span>¿Qué te recomendamos hacer?</h3><p>' + U.escapar(muestra.recomendacion) + "</p>" +
+            '<h3><span class="icono" aria-hidden="true">search</span>¿Qué encontramos en tu aceite?</h3><p class="texto-lab">' + U.escapar(muestra.diagnostico || "El laboratorio no agregó un diagnóstico escrito.") + "</p>" +
+            '<h3><span class="icono" aria-hidden="true">handyman</span>¿Qué te recomendamos hacer?</h3><p class="texto-lab">' + U.escapar(muestra.recomendacion || "Sin recomendaciones adicionales.") + "</p>" +
             '<div class="diagnostico__asesor" id="asesor"></div>' +
           "</section>" +
           '<section class="tarjeta" aria-label="Historial del equipo">' +
             '<div class="tarjeta__titulo"><span class="icono" aria-hidden="true">timeline</span><h2>Historial de este equipo</h2></div>' +
             '<ol class="linea-tiempo">' + historial.slice().reverse().slice(0, 5).map(function (m) {
-              var actual = m.folio === muestra.folio;
-              return '<li class="lt--' + m.estado + (actual ? " lt--actual" : "") + '"><a href="detalle.html?folio=' + encodeURIComponent(m.folio) + '"' + (actual ? ' aria-current="page"' : "") + ">" +
-                "<strong>" + U.fecha(m.fecha_muestreo) + ' · <span class="mono">' + m.folio + "</span>" + U.insignia(m.estado) + (actual ? ' <small class="texto-suave">(esta muestra)</small>' : "") + "</strong>" +
-                "<p>" + U.escapar(m.diagnostico.split(". ")[0].replace(/\.$/, "")) + ".</p></a></li>";
+              var actual = m.id ? m.id === muestra.id : m.folio === muestra.folio;
+              return '<li class="lt--' + m.estado + (actual ? " lt--actual" : "") + '"><a href="' + U.escapar(U.urlDetalle(m)) + '"' + (actual ? ' aria-current="page"' : "") + ">" +
+                "<strong>" + U.fecha(m.fecha_muestreo) + ' · <span class="mono">' + U.escapar(m.folio) + "</span>" + U.insignia(m.estado) + (actual ? ' <small class="texto-suave">(esta muestra)</small>' : "") + "</strong>" +
+                (m.diagnostico ? "<p>" + U.escapar(m.diagnostico.split(". ")[0].replace(/\.$/, "")) + ".</p>" : "") + "</a></li>";
             }).join("") + "</ol>" +
           "</section>" +
         "</div>" +
 
         '<section class="tarjeta" aria-label="Gráfica de tendencia" style="margin-bottom:20px">' +
           '<div class="tendencia__cabeza"><div class="tarjeta__titulo" style="margin:0"><span class="icono" aria-hidden="true">show_chart</span><div><h2>Tendencia</h2><small class="texto-suave" id="tend-sub"></small></div></div>' +
-          '<label class="campo"><select id="tend-param" aria-label="Elegir parámetro">' + muestra.parametros.map(function (p) {
-            return '<option value="' + p.clave + '"' + (p.estado !== "normal" ? " selected" : "") + ">" + U.escapar(p.nombre) + "</option>";
+          '<label class="campo"><select id="tend-param" aria-label="Elegir parámetro">' + graficables.map(function (p) {
+            return '<option value="' + U.escapar(p.clave) + '"' + (U.fueraDeLimite(p) ? " selected" : "") + ">" + U.escapar(p.nombre) + "</option>";
           }).join("") + "</select></label></div>" +
           '<div class="grafica" id="grafica"></div>' +
         "</section>" +
 
         '<section class="tabla-caja" aria-label="Resultados por parámetro">' +
           '<div class="tabla-caja__encabezado"><h2>Resultados por parámetro</h2><span class="contador">' + muestra.parametros.length + " indicadores</span></div>" +
-          '<table class="tabla tabla--parametros"><thead><tr><th>Parámetro</th><th>Valor</th><th>Límite</th><th>Comparado con el límite</th><th>Semáforo</th></tr></thead><tbody>' +
+          '<table class="tabla tabla--parametros"><thead><tr><th>Parámetro</th><th>Valor</th>' + (hayLimites ? "<th>Límite</th><th>Comparado con el límite</th>" : "") + '<th>Semáforo</th></tr></thead><tbody>' +
           muestra.parametros.map(function (p) {
-            return "<tr><td><strong>" + U.escapar(p.nombre) + '</strong></td><td class="num"><strong>' + p.valor + "</strong> " + p.unidad + '</td><td class="num texto-suave">' + U.escapar(p.limite) + " " + p.unidad + "</td><td>" + barra(p) + "</td><td>" + U.insignia(p.estado) + "</td></tr>";
+            return "<tr><td><strong>" + U.escapar(p.nombre) + '</strong></td><td class="num"><strong>' + U.escapar(p.texto || p.valor) + "</strong> " + U.escapar(p.unidad) + "</td>" +
+              (hayLimites ? '<td class="num texto-suave">' + U.escapar(p.limite) + " " + U.escapar(p.unidad) + "</td><td>" + barra(p) + "</td>" : "") + "<td>" + U.insignia(p.estado) + "</td></tr>";
           }).join("") + "</tbody></table></section>";
 
       function dato(icono, titulo, valor) {
@@ -150,16 +153,17 @@
         var base = muestra.parametros.find(function (p) { return p.clave === clave; });
         var puntos = historial.map(function (m) {
           var p = m.parametros.find(function (x) { return x.clave === clave; });
-          return p ? { etiqueta: U.fecha(m.fecha_muestreo).slice(0, 5) + "/" + m.fecha_muestreo.slice(2, 4), valor: p.valor, estado: p.estado } : null;
+          return p && typeof p.valor === "number" ? { etiqueta: U.fecha(m.fecha_muestreo).slice(0, 5) + "/" + m.fecha_muestreo.slice(2, 4), valor: p.valor, estado: p.estado } : null;
         }).filter(Boolean);
-        document.getElementById("tend-sub").textContent = "Últimas " + puntos.length + " muestras · " + base.nombre + " (" + base.unidad + ")";
+        document.getElementById("tend-sub").textContent = "Últimas " + puntos.length + " muestras · " + base.nombre + (base.unidad ? " (" + base.unidad + ")" : "");
         G.linea(document.getElementById("grafica"), puntos.slice(-6), { limite: G.leerLimite(base.limite), titulo: "Tendencia de " + base.nombre });
       }
       document.getElementById("tend-param").onchange = pintarTendencia;
-      pintarTendencia();
+      if (graficables.length) pintarTendencia();
+      else document.getElementById("grafica").closest("section").remove();
 
       AlchisaAPI.obtenerPerfil().then(function (c) {
-        if (!c.asesor) return;
+        if (!c.asesor) return document.getElementById("asesor").remove();
         document.getElementById("asesor").innerHTML = '<span class="texto-suave">¿Dudas sobre este resultado?</span>' +
           '<a class="boton boton--fantasma" href="tel:' + c.asesor.telefono.replace(/[^+\d]/g, "") + '"><span class="icono">call</span>Llamar a ' + U.escapar(c.asesor.nombre) + "</a>" +
           '<a class="boton boton--fantasma" href="mailto:' + c.asesor.correo + "?subject=" + encodeURIComponent("Duda sobre el folio " + muestra.folio) + '"><span class="icono">mail</span>Escribir</a>';
@@ -168,10 +172,18 @@
 
       // ----- Botones -----
       document.getElementById("b-pdf").onclick = async function () {
-        var url = await AlchisaAPI.urlPdf(muestra.folio);
-        if (url) window.open(url, "_blank");
-        else { U.aviso("Versión de prueba: se abrirá la vista de impresión. Con Supabase se descargará el PDF oficial."); setTimeout(function () { window.print(); }, 900); }
+        if (!ALCHISA_CONFIG.USAR_DATOS_DE_EJEMPLO) {
+          var ventana = window.open("", "_blank"); // se abre antes de esperar, para que el navegador no la bloquee
+          try {
+            var url = await AlchisaAPI.urlPdf(muestra);
+            if (ventana) { ventana.opener = null; ventana.location.href = url; } else location.href = url;
+          } catch (err) {
+            if (ventana) ventana.close();
+            U.aviso("No pudimos abrir el PDF de este reporte. Intenta de nuevo.", "error");
+          }
+        } else { U.aviso("Versión de prueba: se abrirá la vista de impresión. Con Supabase se descargará el PDF oficial."); setTimeout(function () { window.print(); }, 900); }
       };
+      document.getElementById("b-correo").hidden = !AlchisaAPI.puedeEnviarCorreo;
       document.getElementById("b-correo").onclick = async function () {
         var b = this; b.disabled = true;
         try {
