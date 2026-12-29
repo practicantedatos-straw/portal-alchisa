@@ -8,9 +8,22 @@ window.ALCHISA_CONFIG = {
   // --- Conexión a Supabase (la llena quien haga la base de datos) ---
   // Mientras USAR_DATOS_DE_EJEMPLO sea true, el portal funciona con datos falsos
   // para que se pueda ver y probar el diseño.
-  USAR_DATOS_DE_EJEMPLO: true,
-  SUPABASE_URL: "",       // ej. "https://xxxxxxxx.supabase.co"
-  SUPABASE_ANON_KEY: "",  // la clave pública (anon / publishable)
+  USAR_DATOS_DE_EJEMPLO: false,
+  // PRUEBA: apunta a la base "laboratorio-prueba" (datos inventados).
+  // Para la base real: poner la dirección y la clave pública del Supabase de la empresa.
+  SUPABASE_URL: "https://lmvcjytyocqpucrahglu.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_7uBTJfOvZa8-L0ybDR8S9A_GaP0Tkkd",  // SOLO la clave pública (anon / publishable). Nunca la service_role: este archivo lo puede ver cualquiera.
+  SUPABASE_ESQUEMA: "lab",
+  SUPABASE_BUCKET_PDF: "lab-reports",
+  // Valores de reports.status que ya puede ver el cliente. La base usa:
+  // processing, extracted, emailed, manual_review y rejected.
+  // Por seguridad solo se muestran los ya enviados por correo. Falta que Alchisa confirme si "extracted" también.
+  // Si se deja vacío no se muestra ningún reporte.
+  ESTATUS_VISIBLES: ["emailed"],
+  // true = muestra también reportes de prueba (is_test) y sin revisar. Solo para probar la conexión.
+  MOSTRAR_REPORTES_DE_PRUEBA: false,
+  // Cambiar a true cuando exista la función que envía el reporte por correo.
+  ENVIO_POR_CORREO: false,
 
   // --- Datos de contacto (aparecen en el pie de página) ---
   CONTACTO: {

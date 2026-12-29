@@ -802,3 +802,13 @@ p { margin: 0; }
 .individual__foto { aspect-ratio: 16 / 10; }
 .individual > .individual__codigo { margin: -30px 0 0 20px; position: relative; z-index: 1; border: 3px solid #fff; box-sizing: content-box; }
 .individual > div:last-child { padding: 0 20px; }
+
+/* Parámetro sin alarma en la base, y textos del laboratorio con saltos de línea */
+.insignia--sin-dato { background: #EEF1F1; color: #55636A; }
+.texto-lab { white-space: pre-line; }
+
+/* Cuando no hay datos de próximas tomas quedan dos tarjetas */
+@media (min-width: 761px) {
+  .paneles.paneles--dos, .accesos__tarjetas.accesos__tarjetas--dos { grid-template-columns: 1fr 1fr; }
+  .paneles--dos > :first-child { grid-column: auto; }
+}

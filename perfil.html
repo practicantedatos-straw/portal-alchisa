@@ -11,8 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/tema-laboratorio.css?v=1">
-  <!-- Cuando se conecte Supabase, quitar el comentario de la siguiente línea -->
-  <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
+  <script src="vendor/supabase-js-2.121.0.min.js"></script>
   <script src="js/config.js"></script>
   <script src="js/datos-ejemplo.js"></script>
   <script src="js/api.js"></script>
@@ -65,7 +64,8 @@
         var c = await AlchisaAPI.obtenerPerfil();
         document.getElementById("p-iniciales").textContent = c.iniciales || c.empresa.slice(0, 2).toUpperCase();
         document.getElementById("p-empresa").textContent = c.empresa;
-        var filas = [["RFC", c.rfc], ["Código de cliente", c.codigo_cliente], ["Planta / ubicación", c.planta], ["Contacto principal", c.contacto], ["Correo registrado", c.correo]];
+        var filas = [["RFC", c.rfc], ["Código de cliente", c.codigo_cliente], ["Planta / ubicación", c.planta], ["Región", c.region], ["Contacto principal", c.contacto], ["Correo registrado", c.correo]]
+          .filter(function (f) { return f[1]; }); // lo que la base no tiene, no se muestra
         document.getElementById("p-datos").innerHTML = filas.map(function (f) {
           return "<div><dt>" + f[0] + "</dt><dd" + (f[0] === "RFC" || f[0] === "Código de cliente" ? ' class="mono"' : "") + ">" + U.escapar(f[1] || "—") + "</dd></div>";
         }).join("");
@@ -73,7 +73,7 @@
           document.getElementById("p-asesor").innerHTML = '<div class="perfil-cabeza" style="border:0;margin:0;padding:0"><span class="avatar" style="width:48px;height:48px;font-size:16px;background:var(--dorado);color:#1A1D24;border:0">' +
             c.asesor.nombre.replace(/^(Lic|Ing)\.\s*/, "").split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2) + "</span><div><strong>" + U.escapar(c.asesor.nombre) + "</strong><br>" +
             '<a href="tel:' + c.asesor.telefono.replace(/[^+\d]/g, "") + '">' + c.asesor.telefono + '</a><br><a href="mailto:' + c.asesor.correo + '">' + c.asesor.correo + "</a></div></div>";
-        }
+        } else document.getElementById("p-asesor").closest("section").remove();
       } catch (e) {
         document.getElementById("p-empresa").textContent = "No pudimos cargar tus datos";
       }
