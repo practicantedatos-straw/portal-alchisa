@@ -131,7 +131,10 @@
       }
       // Supabase:
       var r = await supabase.auth.signInWithPassword({ email: correo, password: contrasena });
-      if (r.error) throw new Error("Correo o contraseña incorrectos.");
+      if (r.error) {
+        throw new Error(r.error.code === "email_not_confirmed" ? "Falta confirmar tu correo. Busca el mensaje que te enviamos." :
+          r.error.status === 400 ? "Correo o contraseña incorrectos." : "No pudimos conectar. Intenta de nuevo en unos momentos.");
+      }
       return r.data.user;
     },
 
