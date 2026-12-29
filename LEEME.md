@@ -48,7 +48,7 @@ Todas las páginas piden datos **solo** a través de `js/api.js`, que ya sabe le
 
 Pasos, en `js/config.js`:
 1. `SUPABASE_URL` y `SUPABASE_ANON_KEY` (la clave pública) ya están puestas. **Nunca** poner la `service_role`. La API tiene que exponer el esquema `lab`.
-2. Poner en `ESTATUS_VISIBLES` los valores de `reports.status` que el cliente ya puede ver, por ejemplo `["valor"]`. Vacío = no se muestra ninguno.
+2. `ESTATUS_VISIBLES` dice qué valores de `reports.status` ve el cliente. Hoy solo `emailed` (ya enviado por correo).
 3. Cambiar `USAR_DATOS_DE_EJEMPLO` a `false`.
 
 Para probar con reportes de prueba o sin revisar: `MOSTRAR_REPORTES_DE_PRUEBA: true`. Regresarlo a `false` antes de publicar.

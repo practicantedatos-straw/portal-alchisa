@@ -13,9 +13,11 @@ window.ALCHISA_CONFIG = {
   SUPABASE_ANON_KEY: "sb_publishable_6TyqApUd7Pa1X4MUXVGD2f_uMwIwoZ0",  // SOLO la clave pública (anon / publishable). Nunca la service_role: este archivo lo puede ver cualquiera.
   SUPABASE_ESQUEMA: "lab",
   SUPABASE_BUCKET_PDF: "lab-reports",
-  // Valores de reports.status que ya puede ver el cliente. Los confirma quien administra la base.
-  // Mientras esté vacío no se muestra ningún reporte, para no enseñar uno que falta revisar.
-  ESTATUS_VISIBLES: [],
+  // Valores de reports.status que ya puede ver el cliente. La base usa:
+  // processing, extracted, emailed, manual_review y rejected.
+  // Por seguridad solo se muestran los ya enviados por correo. Falta que Alchisa confirme si "extracted" también.
+  // Si se deja vacío no se muestra ningún reporte.
+  ESTATUS_VISIBLES: ["emailed"],
   // true = muestra también reportes de prueba (is_test) y sin revisar. Solo para probar la conexión.
   MOSTRAR_REPORTES_DE_PRUEBA: false,
   // Cambiar a true cuando exista la función que envía el reporte por correo.
