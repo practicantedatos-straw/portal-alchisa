@@ -90,7 +90,7 @@ html.lenis,html.lenis body{height:auto}
 .sello>*:not(.fondo){position:relative}
 .marca{line-height:1;width:max-content;max-width:100%}
 .marca__1{display:block;font:500 clamp(1.5rem,7.4vw,3.6rem)/1 var(--font-display);letter-spacing:-.02em;margin-left:.08em}
-.marca__2{display:block;font:700 clamp(3.3rem,16.4vw,8.4rem)/.9 var(--font-display);letter-spacing:-.045em}
+.marca__2{display:block;font:700 clamp(3.3rem,16.4vw,8.4rem)/.9 var(--font-display);letter-spacing:-.045em;padding-right:.1em}
 .lema{text-align:center;font:400 clamp(1.7rem,7.4vw,3rem)/1.08 var(--font-serif);letter-spacing:-.01em;text-shadow:0 0 22px rgba(255,255,255,.75)}
 .lema em{font-style:italic;color:var(--oil-ink)}
 .ln{display:block;overflow:hidden;padding:.08em .06em .16em;margin:-.08em -.06em -.16em}
