@@ -6,13 +6,13 @@ Versión unificada del diseño exportado de Stitch. Es HTML, CSS y JavaScript si
 
 1. Descomprime la carpeta.
 2. Abre `index.html` en el navegador (doble clic).
-3. Para entrar al portal usa cualquier correo y contraseña (es versión de prueba).
+3. Para entrar al portal se necesita un usuario de la base de prueba. Con `USAR_DATOS_DE_EJEMPLO: true` en `js/config.js` sirve cualquier correo y contraseña.
 
-Para ver los estados especiales de "Mis resultados" agrega al final de la dirección:
+Con los datos de ejemplo, para ver los estados especiales de "Mis resultados" agrega al final de la dirección:
 - `resultados.html?demo=error` → "No pudimos cargar tus resultados"
 - `resultados.html?demo=vacio` → "Aún no hay resultados"
 
-Panel interno de prueba: abre `dashboard.html` (o el enlace "¿Eres personal de Alchisa?" en el login). Trae 260 muestras falsas de 8 clientes.
+Dashboard: `dashboard.html`. Solo entra el personal de Alchisa. Con los datos de ejemplo trae 260 muestras falsas de 8 clientes.
 
 ## Páginas
 
@@ -47,9 +47,9 @@ Todas las páginas piden datos **solo** a través de `js/api.js`, que ya sabe le
 | Descargar PDF | Bucket privado `lab-reports`, con enlace temporal |
 
 Pasos, en `js/config.js`:
-1. `SUPABASE_URL` y `SUPABASE_ANON_KEY` (la clave pública) ya están puestas. **Nunca** poner la `service_role`. La API tiene que exponer el esquema `lab`.
+1. Hoy `SUPABASE_URL` y `SUPABASE_ANON_KEY` apuntan a una base de prueba con datos inventados. Para los datos reales, cambiarlas por las de la base real (solo la clave pública, **nunca** la `service_role`).
 2. `ESTATUS_VISIBLES` dice qué valores de `reports.status` ve el cliente. Hoy solo `emailed` (ya enviado por correo).
-3. Cambiar `USAR_DATOS_DE_EJEMPLO` a `false`.
+3. `USAR_DATOS_DE_EJEMPLO: false` usa la base; `true` usa los datos falsos de `js/datos-ejemplo.js`.
 
 Para probar con reportes de prueba o sin revisar: `MOSTRAR_REPORTES_DE_PRUEBA: true`. Regresarlo a `false` antes de publicar.
 
