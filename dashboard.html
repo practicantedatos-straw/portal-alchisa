@@ -18,15 +18,25 @@
   <script src="js/app.js"></script>
   <script src="js/datos-admin-ejemplo.js"></script>
   <script src="js/graficas.js"></script>
+  <style>
+    /* La página empieza en vista de cliente; al confirmar que es personal de Alchisa se muestra lo demás */
+    .vista-cliente .solo-personal, .una-empresa .solo-varias { display: none !important; }
+    .una-empresa .graficas-admin--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 1024px) { .una-empresa .graficas-admin--3 { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) {
+      .una-empresa .tabla--admin th:nth-child(3), .una-empresa .tabla--admin td:nth-child(3) { display: table-cell; }
+      .una-empresa .tabla--admin .foto { display: none; }
+    }
+  </style>
 </head>
 <body>
   <div id="encabezado" data-tipo="portal"></div>
 
-  <main class="contenedor portal">
+  <main class="contenedor portal vista-cliente una-empresa" id="tablero">
     <div class="admin-cabeza">
       <div>
         <span class="etiqueta-seccion">Dashboard interactivo</span>
-        <h1 style="margin-top:8px">Dashboard de <span class="serif"><em>muestras</em></span></h1>
+        <h1 style="margin-top:8px">Dashboard de <span class="serif"><em id="t-muestras">tus muestras</em></span></h1>
         <p class="texto-suave" id="rango-datos">Cargando…</p>
       </div>
       <div class="admin-cabeza__acciones">
@@ -40,7 +50,7 @@
       <div class="filtros-principales">
         <label class="campo filtros-principales__folio"><span>Buscar por folio / ID de resultado</span>
           <div class="entrada"><span class="icono" aria-hidden="true">search</span><input id="f-texto" type="search" class="mono-input" placeholder="Ej. ALC-2026-5661" autocomplete="off"></div></label>
-        <label class="campo"><span>Cliente</span><select id="f-empresa" data-campo="empresa"></select></label>
+        <label class="campo solo-varias"><span>Cliente</span><select id="f-empresa" data-campo="empresa"></select></label>
         <label class="campo"><span>Periodo</span><select id="f-periodo">
           <option value="">Todo el historial</option><option value="30">Últimos 30 días</option><option value="90">Últimos 3 meses</option>
           <option value="180">Últimos 6 meses</option><option value="365">Últimos 12 meses</option><option value="rango">Rango personalizado…</option></select></label>
@@ -56,9 +66,9 @@
         <label class="campo"><span>Sector</span><select id="f-sector" data-campo="sector"></select></label>
         <label class="campo"><span>Tipo de aceite</span><select id="f-componente" data-campo="componente"></select></label>
         <label class="campo"><span>Aceite</span><select id="f-lubricante" data-campo="lubricante"></select></label>
-        <label class="campo"><span>Asesor</span><select id="f-asesor" data-campo="asesor"></select></label>
+        <label class="campo solo-personal"><span>Asesor</span><select id="f-asesor" data-campo="asesor"></select></label>
         <label class="campo"><span>Parámetro fuera de límite</span><select id="f-parametro"></select></label>
-        <label class="campo"><span>Enviado por correo</span><select id="f-correo">
+        <label class="campo solo-personal"><span>Enviado por correo</span><select id="f-correo">
           <option value="">Todos</option><option value="si">Sí, ya se envió</option><option value="no">No, pendiente</option></select></label>
       </div>
       <div class="panel-filtros__fila">
@@ -75,11 +85,11 @@
     <!-- ===== Indicadores ===== -->
     <section class="kpis-admin" aria-label="Indicadores">
       <div class="kpi kpi--total"><div class="kpi__fila">Muestras<span class="icono" aria-hidden="true">science</span></div><strong id="k-total">–</strong><small id="k-total-s">en la selección</small></div>
-      <div class="kpi kpi--dorado"><div class="kpi__fila">Clientes<span class="icono" aria-hidden="true" style="color:var(--dorado)">apartment</span></div><strong id="k-clientes">–</strong><small id="k-aceites">–</small></div>
+      <div class="kpi kpi--dorado"><div class="kpi__fila"><span id="k-clientes-t">Aceites</span><span class="icono" aria-hidden="true" style="color:var(--dorado)">oil_barrel</span></div><strong id="k-clientes">–</strong><small id="k-aceites">–</small></div>
       <div class="kpi kpi--normal"><div class="kpi__fila">Normal<span class="icono icono--lleno" aria-hidden="true">check_circle</span></div><strong id="k-normal">–</strong><small id="k-normal-p">–</small></div>
       <div class="kpi kpi--precaucion"><div class="kpi__fila">Precaución<span class="icono icono--lleno" aria-hidden="true">warning</span></div><strong id="k-precaucion">–</strong><small id="k-precaucion-p">–</small></div>
       <div class="kpi kpi--critico"><div class="kpi__fila">Crítico<span class="icono icono--lleno" aria-hidden="true">error</span></div><strong id="k-critico">–</strong><small id="k-critico-p">–</small></div>
-      <div class="kpi"><div class="kpi__fila">Entrega promedio<span class="icono" aria-hidden="true" style="color:var(--azul)">schedule</span></div><strong id="k-entrega">–</strong><small id="k-correo">–</small></div>
+      <div class="kpi"><div class="kpi__fila">Entrega promedio<span class="icono" aria-hidden="true" style="color:var(--azul)">schedule</span></div><strong id="k-entrega">–</strong><small id="k-correo" class="solo-personal">–</small></div>
     </section>
 
     <!-- ===== Gráficas ===== -->
@@ -95,7 +105,7 @@
       </div>
     </section>
     <section class="graficas-admin graficas-admin--3" aria-label="Más gráficas">
-      <div class="tarjeta">
+      <div class="tarjeta solo-varias">
         <div class="tarjeta__titulo"><span class="icono" aria-hidden="true">apartment</span><div><h2>Por cliente</h2><small>Clic para filtrar</small></div></div>
         <ul class="barras-h" id="g-clientes"></ul>
       </div>
@@ -115,11 +125,11 @@
       <div style="overflow-x:auto"><table class="tabla tabla--clic tabla--admin">
         <thead><tr>
           <th><button data-col="folio">Folio<span class="icono">unfold_more</span></button></th>
-          <th><button data-col="empresa">Cliente<span class="icono">unfold_more</span></button></th>
+          <th class="solo-varias"><button data-col="empresa">Cliente<span class="icono">unfold_more</span></button></th>
           <th><button data-col="lubricante">Aceite<span class="icono">unfold_more</span></button></th>
           <th><button data-col="estado">Estado<span class="icono">unfold_more</span></button></th>
           <th><button data-col="fecha_muestreo">Fecha<span class="icono">unfold_more</span></button></th>
-          <th>Correo</th>
+          <th class="solo-personal">Correo</th>
           <th><span class="sr-only">Ver</span></th>
         </tr></thead>
         <tbody id="tbody"></tbody>
@@ -143,6 +153,9 @@
     var todas = [], filtradas = [];
     var pagina = 1, orden = { col: "fecha_muestreo", dir: -1 };
     var $ = function (id) { return document.getElementById(id); };
+
+    // ¿Quién mira? El personal ve a todos los clientes; un cliente, solo lo suyo
+    var personal = false, variasEmpresas = false;
 
     // Estado de los filtros
     var F = { estados: new Set(), mes: "" };
@@ -197,8 +210,8 @@
       var pct = function (x) { return n ? (Math.round(x / n * 1000) / 10).toLocaleString("es-MX") + " %" : "0 %"; };
       $("k-total").textContent = U.numero(n);
       $("k-total-s").textContent = "de " + U.numero(todas.length) + " en total";
-      $("k-clientes").textContent = unicos(filtradas, "empresa").length;
-      var na = unicos(filtradas, "lubricante").length; $("k-aceites").textContent = na + (na === 1 ? " aceite distinto" : " aceites distintos");
+      $("k-clientes").textContent = unicos(filtradas, variasEmpresas ? "empresa" : "lubricante").length;
+      var na = unicos(filtradas, "lubricante").length; $("k-aceites").textContent = variasEmpresas ? na + (na === 1 ? " aceite distinto" : " aceites distintos") : "en la selección";
       ["normal", "precaucion", "critico"].forEach(function (k) { $("k-" + k).textContent = U.numero(c[k]); $("k-" + k + "-p").textContent = pct(c[k]) + " de la selección"; });
       $("k-entrega").textContent = conEntrega ? (Math.round(dias / conEntrega * 10) / 10).toLocaleString("es-MX") + " días" : "–";
       $("k-correo").textContent = pct(enviados) + " enviadas por correo";
@@ -340,11 +353,11 @@
       $("contador").textContent = U.numero(lista.length) + (lista.length === 1 ? " muestra" : " muestras");
       $("tbody").innerHTML = trozo.map(function (m) {
         return '<tr data-indice="' + todas.indexOf(m) + '"><td><span class="mono">' + U.escapar(m.folio) + "</span></td>" +
-          "<td><strong>" + U.escapar(m.empresa) + '</strong><small class="texto-suave" style="display:block;font-size:12px">' + U.escapar(m.ciudad || m.region) + "</small></td>" +
+          '<td class="solo-varias"><strong>' + U.escapar(m.empresa) + '</strong><small class="texto-suave" style="display:block;font-size:12px">' + U.escapar(m.ciudad || m.region) + "</small></td>" +
           '<td><div class="equipo-celda"><div class="foto" data-foto="' + m.foto + '"></div><div>' + U.escapar(m.lubricante) + "<small>" + U.escapar(m.componente) + "</small></div></div></td>" +
           "<td>" + U.insignia(m.estado) + "</td>" +
           '<td class="num">' + U.fecha(m.fecha_muestreo) + "</td>" +
-          "<td>" + (m.enviado_por_correo ? '<span class="icono correo-si" title="Enviado">mark_email_read</span>' : '<span class="icono correo-no" title="Pendiente">schedule_send</span>') + "</td>" +
+          '<td class="solo-personal">' + (m.enviado_por_correo ? '<span class="icono correo-si" title="Enviado">mark_email_read</span>' : '<span class="icono correo-no" title="Pendiente">schedule_send</span>') + "</td>" +
           '<td class="accion"><span class="enlace-flecha">Ver<span class="icono">chevron_right</span></span></td></tr>';
       }).join("");
       $("tabla-vacia").innerHTML = lista.length ? "" : '<div class="estado-vacio"><div class="estado-vacio__icono"><span class="icono">search_off</span></div><h3>No hay muestras con estos filtros</h3><p>Quita algún filtro para ver más resultados.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="document.getElementById(\'b-limpiar\').click()">Limpiar filtros</button></div></div>';
@@ -408,11 +421,11 @@
         '<div class="cajon__cabeza"><small class="texto-suave">Folio de muestra</small><h2>' + U.escapar(m.folio) + '</h2><div style="margin-top:8px">' + U.insignia(m.estado) + "</div></div>" +
         '<div class="cajon__cuerpo"><div class="tarjeta"><dl class="datos-lista">' +
         [["Cliente", m.empresa], ["Ciudad", m.ciudad], ["Región", m.region], ["Aceite", m.lubricante], ["Tipo de aceite", m.componente], ["Identificación de la muestra", m.equipo], ["Horas del aceite", m.horas_aceite ? U.numero(m.horas_aceite) + " h" : ""],
-         [m.fecha_etiqueta || "Fecha de muestreo", U.fecha(m.fecha_muestreo)], ["Fecha de reporte", U.fecha(m.fecha_reporte)], ["Asesor", m.asesor], ["Enviado por correo", m.enviado_por_correo ? "Sí" : "Pendiente"]]
+         [m.fecha_etiqueta || "Fecha de muestreo", U.fecha(m.fecha_muestreo)], ["Fecha de reporte", U.fecha(m.fecha_reporte)], ["Asesor", m.asesor], ["Enviado por correo", !personal ? "" : m.enviado_por_correo ? "Sí" : "Pendiente"]]
           .filter(function (d) { return d[1]; }).map(function (d) { return "<div><dt>" + d[0] + "</dt><dd>" + U.escapar(d[1]) + "</dd></div>"; }).join("") +
         '</dl></div><div class="tabla-caja"><table class="tabla"><thead><tr><th>Parámetro</th><th>Valor</th><th>Límite</th><th>Estado</th></tr></thead><tbody>' +
         m.parametros.map(function (p) { return "<tr><td>" + U.escapar(p.nombre) + '</td><td class="num"><strong>' + U.escapar(p.texto || p.valor) + "</strong> " + U.escapar(p.unidad) + '</td><td class="num texto-suave">' + U.escapar(p.limite || "—") + "</td><td>" + U.insignia(p.estado) + "</td></tr>"; }).join("") +
-        '</tbody></table></div>' + (AlchisaAPI.puedeEnviarCorreo ? '<button class="boton boton--primario boton--ancho" id="cajon-correo"><span class="icono">forward_to_inbox</span>Reenviar reporte al cliente</button>' : "") + "</div>";
+        '</tbody></table></div>' + '<a class="boton boton--contorno boton--ancho" href="' + U.escapar(U.urlDetalle(m)) + '">Ver resultado completo</a>' + (personal && AlchisaAPI.puedeEnviarCorreo ? '<button class="boton boton--primario boton--ancho" id="cajon-correo"><span class="icono">forward_to_inbox</span>Reenviar reporte al cliente</button>' : "") + "</div>";
       document.body.append(fondo, caj);
       U.cargarFotos();
       function cerrar() { fondo.remove(); caj.remove(); document.removeEventListener("keydown", esc); }
@@ -420,7 +433,7 @@
       fondo.onclick = cerrar; caj.querySelector(".cajon__cerrar").onclick = cerrar;
       document.addEventListener("keydown", esc);
       caj.querySelector(".cajon__cerrar").focus();
-      if (AlchisaAPI.puedeEnviarCorreo) caj.querySelector("#cajon-correo").onclick = async function () {
+      if (personal && AlchisaAPI.puedeEnviarCorreo) caj.querySelector("#cajon-correo").onclick = async function () {
         this.disabled = true;
         await AlchisaAPI.enviarPorCorreo(m.folio, "");
         U.aviso("Reporte " + m.folio + " reenviado a " + m.empresa);
@@ -438,10 +451,11 @@
     // ---------- Exportar CSV (se abre en Excel) ----------
     $("b-csv").onclick = function () {
       var claves = listaParametros();
-      var enc = ["Folio", "Cliente", "Ciudad", "Sector", "Aceite", "Tipo de aceite", "Identificación de la muestra", "Fecha de muestreo", "Fecha de reporte", "Horas del aceite", "Estado", "Asesor", "Enviado por correo"]
+      // Asesor y envío por correo son datos internos: solo van en el archivo del personal
+      var enc = ["Folio", "Cliente", "Ciudad", "Sector", "Aceite", "Tipo de aceite", "Identificación de la muestra", "Fecha de muestreo", "Fecha de reporte", "Horas del aceite", "Estado"].concat(personal ? ["Asesor", "Enviado por correo"] : [])
         .concat(claves.map(function (p) { return p.nombre + (p.unidad ? " (" + p.unidad + ")" : ""); }));
       var filas = filtradas.map(function (m) {
-        return [m.folio, m.empresa, m.ciudad, m.sector, m.lubricante, m.componente, m.equipo, U.fecha(m.fecha_muestreo), U.fecha(m.fecha_reporte), m.horas_aceite, U.ESTADOS[m.estado].texto, m.asesor, m.enviado_por_correo ? "Sí" : "No"]
+        return [m.folio, m.empresa, m.ciudad, m.sector, m.lubricante, m.componente, m.equipo, U.fecha(m.fecha_muestreo), U.fecha(m.fecha_reporte), m.horas_aceite, U.ESTADOS[m.estado].texto].concat(personal ? [m.asesor, m.enviado_por_correo ? "Sí" : "No"] : [])
           .concat(claves.map(function (c) { var p = m.parametros.find(function (x) { return x.clave === c.clave; }); return p ? (p.texto || p.valor) : ""; }));
       });
       var csv = [enc].concat(filas).map(function (f) { return f.map(function (v) { v = String(v == null ? "" : v);
@@ -481,18 +495,25 @@
 
     // ---------- Carga ----------
     try {
-      todas = await AlchisaAPI.obtenerTodasLasMuestras();
+      if (!(await AlchisaAPI.haySesion())) return; // app.js manda a iniciar sesión
+      var r = await Promise.all([AlchisaAPI.obtenerTodasLasMuestras(), AlchisaAPI.esPersonal()]);
+      todas = r[0]; personal = r[1];
     } catch (e) {
       document.querySelector("main").innerHTML = '<div class="tarjeta estado-vacio estado-vacio--error"><div class="estado-vacio__icono"><span class="icono">cloud_off</span></div><h3>No pudimos cargar las muestras</h3><p>Revisa la conexión e intenta de nuevo.</p><div class="estado-vacio__botones"><button class="boton boton--primario" onclick="location.reload()">Reintentar</button></div></div>';
       return;
     }
+    variasEmpresas = personal || unicos(todas, "empresa").length > 1;
+    $("tablero").classList.toggle("vista-cliente", !personal);
+    $("tablero").classList.toggle("una-empresa", !variasEmpresas);
+    $("t-muestras").textContent = personal ? "muestras" : "tus muestras";
+    $("k-clientes-t").textContent = variasEmpresas ? "Clientes" : "Aceites";
     CAMPOS.forEach(function (c) { opciones($("f-" + c), unicos(todas, c), c === "empresa" ? "Todos los clientes" : "Todos"); });
     // Filtros de datos que la base no tiene (por ejemplo sector): se ocultan
     CAMPOS.forEach(function (c) { if (todas.length && !unicos(todas, c).length) $("f-" + c).closest("label").hidden = true; });
     var params = listaParametros();
     $("f-parametro").innerHTML = '<option value="">Cualquiera</option>' + params.map(function (p) { return '<option value="' + U.escapar(p.clave) + '">' + U.escapar(p.nombre) + "</option>"; }).join("");
     var fechas = todas.map(function (m) { return m.fecha_muestreo; }).sort();
-    $("rango-datos").textContent = !todas.length ? "Aún no hay muestras" : U.numero(todas.length) + " muestras de " + unicos(todas, "empresa").length + " clientes · del " + U.fecha(fechas[0]) + " al " + U.fecha(fechas[fechas.length - 1]);
+    $("rango-datos").textContent = !todas.length ? "Aún no hay muestras" : U.numero(todas.length) + " muestras" + (variasEmpresas ? " de " + unicos(todas, "empresa").length + " clientes" : "") + " · del " + U.fecha(fechas[0]) + " al " + U.fecha(fechas[fechas.length - 1]);
     aplicar();
   });
   </script>

@@ -225,7 +225,8 @@
       return null;
     },
 
-    /* ---------- Dashboard (personal de Alchisa) ---------- */
+    /* ---------- Dashboard ---------- */
+    // El personal recibe las muestras de todos los clientes; un cliente, solo las suyas (lo decide la base)
     obtenerTodasLasMuestras: async function () {
       if (MOCK) {
         if (demo === "error") { await esperar(null, 600); throw new Error("demo"); }

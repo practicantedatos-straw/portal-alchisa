@@ -86,7 +86,7 @@
     return '<a href="' + href + '"' + activo + ">" + (icono ? U.icono(icono) : "") + "<span>" + texto + "</span></a>";
   }
 
-  function encabezado(tipo, personal) {
+  function encabezado(tipo) {
     var logo = '<a class="encabezado__logo" href="index.html" aria-label="Alchisa, ir al inicio">' +
       '<img src="img/lab-logo.png?v=2" alt="Laboratorio ALCHISA">' +
       '<span class="encabezado__etiqueta">' + (tipo === "portal" ? "Portal de clientes" : tipo === "admin" ? "Panel interno" : "Laboratorio de aceite") + "</span></a>";
@@ -96,7 +96,7 @@
       links = enlace("dashboard.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "portal") {
-      links = enlace("resultados.html", "Mis resultados", "lab_profile") + (personal ? enlace("dashboard.html", "Dashboard", "monitoring") : "") + enlace("perfil.html", "Mi perfil", "account_circle");
+      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("dashboard.html", "Dashboard", "monitoring") + enlace("perfil.html", "Mi perfil", "account_circle");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "simple") {
       links = "";
@@ -188,14 +188,12 @@
       return;
     }
 
-    // El dashboard muestra a todos los clientes: solo lo ve el personal de Alchisa
-    var privada = tipo === "portal" || tipo === "admin";
-    var personal = privada && await window.AlchisaAPI.esPersonal();
-    if (pagina === "dashboard.html" && !personal) { location.replace("resultados.html"); return; }
+    // Todos ven el Dashboard. La base (Row Level Security) entrega a cada cliente solo sus muestras;
+    // dashboard.html esconde lo que solo le sirve al personal de Alchisa.
 
     if (enc) {
       enc.classList.add("encabezado");
-      enc.innerHTML = encabezado(tipo, personal);
+      enc.innerHTML = encabezado(tipo);
       var menu = enc.querySelector(".encabezado__menu");
       if (menu) menu.onclick = function () {
         var abierto = enc.classList.toggle("menu-abierto");
