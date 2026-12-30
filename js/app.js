@@ -34,9 +34,11 @@
       return "detalle.html?folio=" + encodeURIComponent(m.folio) + (m.id ? "&id=" + encodeURIComponent(m.id) : "");
     },
     // Ícono según el tipo de aceite (columna "Aceite" de las listas).
-    // Para volver a la foto de antes: en js/config.js pon ICONOS_ACEITE: false
+    // Qué se ve junto al nombre del aceite: lo eliges en js/config.js con IMAGEN_ACEITE
     iconoAceite: function (m, claseFoto) {
-      if (cfg.ICONOS_ACEITE === false) return '<div class="foto ' + (claseFoto || "") + '" data-foto="' + (m.foto || "aceite") + '"></div>';
+      var modo = cfg.IMAGEN_ACEITE || "ninguna";
+      if (modo === "ninguna") return "";
+      if (modo === "foto") return '<div class="foto ' + (claseFoto || "") + '" data-foto="' + (m.foto || "aceite") + '"></div>';
       var t = String(m.componente || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       var tipo = /engran|reductor/.test(t) ? "engranes" : /transmis|caja/.test(t) ? "transmision" : /motor|diesel|gasolina/.test(t) ? "motor" :
         /hidraul/.test(t) ? "hidraulico" : /compres/.test(t) ? "compresor" : /turbin/.test(t) ? "turbina" : "general";
