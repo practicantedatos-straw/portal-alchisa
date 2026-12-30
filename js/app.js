@@ -38,6 +38,7 @@
     iconoAceite: function (m, claseFoto) {
       var modo = cfg.IMAGEN_ACEITE || "ninguna";
       if (modo === "ninguna") return "";
+      if (modo === "frasco") return '<img class="frasco-aceite" src="img/frasco-muestra-mini.webp" width="116" height="216" alt="" aria-hidden="true" loading="lazy">';
       if (modo === "foto") return '<div class="foto ' + (claseFoto || "") + '" data-foto="' + (m.foto || "aceite") + '"></div>';
       var t = String(m.componente || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
       var tipo = /engran|reductor/.test(t) ? "engranes" : /transmis|caja/.test(t) ? "transmision" : /motor|diesel|gasolina/.test(t) ? "motor" :

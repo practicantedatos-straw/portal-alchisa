@@ -43,8 +43,8 @@ window.ALCHISA_CONFIG = {
   // y cambia la ruta aquí, por ejemplo: "img/hero.jpg".
   // Si una foto no carga, se ve un fondo azul/dorado en su lugar (no se rompe el diseño).
   // Imagen junto al nombre del aceite en las listas:
-  //   "ninguna" = solo nombre y tipo · "foto" = la foto de antes · "iconos" = ícono por tipo de aceite
-  IMAGEN_ACEITE: "ninguna",
+  //   "frasco" = frasco de muestra · "ninguna" = solo nombre y tipo · "foto" = la foto de antes · "iconos" = ícono por tipo
+  IMAGEN_ACEITE: "frasco",
 
   FOTOS: {
     hero: "img/ejecutiva-reporte.webp",
