@@ -33,6 +33,24 @@
     urlDetalle: function (m) {
       return "detalle.html?folio=" + encodeURIComponent(m.folio) + (m.id ? "&id=" + encodeURIComponent(m.id) : "");
     },
+    // Ícono según el tipo de aceite (columna "Aceite" de las listas).
+    // Para volver a la foto de antes: en js/config.js pon ICONOS_ACEITE: false
+    iconoAceite: function (m, claseFoto) {
+      if (cfg.ICONOS_ACEITE === false) return '<div class="foto ' + (claseFoto || "") + '" data-foto="' + (m.foto || "aceite") + '"></div>';
+      var t = String(m.componente || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      var tipo = /engran|reductor/.test(t) ? "engranes" : /transmis|caja/.test(t) ? "transmision" : /motor|diesel|gasolina/.test(t) ? "motor" :
+        /hidraul/.test(t) ? "hidraulico" : /compres/.test(t) ? "compresor" : /turbin/.test(t) ? "turbina" : "general";
+      var d = {
+        engranes: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/><circle cx="12" cy="12" r="6.5"/>',
+        transmision: '<circle cx="6" cy="5" r="1.8"/><circle cx="12" cy="5" r="1.8"/><circle cx="18" cy="5" r="1.8"/><circle cx="6" cy="19" r="1.8"/><circle cx="12" cy="19" r="1.8"/><path d="M6 6.8v10.4M12 6.8v10.4M18 6.8V12H6"/>',
+        motor: '<rect x="6.5" y="3" width="11" height="9" rx="1.5"/><path d="M6.5 6.5h11M6.5 9h11M12 12v4"/><circle cx="12" cy="18" r="2.5"/>',
+        hidraulico: '<rect x="3" y="8" width="11" height="8" rx="1.5"/><path d="M14 12h7M8 8v8"/><path d="M18 9.5v5"/>',
+        compresor: '<circle cx="12" cy="12" r="8.5"/><path d="M12 12c0-3 1.5-5 4-5M12 12c2.6 1.5 3.6 3.8 2.3 6M12 12c-2.6 1.5-5 1.2-6.3-1M12 12c-2.6-1.5-3.5-3.9-2-6"/>',
+        turbina: '<circle cx="12" cy="12" r="1.8"/><path d="M12 10.2C11 6 12 3.5 14.5 3c.8 3-.2 5.5-2.5 7.2zM13.6 13c4.1 1.3 5.9 3.3 5.2 5.7-3-.2-5-2-5.2-5.7zM10.4 13c-3.1 2.9-5.7 3.5-7.5 1.7 2-2.3 4.6-2.9 7.5-1.7z"/>',
+        general: '<path d="M12 3c-3.5 4.6-6 7.9-6 11a6 6 0 0 0 12 0c0-3.1-2.5-6.4-6-11z"/><path d="M9.2 14.5a2.9 2.9 0 0 0 2.6 2.7"/>'
+      };
+      return '<span class="ico-aceite ico-aceite--' + tipo + " " + (claseFoto || "") + '" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' + d[tipo] + "</svg></span>";
+    },
     insignia: function (estado) {
       var e = U.ESTADOS[estado] || U.ESTADOS.sin_dato;
       return '<span class="insignia insignia--' + e.clase + '"><span class="insignia__punto"></span>' + e.texto + "</span>";
