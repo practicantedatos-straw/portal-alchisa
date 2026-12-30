@@ -96,7 +96,7 @@
       links = enlace("dashboard.html", "Dashboard", "monitoring") + enlace("resultados.html", "Vista del cliente", "visibility");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "portal") {
-      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("dashboard.html", "Dashboard", "monitoring") + enlace("perfil.html", "Mi perfil", "account_circle");
+      links = enlace("resultados.html", "Mis resultados", "lab_profile") + enlace("dashboard.html", "Dashboard", "monitoring") + enlace("tendencias.html", "Tendencias", "show_chart") + enlace("perfil.html", "Mi perfil", "account_circle");
       accion = '<button class="boton boton--fantasma" data-accion="salir">' + U.icono("logout") + "<span>Cerrar sesión</span></button>";
     } else if (tipo === "simple") {
       links = "";

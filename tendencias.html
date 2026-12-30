@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <title>Tendencias por aceite · Portal de resultados Alchisa</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/tema-laboratorio.css?v=5">
+  <script src="vendor/supabase-js-2.121.0.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/datos-ejemplo.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/graficas.js"></script>
+  <style>
+    .tend-filtros { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .tend-filtros .campo:first-child { grid-column: auto; }
+    .tend-principal { margin-bottom: 28px; }
+    .tend-principal__cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px 32px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tend-principal h2 { font-size: clamp(22px, 2.6vw, 28px); }
+    .tend-principal__frase { margin-top: 6px; max-width: 62ch; }
+    .tend-principal .grafica { position: relative; }
+    .tend-principal svg { touch-action: pan-y; }
+    .tend__valor { font: 600 15px var(--f-titulo); fill: var(--texto); }
+    .tend__globo { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--gris-borde); border-radius: 12px; box-shadow: var(--sombra); padding: 10px 14px; display: grid; gap: 2px; font-size: 13px; white-space: nowrap; }
+    .tend__globo[hidden] { display: none; }
+    .tend__globo strong { font: 600 17px/1.2 var(--f-titulo); }
+    .tend__globo small { color: var(--gris-texto); }
+    .tend-leyenda { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13px; color: var(--gris-texto); }
+    .tend-leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+    .tend-leyenda svg { width: 18px; height: 18px; }
+    .tend-grupo { margin-bottom: 28px; }
+    .tend-grupo h2 { font-size: 20px; }
+    .tend-grupo > p { margin: 4px 0 14px; }
+    .tend-minis { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+    .tend-mini { display: grid; gap: 6px; align-content: start; min-width: 0; text-align: left; font: inherit; color: inherit; background: #fff; border: 1px solid var(--gris-borde); border-radius: var(--r-md); padding: 16px; cursor: pointer; }
+    .tend-mini:hover { border-color: var(--dorado); }
+    .tend-mini[aria-pressed="true"] { border-color: var(--dorado); box-shadow: 0 0 0 1px var(--dorado) inset; background: var(--dorado-claro); }
+    .tend-mini__cabeza { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; font: 600 14px/1.3 var(--f-titulo); }
+    .tend-mini__cabeza .insignia { flex-shrink: 0; }
+    .tend-mini__valor { font: 600 24px/1.1 var(--f-titulo); letter-spacing: -.02em; }
+    .tend-mini__valor small { font: 400 13px var(--f-cuerpo); letter-spacing: 0; color: var(--gris-texto); }
+    .tend-mini__cambio { font-size: 13px; color: var(--gris-texto); }
+    .tend-tabla { overflow-x: auto; }
+    .tend-tabla th:first-child, .tend-tabla td:first-child { position: sticky; left: 0; background: #fff; }
+    .tend-tabla td { white-space: nowrap; }
+    .tend-tabla td .insignia { margin-left: 6px; }
+    @media (max-width: 600px) { .tend-minis { grid-template-columns: 1fr; } .tend-tabla td, .tend-tabla th { padding-left: 14px; padding-right: 14px; } }
+  </style>
+</head>
+<body>
+  <div id="encabezado" data-tipo="portal"></div>
+
+  <main class="contenedor portal">
+    <div class="admin-cabeza">
+      <div>
+        <span class="etiqueta-seccion">Muestra a muestra</span>
+        <h1 style="margin-top:8px">Tendencias por <span class="serif"><em>aceite</em></span></h1>
+        <p class="texto-suave">Elige un aceite y mira cómo han cambiado sus resultados con el tiempo.</p>
+      </div>
+    </div>
+
+    <section class="filtros tend-filtros" aria-label="Elegir aceite" id="filtros" hidden>
+      <label class="campo" id="c-empresa"><span>Cliente</span><select id="f-empresa"></select></label>
+      <label class="campo"><span>Aceite</span><select id="f-aceite"></select></label>
+      <label class="campo" id="c-serie"><span>Identificación de la muestra</span><select id="f-serie"></select></label>
+    </section>
+
+    <div id="contenido"><div class="tarjeta"><div class="esqueleto" style="width:40%;height:28px;margin-bottom:16px"></div><div class="esqueleto" style="width:100%;height:220px"></div></div></div>
+  </main>
+
+  <footer id="pie" data-tipo="corto"></footer>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", async function () {
+    var U = AlchisaUI, G = AlchisaGraficas, $ = function (id) { return document.getElementById(id); };
+    var cont = $("contenido"), series = [], serie, params = [], elegido;
+    var PESO = { critico: 3, precaucion: 2, sin_dato: 1, normal: 0 };
+    var GRUPOS = [
+      ["quimica_viscosidad", "Estado del aceite", "Viscosidad, oxidación y aditivos."],
+      ["desgaste", "Desgaste", "Metales que se van soltando y quedan en el aceite."],
+      ["contaminacion", "Contaminación", "Polvo, agua y otras cosas que no deberían estar en el aceite."],
+      ["", "Otros parámetros", ""]
+    ];
+
+    function mensaje(icono, titulo, texto, boton) {
+      return '<div class="tarjeta estado-vacio"><div class="estado-vacio__icono"><span class="icono" aria-hidden="true">' + icono + "</span></div><h3>" + titulo + "</h3><p>" + texto + '</p><div class="estado-vacio__botones">' + boton + "</div></div>";
+    }
+    function num(v) { return v.toLocaleString("es-MX", { maximumFractionDigits: 2 }); }
+    function unicos(l) { return Array.from(new Set(l)); }
+
+    // ---------- Carga ----------
+    try {
+      if (!(await AlchisaAPI.haySesion())) return; // app.js manda a iniciar sesión
+      // La base entrega a cada cliente solo sus muestras; el personal recibe las de todos
+      var todas = await AlchisaAPI.obtenerMuestras();
+    } catch (e) {
+      cont.innerHTML = mensaje("cloud_off", "No pudimos cargar tus muestras", "Intenta de nuevo en unos momentos.", '<button class="boton boton--primario" onclick="location.reload()">Reintentar</button>');
+      return;
+    }
+    if (!todas.length) {
+      cont.innerHTML = mensaje("inventory_2", "Aún no hay resultados", "Cuando el laboratorio termine de analizar tus muestras, aparecerán aquí.", "");
+      return;
+    }
+
+    // Una serie = mismo cliente, mismo aceite y misma identificación. Nunca se mezclan muestras de distinto origen.
+    var mapa = {};
+    todas.slice().sort(function (a, b) { return a.fecha_muestreo.localeCompare(b.fecha_muestreo); }).forEach(function (m) {
+      var k = U.mismaSerie(m);
+      if (!mapa[k]) series.push(mapa[k] = { empresa: m.empresa, aceite: m.lubricante, id: m.equipo || "Sin identificación", muestras: [] });
+      mapa[k].muestras.push(m);
+    });
+    series.forEach(function (s) { s.ultima = s.muestras[s.muestras.length - 1]; });
+    // Primero las que sí tienen tendencia; entre ellas, la que requiere más atención y luego la más reciente
+    series.sort(function (a, b) {
+      return (b.muestras.length > 1) - (a.muestras.length > 1) || PESO[b.ultima.estado] - PESO[a.ultima.estado] || b.ultima.fecha_muestreo.localeCompare(a.ultima.fecha_muestreo);
+    });
+
+    // Si se llega desde el detalle de una muestra, se abre su aceite
+    var q = new URLSearchParams(location.search);
+    serie = series.find(function (s) { return s.muestras.some(function (m) { return q.get("id") ? m.id === q.get("id") : q.get("folio") && m.folio === q.get("folio"); }); }) || series[0];
+
+    // ---------- Selectores ----------
+    function llenar(sel, opciones, actual) {
+      sel.innerHTML = opciones.map(function (o) { return '<option value="' + U.escapar(o[0]) + '"' + (o[0] === actual ? " selected" : "") + ">" + U.escapar(o[1]) + "</option>"; }).join("");
+    }
+    function hermanas() { return series.filter(function (s) { return s.empresa === serie.empresa && s.aceite === serie.aceite; }); }
+    function pintarSelectores() {
+      var empresas = unicos(series.map(function (s) { return s.empresa; })).sort();
+      $("c-empresa").hidden = empresas.length < 2;
+      llenar($("f-empresa"), empresas.map(function (e) { return [e, e]; }), serie.empresa);
+      var aceites = unicos(series.filter(function (s) { return s.empresa === serie.empresa; }).map(function (s) { return s.aceite; })).sort();
+      llenar($("f-aceite"), aceites.map(function (a) { return [a, a]; }), serie.aceite);
+      var h = hermanas();
+      $("c-serie").hidden = h.length < 2;
+      llenar($("f-serie"), h.map(function (s) { return [String(series.indexOf(s)), s.id + " (" + s.muestras.length + (s.muestras.length === 1 ? " muestra)" : " muestras)")]; }), String(series.indexOf(serie)));
+      $("filtros").hidden = false;
+    }
+    function cambiar(s) { serie = s; pintarSelectores(); preparar(); pintar(); }
+    $("f-empresa").onchange = function () { var v = this.value; cambiar(series.find(function (s) { return s.empresa === v; })); };
+    $("f-aceite").onchange = function () { var v = this.value; cambiar(series.find(function (s) { return s.empresa === serie.empresa && s.aceite === v; })); };
+    $("f-serie").onchange = function () { cambiar(series[Number(this.value)]); };
+
+    // ---------- Parámetros de la serie ----------
+    function preparar() {
+      var porClave = {};
+      params = [];
+      serie.muestras.forEach(function (m) {
+        m.parametros.forEach(function (p) {
+          var d = porClave[p.clave];
+          if (!d) params.push(d = porClave[p.clave] = { clave: p.clave, nombre: p.nombre, grupo: p.grupo, todos: [] });
+          if (typeof p.valor === "number") d.todos.push({ fecha: m.fecha_muestreo, folio: m.folio, valor: p.valor, texto: p.texto || num(p.valor), signo: p.signo || "", unidad: p.unidad, estado: p.estado });
+        });
+      });
+      params.forEach(function (d) {
+        // Solo se comparan resultados en la misma unidad que el más reciente
+        d.unidad = d.todos.length ? d.todos[d.todos.length - 1].unidad : "";
+        d.puntos = d.todos.filter(function (p) { return p.unidad === d.unidad; });
+        d.omitidos = d.todos.length - d.puntos.length;
+        d.fin = d.puntos[d.puntos.length - 1];
+        d.peor = Math.max.apply(null, d.puntos.map(function (p) { return PESO[p.estado] > 1 ? PESO[p.estado] : 0; }).concat([0]));
+      });
+      var conLinea = params.filter(function (d) { return d.puntos.length > 1; });
+      elegido = conLinea.slice().sort(function (a, b) { return PESO[b.fin.estado] - PESO[a.fin.estado] || b.peor - a.peor; })[0];
+    }
+
+    // Describe el cambio sin decir si es bueno o malo: eso lo dice el semáforo del laboratorio
+    function cambio(d) {
+      var a = d.puntos[d.puntos.length - 2], b = d.fin;
+      if (a.signo || b.signo) return "Antes " + a.texto;
+      var dif = Number((b.valor - a.valor).toPrecision(10));
+      if (!dif) return "Igual que la anterior";
+      return (dif > 0 ? "↑ Subió " : "↓ Bajó ") + num(Math.abs(dif)) + (d.unidad ? " " + d.unidad : "");
+    }
+
+    // ---------- Pintar ----------
+    function pintar() {
+      if (!elegido) {
+        cont.innerHTML = mensaje("show_chart", "Todavía no hay tendencia de este aceite",
+          serie.muestras.length === 1 ? "Solo hay una muestra. La gráfica aparecerá con la segunda." : "Las muestras no tienen resultados en común que se puedan comparar.",
+          '<a class="boton boton--primario" href="' + U.escapar(U.urlDetalle(serie.ultima)) + '">Ver la muestra</a>');
+        return;
+      }
+      var leyenda = ["normal", "precaucion", "critico", "sin_dato"].filter(function (e) { return params.some(function (d) { return d.puntos.length > 1 && d.puntos.some(function (p) { return p.estado === e; }); }); });
+      var conocidos = GRUPOS.map(function (g) { return g[0]; });
+      var sin = params.filter(function (d) { return d.puntos.length < 2; });
+      var otraFecha = unicos(serie.muestras.map(function (m) { return m.fecha_etiqueta; }).filter(Boolean));
+
+      cont.innerHTML =
+        '<section class="tarjeta tend-principal" aria-live="polite"><div class="tend-principal__cabeza"><div><h2 id="t-nombre"></h2><p class="tend-principal__frase texto-suave" id="t-frase"></p></div><div id="t-estado"></div></div>' +
+          '<div class="grafica" id="g-principal"></div>' +
+          '<div class="tend-leyenda">' + leyenda.map(function (e) { return '<span><svg viewBox="0 0 18 18" aria-hidden="true">' + G.marca(e, 9, 9, 5.5) + "</svg>" + U.ESTADOS[e].texto + "</span>"; }).join("") + "<span>El color lo asigna el laboratorio en cada muestra.</span></div></section>" +
+        GRUPOS.map(function (g) {
+          var lista = params.filter(function (d) { return d.puntos.length > 1 && (d.grupo === g[0] || (!g[0] && conocidos.indexOf(d.grupo) === -1)); });
+          if (!lista.length) return "";
+          return '<section class="tend-grupo"><h2>' + (g[0] ? g[1] : lista.length === params.length - sin.length ? "Todos los parámetros" : g[1]) + '</h2><p class="texto-suave">' + (g[2] ? g[2] + " " : "") + 'Toca uno para verlo en grande.</p><div class="tend-minis">' + lista.map(function (d) {
+            return '<button type="button" class="tend-mini" data-clave="' + U.escapar(d.clave) + '"><span class="tend-mini__cabeza"><span>' + U.escapar(d.nombre) + "</span>" + U.insignia(d.fin.estado) + "</span>" +
+              '<span class="tend-mini__valor">' + U.escapar(d.fin.texto) + " <small>" + U.escapar(d.unidad) + '</small></span><span class="tend-mini__cambio">' + U.escapar(cambio(d)) + '</span><span class="grafica"></span></button>';
+          }).join("") + "</div></section>";
+        }).join("") +
+        '<section class="tabla-caja"><div class="tabla-caja__encabezado"><h2>Todos los valores</h2><span class="contador">' + serie.muestras.length + ' muestras</span></div><div class="tend-tabla" tabindex="0" role="region" aria-label="Todos los valores"><table class="tabla"><thead><tr><th>Parámetro</th>' +
+          serie.muestras.slice().reverse().map(function (m) { return '<th><a href="' + U.escapar(U.urlDetalle(m)) + '" title="Folio ' + U.escapar(m.folio) + '">' + U.fecha(m.fecha_muestreo) + "</a></th>"; }).join("") + "</tr></thead><tbody>" +
+          params.map(function (d) {
+            return "<tr><td><strong>" + U.escapar(d.nombre) + "</strong></td>" + serie.muestras.slice().reverse().map(function (m) {
+              var p = m.parametros.find(function (x) { return x.clave === d.clave; });
+              return '<td class="num">' + (p ? U.escapar(p.texto || p.valor) + ' <span class="texto-suave">' + U.escapar(p.unidad) + "</span>" + (U.fueraDeLimite(p) ? U.insignia(p.estado) : "") : "—") + "</td>";
+            }).join("") + "</tr>";
+          }).join("") + "</tbody></table></div></section>" +
+        (sin.length ? '<p class="texto-suave" style="margin-top:14px;font-size:14px">Sin gráfica, porque no hay al menos dos valores numéricos que comparar: ' + sin.map(function (d) { return U.escapar(d.nombre); }).join(", ") + ".</p>" : "") +
+        (otraFecha.length ? '<p class="texto-suave" style="margin-top:8px;font-size:14px">Algunas muestras no tienen fecha de muestreo; en ellas se usa: ' + otraFecha.map(function (t) { return U.escapar(t.toLowerCase()); }).join(", ") + ".</p>" : "");
+
+      cont.querySelectorAll(".tend-mini").forEach(function (b) {
+        b.onclick = function () {
+          elegido = params.find(function (d) { return d.clave === b.dataset.clave; });
+          pintarPrincipal();
+          var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+          cont.querySelector(".tend-principal").scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "center" });
+        };
+      });
+      pintarGraficas();
+    }
+
+    function pintarPrincipal() {
+      var d = elegido;
+      $("t-nombre").textContent = d.nombre;
+      $("t-frase").textContent = serie.aceite + " · " + serie.id + ". " + cambio(d).replace(/^[↑↓] /, "") + (/^[↑↓]/.test(cambio(d)) ? " desde la muestra anterior" : "") + "." +
+        (d.omitidos ? " Se dejaron fuera " + d.omitidos + " resultados que están en otra unidad." : "");
+      $("t-estado").innerHTML = U.insignia(d.fin.estado);
+      G.tendencia($("g-principal"), d.puntos, { titulo: "Tendencia de " + U.escapar(d.nombre), unidad: d.unidad });
+      cont.querySelectorAll(".tend-mini").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.clave === d.clave)); });
+    }
+    function pintarGraficas() {
+      if (!elegido) return;
+      pintarPrincipal();
+      cont.querySelectorAll(".tend-mini").forEach(function (b) {
+        G.tendencia(b.querySelector(".grafica"), params.find(function (d) { return d.clave === b.dataset.clave; }).puntos, { mini: true });
+      });
+    }
+    var espera, ancho = innerWidth;
+    addEventListener("resize", function () { if (innerWidth === ancho) return; ancho = innerWidth; clearTimeout(espera); espera = setTimeout(pintarGraficas, 150); });
+
+    cambiar(serie);
+  });
+  </script>
+</body>
+</html>
