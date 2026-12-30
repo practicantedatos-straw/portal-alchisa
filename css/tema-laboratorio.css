@@ -340,3 +340,7 @@ a { color: var(--azul); }
   .ficha-ed .ficha__datos > div:nth-child(even) { border-left: 1px solid rgba(42,33,24,.12); }
   .ficha-ed .ficha__datos > div:nth-child(-n+2) { border-top: 0; }
 }
+
+/* Menú del portal con cuatro secciones: en pantallas medianas no se parte en dos renglones */
+.encabezado__nav a, .encabezado__accion .boton { white-space: nowrap; }
+@media (max-width: 1080px) { .encabezado__nav:has(a[href="tendencias.html"]) a { padding-inline: 10px; } .encabezado__contenido:has(a[href="tendencias.html"]) .encabezado__etiqueta { display: none; } }

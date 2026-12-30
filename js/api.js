@@ -46,6 +46,8 @@
       valor: num, // null cuando el resultado es texto, por ejemplo un código
       texto: num == null ? (r.value_raw || "—") : signo + num.toLocaleString("es-MX", { maximumFractionDigits: 4 }),
       unidad: r.unit || p.default_unit || "",
+      signo: signo.trim(), // "<" o ">" cuando el laboratorio no da el número exacto
+      grupo: p.category || "",
       limite: "", // la base no guarda el límite, solo la alarma
       estado: semaforo(r.alarm) || "sin_dato"
     };
@@ -90,7 +92,7 @@
   var COLUMNAS = "id, report_number, sample_id, sample_description, sampling_at, received_at, test_date, report_date, created_at, " +
     "asset_plant, asset_location, asset_name, component_type, oil_name, overall_state, observations, diagnosis, actions, recommendations, " +
     "emailed_at, storage_path, clients(company_name, region), " +
-    "results(parameter_id, position, value_raw, value_numeric, comparator, unit, alarm, parameters(name, default_unit))";
+    "results(parameter_id, position, value_raw, value_numeric, comparator, unit, alarm, parameters(name, category, default_unit))";
 
   function consultaReportes() {
     var c = supabase.from("reports").select(COLUMNAS);

@@ -23,6 +23,7 @@ Dashboard: `dashboard.html`. Solo entra el personal de Alchisa. Con los datos de
 | `recuperar.html` | Recuperar contraseña |
 | `resultados.html` | Mis resultados: resumen, alertas, próximas tomas, filtros y lista de muestras |
 | `detalle.html?folio=...` | Detalle de una muestra: estado, diagnóstico, historial, tendencia y tabla de parámetros |
+| `tendencias.html` | **Tendencias por aceite**: cómo cambia cada parámetro de una muestra a la siguiente. Solo une muestras del mismo cliente, mismo aceite y misma identificación (`mismaSerie` en `js/app.js`) |
 | `perfil.html` | Datos de la empresa, asesor y cambio de contraseña |
 | `dashboard.html` | **Dashboard** (pestaña del portal): dashboard de todos los clientes y todas sus muestras, con filtros, gráficas que filtran al hacer clic, tabla ordenable y exportación a Excel (CSV) |
 
